@@ -1,0 +1,93 @@
+---
+import ConsoleStory from '../components/ConsoleStory.vue';
+import HeroOpening from '../components/HeroOpening.vue';
+import LoginStory from '../components/LoginStory.vue';
+import NextSteps from '../components/NextSteps.vue';
+import PlatformMap from '../components/PlatformMap.vue';
+import { CONSOLE_HREF, WEB_REPOS } from '../data/links';
+// own-css 用 ?url 拿打包产物地址、手写 <link>，保证「kit 样式在前、自有样式在后」的加载顺序契约。
+import tokensHref from '../styles/tokens.less?url';
+import landingHref from '../styles/landing.css?url';
+---
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-radius="soft" data-action="accent" data-buttons="solid" data-density="regular" data-heading-reveal="fade" data-motion>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Spark 统一认证管理平台：多租户、多应用的统一登录与身份权限管理</title>
+    <meta
+      name="description"
+      content="Spark 统一认证管理平台是 OAuth 2.0 与 OpenID Connect 提供方：授权码 + PKCE 登录、令牌签发与刷新、单点登录、多因素认证、Passkey 与社交身份源，以及租户、用户、角色、应用密钥、认证流程与安全审计的统一管理。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Spark 统一认证管理平台：多租户、多应用的统一登录与身份权限管理" />
+    <meta
+      property="og:description"
+      content="授权码 + PKCE、单点登录、多因素认证、Passkey 与社交身份源，应用与权限在一处管理。"
+    />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/landing/spark-logo.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#e8f3ff" />
+    <meta name="site-kind" content="software" />
+    <meta name="page-type" content="software" />
+    <!-- CSP 与管理后台同一姿态：只放行同源脚本与样式，字体走同源与 data:（kit 的 font.css 内嵌字体），不接第三方 CDN。
+         仅生产构建输出（dev 模式下 Astro 的开发脚本需要内联与 ws，不受此约束）；
+         岛屿运行时的内联脚本哈希由 scripts/inject-csp-hashes.mjs 在构建后注入。 -->
+    {import.meta.env.PROD && (
+      <meta
+        http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
+      />
+    )}
+    <!-- kit 样式，顺序按 starter：system → cards → motion → backgrounds → layout → icons → ui -->
+    <link rel="stylesheet" href="/assets/system.css" />
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css" />
+    <link rel="stylesheet" href="/assets/layout/layout.css" />
+    <link rel="stylesheet" href="/assets/icons/icon.css" />
+    <link rel="stylesheet" href="/assets/diagrams/diagram.css" />
+    <link rel="stylesheet" href="/assets/ui/base.css" />
+    <link rel="stylesheet" href="/assets/ui/window/fragment.css" />
+    <link rel="stylesheet" href="/landing/font.css" />
+    <link rel="stylesheet" href="/landing/menu.css" />
+    <!-- 调色板与字体变量：主色、文字色取自管理后台的 sp-palette.less（见 tokens.less），置于 layout.css 之后 -->
+    <link rel="stylesheet" href={tokensHref} />
+    <!-- 页面自有样式，置于 kit 样式之后（own-css） -->
+    <link rel="stylesheet" href={landingHref} />
+    <script is:inline src="/landing/boot.js"></script>
+    <script is:inline src="/assets/backgrounds/backgrounds.js"></script>
+  </head>
+  <body class="bg-paper">
+    <main id="top">
+      <HeroOpening />
+      <PlatformMap />
+      <!-- 滚动驱动的固定舞台是页面唯一的客户端水合点；其余板块全部静态输出，零框架 JS。 -->
+      <LoginStory client:visible />
+      <ConsoleStory />
+      <NextSteps />
+    </main>
+    <footer class="lp-foot ground-inverse bg-deep">
+      <div class="lp-foot__row">
+        <a class="lp-foot__brand" href="#top">
+          <img src="/landing/spark-logo.svg" alt="" width="24" height="25" />
+          <span><span class="brand-en">Spark</span> 统一认证管理平台</span>
+        </a>
+        <nav class="lp-foot__nav" aria-label="页脚">
+          <a href={CONSOLE_HREF}>管理控制台</a>
+          <a href="#next">接入步骤</a>
+          {WEB_REPOS.map((repo) => (
+            <a href={repo.href} target="_blank" rel="noopener noreferrer">{repo.name}</a>
+          ))}
+        </nav>
+      </div>
+      <p class="lp-foot__note">产品名称与标志归其各自所有者所有。</p>
+    </footer>
+    <!-- kit 模块脚本在页面渲染之后各加载一次，顺序按 starter；模块脚本是 deferred 语义，与原 onMounted 动态加载等价。 -->
+    <script is:inline type="module" src="/assets/system.js"></script>
+    <script is:inline type="module" src="/assets/motion/motion.js"></script>
+    <script is:inline type="module" src="/assets/layout/layout.js"></script>
+    <script is:inline type="module" src="/assets/diagrams/mount.js"></script>
+    <!-- 开场菜单在窄屏下折叠成按钮，是普通脚本。 -->
+    <script is:inline src="/landing/menu.js"></script>
+  </body>
+</html>

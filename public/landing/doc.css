@@ -1,0 +1,38 @@
+/* 文档占位页样式：复用落地页令牌（tokens），保持与 kit 同一套字体与调色板。 */
+.doc-wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: clamp(6rem, 14vh, 10rem) 24px 6rem;
+  color: var(--p-ink);
+}
+.doc-tag {
+  font: 500 13px/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--p-muted);
+}
+.doc-title {
+  margin: 16px 0 20px;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: var(--display-tracking);
+}
+.doc-lead {
+  margin: 0 0 28px;
+  font: 400 17px/1.7 var(--font-text);
+  color: var(--p-muted);
+}
+.doc-action {
+  margin: 0;
+}
+.doc-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--lp-btn);
+  color: var(--lp-btn-ink);
+  font: 500 15px/1 var(--font-text);
+  text-decoration: none;
+}

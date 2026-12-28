@@ -1,0 +1,47 @@
+---
+// 文档占位页：顶部导航「使用文档」的落点，避免死链。后续在此目录补充使用文档章节
+// （docs/<章节>.astro → /docs/<章节>/），并移除 noindex。
+import tokensHref from '../../styles/tokens.less?url';
+---
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-radius="soft" data-action="accent" data-buttons="solid" data-density="regular" data-heading-reveal="fade" data-motion>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>使用文档 · Spark 统一认证管理平台</title>
+    <meta name="description" content="Spark 统一认证管理平台使用文档：接入步骤、认证流程配置、租户与应用管理。" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/landing/spark-logo.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#e8f3ff" />
+    {import.meta.env.PROD && (
+      <meta
+        http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
+      />
+    )}
+    <link rel="stylesheet" href="/assets/system.css" />
+    <link rel="stylesheet" href="/assets/layout/layout.css" />
+    <link rel="stylesheet" href="/landing/font.css" />
+    <link rel="stylesheet" href="/landing/menu.css" />
+    <link rel="stylesheet" href={tokensHref} />
+    <link rel="stylesheet" href="/landing/doc.css" />
+  </head>
+  <body class="bg-paper">
+    <nav class="menu" data-ts-menu aria-label="主导航">
+      <a class="menu__home" rel="home" href="/">
+        <img class="menu__logo" src="/landing/spark-logo.svg" alt="" width="28" height="29" />
+        <span><span class="brand-en">Spark</span> 统一认证管理平台</span>
+      </a>
+      <a href="/" data-ts-keep>返回首页</a>
+    </nav>
+    <main class="doc-wrap">
+      <p class="doc-tag">Docs</p>
+      <h1 class="doc-title">使用文档建设中</h1>
+      <p class="doc-lead">
+        平台的使用文档正在整理：接入步骤、认证流程配置、租户与应用管理、安全审计等章节将陆续发布。
+        在此之前，可以先进入管理控制台，按页面内的引导完成接入。
+      </p>
+      <p class="doc-action"><a class="doc-btn" href="/">进入管理控制台</a></p>
+    </main>
+  </body>
+</html>
