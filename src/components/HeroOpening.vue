@@ -12,7 +12,7 @@
         <img class="menu__logo" src="/landing/spark-logo.svg" alt="" width="28" height="29" />
         <span><span class="brand-en">Spark</span> 统一认证管理平台</span>
       </a>
-      <a href="/docs/">使用文档</a>
+      <a class="menu__docs" href="/docs/">使用文档</a>
       <a href="#next" data-ts-keep>接入步骤</a>
     </nav>
 

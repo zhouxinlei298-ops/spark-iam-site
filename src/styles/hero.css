@@ -50,7 +50,6 @@ main > section.lp-hero {
   padding-inline: var(--space, clamp(1.25rem, 3.8vw, 6rem));
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: .55rem 1.35rem;
   font-size: clamp(1rem, .8rem + .36vw, 1.325rem);
   font-weight: 470;
@@ -59,6 +58,11 @@ main > section.lp-hero {
   background: color-mix(in oklab, var(--bg) 72%, transparent);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
+}
+/* nacos 式导航：品牌居左，「使用文档」推到最右、与「接入步骤」相邻成组（menu.js 把链接包进
+   .ts-routes，其 display:contents 让两个链接直接参与本 flex 布局；因此用后代选择器命中） */
+.lp-hero .menu__docs {
+  margin-inline-start: auto;
 }
 @supports (animation-timeline: scroll()) {
   .lp-hero > .menu {

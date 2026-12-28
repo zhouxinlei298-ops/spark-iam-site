@@ -39,7 +39,10 @@
   font-size: clamp(1rem, .8rem + .36vw, 1.325rem);
   line-height: 1.25;
   overflow-wrap: anywhere;
-  justify-content: space-between;
+}
+/* nacos 式导航：品牌居左，「使用文档」推到最右、与「接入步骤」相邻成组（不再 space-between 分散） */
+.ts-exploded > .menu > .menu__docs {
+  margin-inline-start: auto;
 }
 /* 标题在左列、两行，字号随视口收缩；右列留给产品窗口 */
 .ts-exploded > .title {
@@ -340,7 +343,7 @@ main > section.ts-exploded {
     min-block-size: auto;
     row-gap: var(--s-4, 16px);
   }
-  .ts-exploded > .menu { justify-content: space-between; }
+  .ts-exploded > .menu > .menu__home { margin-inline-end: 0; }
   .ts-exploded > .menu > .menu__home { font-size: 1.125rem; gap: 8px; }
   .menu__logo { inline-size: 24px; block-size: 25px; }
   .ts-exploded > .title { inline-size: auto; max-inline-size: none; }
