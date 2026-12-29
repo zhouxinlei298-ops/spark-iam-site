@@ -30,6 +30,9 @@
   --sm-hero-tag: #165dff;
   --sm-page-arc-line: color-mix(in oklab, #165dff 45%, transparent);
   --sm-page-arc-fill: color-mix(in oklab, #165dff 10%, #ffffff);
+  --sm-page-ink: #17233d;
+  --sm-page-muted: rgb(56 78 116 / 88%);
+  --sm-page-accent: #165dff;
   --sm-arc-a: rgb(255 255 255 / 82%);
   --sm-arc-b: rgb(214 232 255 / 55%);
   --sm-arc-c: #eaf2ff;
@@ -72,6 +75,9 @@
   --sm-hero-tag: #9dc0ff;
   --sm-page-arc-line: color-mix(in oklab, #9dc0ff 55%, transparent);
   --sm-page-arc-fill: color-mix(in oklab, #9dc0ff 9%, transparent);
+  --sm-page-ink: #f0f5ff;
+  --sm-page-muted: rgb(200 214 240 / 78%);
+  --sm-page-accent: #9dc0ff;
   --sm-arc-a: rgb(80 140 255 / 48%);
   --sm-arc-b: rgb(34 108 255 / 22%);
   --sm-arc-c: #22304f;
@@ -101,8 +107,8 @@
   position: relative;
   isolation: isolate;
   margin: 0;
-  background: #fff;
-  color: var(--sm-ink);
+  background: var(--sm-hero-bg);
+  color: var(--sm-page-ink);
   font-family: var(--font-text);
   -webkit-font-smoothing: antialiased;
 }
@@ -200,7 +206,7 @@
   position: absolute;
   /* 弧顶 hero 20%，弧面占比 80%（星球弧光地平线） */
   inset-inline: -30%;
-  top: 20%;
+  top: 15%;
   aspect-ratio: 2 / 1;
   border-radius: 50%;
   background:
@@ -2064,3 +2070,11 @@
 .sm-eco {
   background: #f7f9fc;
 }
+
+/* 夜晚分区强调色提亮（深蓝背景可读） */
+[data-theme="night"] .sm-tag { color: #9dc0ff; }
+[data-theme="night"] .sm-sec-link a { color: #9dc0ff; }
+[data-theme="night"] .sm-sec-link a:is(:hover, :focus-visible) { color: #c8dcff; }
+[data-theme="night"] .sm-step__where { color: #9dc0ff; }
+[data-theme="night"] .sm-foot__col a { color: #9dc0ff; }
+[data-theme="night"] .sm-foot__col a:is(:hover, :focus-visible) { color: #c8dcff; }
