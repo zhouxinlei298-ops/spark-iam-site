@@ -365,39 +365,35 @@ const PANORAMA_SPEC = JSON.stringify({
           </p>
         </div>
         <figure class="sm-hero__visual">
-          <div class="sm-orbit" aria-hidden="true">
-            <span class="sm-orbit__ring"></span>
-            <span class="sm-orbit__ring sm-orbit__ring--2"></span>
-            <div class="sm-idcard">
-              <span class="sm-idcard__badge"><UiIcon name="shield-check" /></span>
-              <div class="sm-idcard__text">
-                <b>统一认证</b>
-                <i>一个账号 · 全部应用</i>
-              </div>
+          <div class="sm-canvas-wrap" aria-hidden="true">
+            <canvas class="sm-hero-canvas"></canvas>
+            <div class="sm-core-card">
+              <span class="sm-core-card__badge"><UiIcon name="shield-check" /></span>
+              <span class="sm-core-card__label">统一认证</span>
+              <span class="sm-core-card__sub">一个账号 · 全部应用</span>
             </div>
-            <div class="sm-orbit__track">
-            <div class="sm-float sm-float--1">
+            <div class="sm-float sm-float--1" data-sat="0">
               <span class="sm-float__badge"><UiIcon name="fingerprint-pattern" /></span>
               <span class="sm-float__label">Passkey</span>
             </div>
-            <div class="sm-float sm-float--2">
+            <div class="sm-float sm-float--2" data-sat="1">
               <span class="sm-float__badge"><UiIcon name="users" /></span>
               <span class="sm-float__label">社交身份源</span>
             </div>
-            <div class="sm-float sm-float--3">
+            <div class="sm-float sm-float--3" data-sat="2">
               <span class="sm-float__badge"><UiIcon name="key-round" /></span>
               <span class="sm-float__label">多因素认证</span>
             </div>
-            <div class="sm-float sm-float--4">
+            <div class="sm-float sm-float--4" data-sat="3">
               <span class="sm-float__badge"><UiIcon name="globe" /></span>
               <span class="sm-float__label">单点登录</span>
             </div>
-            <div class="sm-float sm-float--5">
+            <div class="sm-float sm-float--5" data-sat="4">
               <span class="sm-float__badge"><UiIcon name="scroll-text" /></span>
               <span class="sm-float__label">安全审计</span>
             </div>
-            </div>
           </div>
+          <figcaption>Passkey、社交登录、多因素认证——汇聚一处，统一管理。</figcaption>
         </figure>
       </div>
     </header>
@@ -691,6 +687,7 @@ const PANORAMA_SPEC = JSON.stringify({
 
     <script is:inline src="/landing/menu.js"></script>
     <script is:inline src="/landing/reveal.js"></script>
+    <script is:inline src="/landing/hero-canvas.js"></script>
     <script is:inline src="/landing/console-tabs.js"></script>
     <script is:inline type="module" src="/assets/diagrams/mount.js"></script>
   </body>

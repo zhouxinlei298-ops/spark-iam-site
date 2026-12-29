@@ -227,9 +227,9 @@
 .sm-hero__inner {
   flex: 1 1 auto;
   display: grid;
+  grid-template-rows: minmax(0, 1fr);
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: clamp(36px, 5vw, 80px);
-  align-items: center;
   max-inline-size: 1240px;
   width: 100%;
   margin: 0 auto;
@@ -370,6 +370,7 @@
   min-block-size: 100%;
   display: grid;
   align-items: center;
+  align-self: stretch;
 }
 .sm-hero__visual figcaption {
   margin-block-start: 18px;
@@ -395,64 +396,6 @@
 @media (prefers-reduced-motion: no-preference) {
 }
 /* 中央身份卡：横版玻璃渐变卡 */
-.sm-idcard {
-  position: absolute;
-  inset-inline: 0;
-  top: 50%;
-  translate: 0 -50%;
-  margin-inline: auto;
-  inline-size: clamp(140px, 20vh, 200px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 8px;
-  padding: 18px;
-
-  background:
-    radial-gradient(120% 130% at 88% 0%, rgb(255 255 255 / 30%), transparent 52%),
-    linear-gradient(135deg, #165dff 0%, #3d7bff 58%, #5c99ff 100%);
-  box-shadow:
-    0 34px 80px -30px rgb(22 93 255 / 65%),
-    inset 0 2px 0 rgb(255 255 255 / 45%),
-    0 0 0 9px rgb(22 93 255 / 14%),
-    0 0 0 20px rgb(22 93 255 / 7%);
-  color: #fff;
-  z-index: 2;
-}
-.sm-idcard__badge {
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  inline-size: clamp(36px, 5vh, 46px);
-  block-size: clamp(36px, 5vh, 46px);
-  border-radius: 50%;
-  background: rgb(255 255 255 / 18%);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 32%);
-}
-.sm-idcard__badge .ui-icon {
-  inline-size: clamp(20px, 2.8vh, 26px);
-  block-size: clamp(20px, 2.8vh, 26px);
-  fill: none;
-  stroke: #fff;
-  stroke-width: 1.6;
-}
-.sm-idcard__text {
-  display: grid;
-  gap: 5px;
-}
-.sm-idcard__text b {
-  font-family: var(--font-display);
-  font-size: clamp(15px, 2vh, 18px);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-.sm-idcard__text i {
-  font-style: normal;
-  font-size: 11.5px;
-  color: rgb(255 255 255 / 80%);
-}
 /* 三张浮动能力卡 */
 .sm-float {
   position: absolute;
@@ -550,9 +493,6 @@
 [data-theme="night"] .sm-float__text i {
   color: rgb(255 255 255 / 62%);
 }
-[data-theme="night"] .sm-orbit__ring {
-  border-color: color-mix(in oklab, #9dc0ff 36%, transparent);
-}
 @media (prefers-reduced-motion: no-preference) {
   .sm-idcard {
     animation: sm-idcard-float 7s ease-in-out infinite alternate;
@@ -565,14 +505,6 @@
   }
   50% {
     transform: translateY(-8px);
-  }
-}
-@keyframes sm-idcard-float {
-  from {
-    translate: 0 -50%;
-  }
-  to {
-    translate: 0 calc(-50% - 10px);
   }
 }
 /* ---------- 数据条：满屏 hero 之后的下一屏（白底大数字） ---------- */
@@ -657,7 +589,7 @@
   color: var(--sm-hero-muted);
 }
 @media (max-width: 980px) {
-  .sm-hero__inner {
+.sm-hero__inner {
     grid-template-columns: minmax(0, 1fr);
   }
   .sm-hero__stats {
@@ -668,6 +600,11 @@
     border-inline-start: 0;
     padding-inline-start: 0;
   }
+}
+/* copy 内容在拉伸高度内垂直居中 */
+.sm-hero__copy {
+  display: grid;
+  align-content: center;
 }
 @media (max-width: 600px) {
   .sm-hero__stats {
@@ -1910,15 +1847,6 @@
 }
 
 /* ---------- 卫星轨道层：五颗卫星沿正圆轨道对称公转（反转自转保持正立） ---------- */
-.sm-orbit__track {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  inline-size: min(100%, 560px);
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  z-index: 3;
-}
 .sm-float {
   position: absolute;
   translate: -50% -50%;
@@ -1941,3 +1869,103 @@
 .sm-float--3 { left: 90%; top: 71%; }
 .sm-float--4 { left: 10%; top: 71%; }
 .sm-float--5 { left: 10%; top: 29%; }
+
+/* ---------- hero canvas：星空/轨道/星球由 Canvas 绘制，卫星 DOM 卡跟随 ---------- */
+.sm-canvas-wrap {
+  position: relative;
+  aspect-ratio: 1.05;
+  margin-block: auto;
+}
+.sm-hero-canvas {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+}
+/* 中央「统一认证」卡：居中于星球上方 */
+.sm-canvas-wrap .sm-core-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  z-index: 2;
+  inline-size: 200px;
+  padding: 22px 18px;
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  background: linear-gradient(135deg, rgb(22 93 255 / 88%), rgb(61 123 255 / 82%));
+  box-shadow:
+    0 24px 56px -20px rgb(22 93 255 / 55%),
+    inset 0 1px 0 rgb(255 255 255 / 40%);
+  backdrop-filter: blur(6px);
+  color: #fff;
+}
+.sm-canvas-wrap .sm-core-card__badge {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 20%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 36%);
+}
+.sm-canvas-wrap .sm-core-card__badge .ui-icon {
+  inline-size: 26px;
+  block-size: 26px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.6;
+}
+.sm-canvas-wrap .sm-core-card__label {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+.sm-canvas-wrap .sm-core-card__sub {
+  font-size: 12px;
+  color: rgb(255 255 255 / 82%);
+}
+/* 卫星 DOM 卡：位置由 hero-canvas.js 逐帧设置 */
+.sm-canvas-wrap .sm-float {
+  /* left/top 由 JS 写入；translate 仅做居中锚点 */
+}
+.sm-float__badge {
+  display: grid;
+  place-items: center;
+  inline-size: 52px;
+  block-size: 52px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--sm-line);
+  box-shadow: 0 10px 28px -12px rgb(15 30 60 / 30%);
+}
+.sm-float__badge .ui-icon {
+  inline-size: 23px;
+  block-size: 23px;
+  fill: none;
+  stroke: var(--sm-accent);
+  stroke-width: 2;
+}
+.sm-float__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sm-ink);
+  white-space: nowrap;
+}
+[data-theme="night"] .sm-float__badge {
+  background: rgb(255 255 255 / 9%);
+  border-color: rgb(255 255 255 / 16%);
+  backdrop-filter: blur(8px);
+}
+[data-theme="night"] .sm-float__badge .ui-icon {
+  stroke: #9dc0ff;
+}
+[data-theme="night"] .sm-float__label {
+  color: rgb(255 255 255 / 88%);
+}
