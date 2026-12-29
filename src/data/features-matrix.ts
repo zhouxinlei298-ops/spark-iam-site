@@ -11,12 +11,13 @@ export interface FeatureGroup {
 export const FEATURE_MATRIX: readonly FeatureGroup[] = [
   {
     name: '统一登录',
-    icon: 'lock',
+    // icons.ts 的 lock/workflow 只有开放 path 片段，显示残缺；换用完整图形
+    icon: 'log-out',
     items: ['登录', '注册', '找回密码', '确认授权', '安全验证', '单点登录（SSO 会话策略）'],
   },
   {
     name: '协议与令牌',
-    icon: 'workflow',
+    icon: 'key-round',
     items: ['OAuth 2.0 / 2.1 授权服务器', 'OpenID Connect 提供方', '授权码 + PKCE', '令牌签发与刷新', 'Scope 目录', 'API 资源目录'],
   },
   {

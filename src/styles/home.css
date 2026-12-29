@@ -340,7 +340,10 @@
 .sm-feature__icon .ui-icon {
   inline-size: 24px;
   block-size: 24px;
-  fill: currentColor;
+  /* kit 的 .ui-icon 是描边语义（base.css：fill none + stroke currentColor），
+     lock/workflow 等是开放 path，覆盖成 fill 会显示残缺——保持描边并加粗 */
+  fill: none;
+  stroke-width: 2;
 }
 .sm-feature__title {
   margin: 18px 0 10px;
@@ -441,7 +444,8 @@
   flex: none;
   inline-size: 14px;
   block-size: 14px;
-  fill: var(--sm-accent);
+  fill: none;
+  stroke-width: 2;
 }
 
 /* ---------- 认证流程编排 ---------- */
@@ -711,7 +715,8 @@
   flex: none;
   inline-size: 18px;
   block-size: 18px;
-  fill: var(--sm-accent);
+  fill: none;
+  stroke-width: 2;
 }
 .sm-mgroup__items {
   margin: 0;
