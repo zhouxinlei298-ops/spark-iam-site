@@ -236,7 +236,8 @@
   margin: 20px 0 0;
   font-size: clamp(1.15rem, 1.6vw, 1.45rem);
   font-weight: 700;
-  color: var(--sm-hero-ink);
+  /* !important：kit 的 h1+p :is 高特异性规则会把紧跟标题的段落压成 --muted（同 sub） */
+  color: var(--sm-hero-ink) !important;
 }
 .sm-hero__sub {
   margin: 20px 0 0;
