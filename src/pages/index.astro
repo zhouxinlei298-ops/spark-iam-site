@@ -217,7 +217,7 @@ const PANORAMA_SPEC = JSON.stringify({
 });
 ---
 <!doctype html>
-<html lang="zh-CN" data-type="software" data-theme="night">
+<html lang="zh-CN" data-type="software" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <!-- 主题初始化：head 同步外链（CSP 合规），读取 localStorage 防止 FOUC -->
@@ -296,32 +296,58 @@ const PANORAMA_SPEC = JSON.stringify({
           }
         </svg>
       </div>
-      <h1 class="sm-hero__brand"><span class="brand-en">Spark</span> IAM</h1>
-      <p class="sm-hero__lead">一个面向多租户、多应用的统一登录与身份权限管理平台</p>
-      <p class="sm-hero__sub">OAuth 2.0 / OpenID Connect 提供方：授权码 + PKCE、单点登录、多因素认证、Passkey 与社交身份源，应用与权限在一处管理。</p>
-      <div class="sm-hero__actions">
-        <a class="sm-btn sm-btn--light" href={CONSOLE_HREF}>进入管理控制台</a>
-        <a class="sm-btn sm-btn--dark" href="/docs/">查看使用文档</a>
+      <div class="sm-hero__inner">
+        <div class="sm-hero__copy">
+          <p class="sm-hero__tag">OAuth 2.1 · OpenID Connect 认证平台</p>
+          <h1 class="sm-hero__title">一个账号，<br />登录<em>所有应用</em></h1>
+          <p class="sm-hero__sub">
+            Spark 统一认证管理平台是 OAuth 2.0 / OpenID Connect 提供方：授权码 + PKCE、单点登录、多因素认证、Passkey 与社交身份源，租户、应用与权限在一处管理。
+          </p>
+          <ul class="sm-hero__feats">
+            <li><b>OAuth 2.1 / OIDC</b><span>标准协议提供方</span></li>
+            <li><b>Passkey · MFA</b><span>多因素与无密码登录</span></li>
+            <li><b>多租户</b><span>组织与应用相互隔离</span></li>
+            <li><b>全链路审计</b><span>登录到运维全程留痕</span></li>
+          </ul>
+          <div class="sm-hero__actions">
+            <a class="sm-btn sm-btn--light" href={CONSOLE_HREF}>进入管理控制台</a>
+            <a class="sm-btn sm-btn--dark" href="/docs/">查看使用文档</a>
+          </div>
+          <p class="sm-hero__meta">
+            {
+              WEB_REPOS.map((repo, i) => (
+                <>
+                  {i > 0 && <span class="sm-hero__sep">|</span>}
+                  <a href={repo.href} target="_blank" rel="noopener noreferrer">前端 {repo.name}</a>
+                </>
+              ))
+            }
+            <span class="sm-hero__sep">|</span>
+            {
+              SERVER_REPOS.map((repo, i) => (
+                <>
+                  {i > 0 && <span class="sm-hero__sep">|</span>}
+                  <a href={repo.href} target="_blank" rel="noopener noreferrer">服务端 {repo.name}</a>
+                </>
+              ))
+            }
+          </p>
+        </div>
+        <figure class="sm-hero__visual">
+          <AppWindow view="signin" />
+          <figcaption>统一登录页示例：正在访问的应用、多种登录方式与 Passkey。</figcaption>
+        </figure>
       </div>
-      <p class="sm-hero__meta">
+      <dl class="sm-hero__stats">
         {
-          WEB_REPOS.map((repo, i) => (
-            <>
-              {i > 0 && <span class="sm-hero__sep">|</span>}
-              <a href={repo.href} target="_blank" rel="noopener noreferrer">前端 {repo.name}</a>
-            </>
+          STATS.map((stat) => (
+            <div class="sm-hero__stat">
+              <dt><b>{stat.value}</b><span>{stat.unit}</span></dt>
+              <dd>{stat.note}</dd>
+            </div>
           ))
         }
-        <span class="sm-hero__sep">|</span>
-        {
-          SERVER_REPOS.map((repo, i) => (
-            <>
-              {i > 0 && <span class="sm-hero__sep">|</span>}
-              <a href={repo.href} target="_blank" rel="noopener noreferrer">服务端 {repo.name}</a>
-            </>
-          ))
-        }
-      </p>
+      </dl>
     </header>
 
     <section class="sm-section sm-steps" id="steps">
@@ -361,16 +387,6 @@ const PANORAMA_SPEC = JSON.stringify({
           ))
         }
       </div>
-      <dl class="sm-stats" data-reveal>
-        {
-          STATS.map((stat) => (
-            <div class="sm-stat">
-              <dt class="sm-stat__num">{stat.value}<small>{stat.unit}</small></dt>
-              <dd class="sm-stat__note">{stat.note}</dd>
-            </div>
-          ))
-        }
-      </dl>
     </section>
 
     <section class="sm-section sm-compare">

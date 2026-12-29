@@ -12,45 +12,7 @@
   --sm-line: #ebecef;
   --sm-accent: var(--p-accent, #165dff);
   --sm-accent-soft: var(--p-accent-soft, #e8f3ff);
-  /* ---------- 主题变量（夜晚为默认；白天由 html[data-theme="light"] 覆盖） ---------- */
-  --sm-nav-bg: #12151d;
-  --sm-nav-ink: #ffffff;
-  --sm-nav-muted: rgb(255 255 255 / 78%);
-  --sm-nav-cta-bg: #ffffff;
-  --sm-nav-cta-ink: var(--sm-ink);
-  --sm-hero-bg: linear-gradient(180deg, #070a14 0%, #0c1224 46%, #16203c 100%);
-  --sm-hero-ink: #ffffff;
-  --sm-hero-sub: rgb(203 214 236 / 92%);
-  --sm-hero-muted: rgb(255 255 255 / 55%);
-  --sm-hero-link: rgb(255 255 255 / 78%);
-  --sm-hero-sep: rgb(255 255 255 / 32%);
-  --sm-brand-a: #ffffff;
-  --sm-brand-b: #9dc0ff;
-  --sm-arc-a: rgb(80 140 255 / 48%);
-  --sm-arc-b: rgb(34 108 255 / 22%);
-  --sm-arc-c: #1a2233;
-  --sm-arc-c2: #161b26;
-  --sm-arc-line: rgb(138 178 255 / 72%);
-  --sm-arc-shadow: rgb(80 140 255 / 55%);
-  --sm-btn-1-bg: #ffffff;
-  --sm-btn-1-ink: var(--sm-ink);
-  --sm-btn-2-bg: rgb(255 255 255 / 10%);
-  --sm-btn-2-ink: #ffffff;
-  --sm-btn-2-hover: rgb(255 255 255 / 16%);
-  --sm-stars-o: 1;
-  --sm-dipper-o: 1;
-  --sm-foot-bg: #12151d;
-  --sm-foot-strong: #ffffff;
-  --sm-foot-ink: rgb(255 255 255 / 55%);
-  --sm-foot-faint: rgb(255 255 255 / 42%);
-  --sm-foot-link: rgb(255 255 255 / 70%);
-  --sm-foot-line: rgb(255 255 255 / 10%);
-  --sm-foot-arc: rgb(64 128 255 / 16%);
-  --sm-foot-arc-line: rgb(122 168 255 / 30%);
-}
-
-/* ---------- 白天模式：浅蓝天空 + 白云地平线，星星淡出 ---------- */
-[data-theme="light"] {
+  /* ---------- 主题变量（白天为默认；夜晚由 html[data-theme="night"] 覆盖） ---------- */
   --sm-nav-bg: rgb(255 255 255 / 88%);
   --sm-nav-ink: #17233d;
   --sm-nav-muted: rgb(23 35 61 / 72%);
@@ -85,7 +47,47 @@
   --sm-foot-line: rgb(23 35 61 / 12%);
   --sm-foot-arc: rgb(22 93 255 / 8%);
   --sm-foot-arc-line: rgb(22 93 255 / 18%);
-}
+  }
+
+  /* ---------- 夜晚模式：深蓝夜空 + 星空 + 北斗 ---------- */
+  [data-theme="night"] {
+  --sm-nav-bg: #12151d;
+  --sm-nav-ink: #ffffff;
+  --sm-nav-muted: rgb(255 255 255 / 78%);
+  --sm-nav-cta-bg: #ffffff;
+  --sm-nav-cta-ink: var(--sm-ink);
+  --sm-hero-bg: linear-gradient(180deg, #070a14 0%, #0c1224 46%, #16203c 100%);
+  --sm-hero-ink: #ffffff;
+  --sm-hero-sub: rgb(203 214 236 / 92%);
+  --sm-hero-muted: rgb(255 255 255 / 55%);
+  --sm-hero-link: rgb(255 255 255 / 78%);
+  --sm-hero-sep: rgb(255 255 255 / 32%);
+  --sm-brand-a: #ffffff;
+  --sm-brand-b: #9dc0ff;
+  --sm-arc-a: rgb(80 140 255 / 48%);
+  --sm-arc-b: rgb(34 108 255 / 22%);
+  --sm-arc-c: #1a2233;
+  --sm-arc-c2: #161b26;
+  --sm-arc-line: rgb(138 178 255 / 72%);
+  --sm-arc-shadow: rgb(80 140 255 / 55%);
+  --sm-btn-1-bg: #ffffff;
+  --sm-btn-1-ink: var(--sm-ink);
+  --sm-btn-2-bg: rgb(255 255 255 / 10%);
+  --sm-btn-2-ink: #ffffff;
+  --sm-btn-2-hover: rgb(255 255 255 / 16%);
+  --sm-stars-o: 1;
+  --sm-dipper-o: 1;
+  --sm-foot-bg: #12151d;
+  --sm-foot-strong: #ffffff;
+  --sm-foot-ink: rgb(255 255 255 / 55%);
+  --sm-foot-faint: rgb(255 255 255 / 42%);
+  --sm-foot-link: rgb(255 255 255 / 70%);
+  --sm-foot-line: rgb(255 255 255 / 10%);
+  --sm-foot-arc: rgb(64 128 255 / 16%);
+  --sm-foot-arc-line: rgb(122 168 255 / 30%);
+  }
+
+/* ---------- 白天模式：浅蓝天空 + 白云地平线，星星淡出 ---------- */
 
 .sm-body {
   margin: 0;
@@ -157,25 +159,29 @@
   background: var(--sm-nav-bg);
 }
 
-/* ---------- Hero：深黑星空 + 底部星球弧光，居中排版 ---------- */
+/* ---------- Hero：左文右图（rustfs 式）；白天浅蓝天空+网格 / 夜晚深蓝夜空+星空 ---------- */
 .sm-hero {
   position: relative;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  /* 首屏占满：视口高度减去 64px 吸顶导航；svh 在移动端地址栏收缩时也保持满屏 */
-  min-height: calc(100vh - 64px);
-  min-height: calc(100svh - 64px);
-  padding: clamp(48px, 8vh, 96px) 24px clamp(72px, 14vh, 144px);
-  text-align: center;
-  color: #fff;
-  /* 夜空渐变：顶部近黑蓝 → 弧光区深蓝，模拟真实夜晚天色 */
+  padding: clamp(36px, 6vh, 80px) clamp(20px, 4vw, 48px) 0;
+  color: var(--sm-hero-ink);
   background: var(--sm-hero-bg);
 }
-/* 星球弧光：底部大椭圆的蓝色辉光边缘 */
+/* 网格纹理：白天清晰、夜晚极淡（让位给星空） */
+.sm-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--sm-hero-ink) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--sm-hero-ink) 5%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+}
+[data-theme="night"] .sm-hero::before {
+  opacity: 0.3;
+}
+/* 星球弧光（夜）/ 白云地平线（昼）：底部大椭圆 */
 .sm-hero::after {
   content: "";
   position: absolute;
@@ -193,46 +199,68 @@
   position: relative;
   z-index: 1;
 }
-.sm-hero__brand {
+.sm-hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  max-inline-size: 1240px;
+  margin: 0 auto;
+}
+.sm-hero__tag {
+  margin: 0 0 18px;
+  font: 500 13px/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--sm-accent);
+}
+.sm-hero__title {
   margin: 0;
-  /* 显式白色：kit 的 system.css 给标题设置了墨色，会盖过 .sm-hero 的继承色 */
   color: var(--sm-hero-ink);
   font-family: var(--font-display);
-  font-size: clamp(3rem, 6vw + 1rem, 5.25rem);
+  font-size: clamp(2.4rem, 3.6vw + 0.7rem, 4rem);
   font-weight: var(--display-weight);
   letter-spacing: var(--display-tracking-xl);
-  line-height: 1.04;
+  line-height: 1.16;
 }
-.sm-hero__brand .brand-en {
-  background-size: 200% 100%;
-  background: linear-gradient(100deg, var(--sm-brand-a) 24%, var(--sm-brand-b) 52%, var(--sm-brand-a) 78%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.sm-hero__title em {
+  font-style: normal;
+  color: var(--sm-accent);
 }
-.sm-body .sm-hero__lead {
-  margin: 26px 0 0;
-  font-size: clamp(1.125rem, 1.5vw, 1.5rem);
+.sm-hero__sub {
+  margin: 20px 0 0;
+  max-inline-size: 36em;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--sm-hero-sub);
+}
+.sm-hero__feats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 26px;
+  margin: 28px 0 0;
+  padding: 22px 0 0;
+  border-block-start: 1px solid color-mix(in oklab, var(--sm-hero-ink) 12%, transparent);
+  list-style: none;
+}
+.sm-hero__feats li {
+  display: grid;
+  gap: 3px;
+}
+.sm-hero__feats b {
+  font-size: 14.5px;
   font-weight: 600;
-  /* 弧光提亮后灰字对比不足：主副标题提到全白/月光蓝白。
-   lead 需 !important：kit system.css 用 :is(.hero-copy > .t-lead 等高特异性参数)
-   的 h1+p 规则把它压成 --muted，普通类选择器赢不了 */
-  color: var(--sm-hero-ink) !important;
 }
-.sm-body .sm-hero__sub {
-  margin: 14px auto 0;
-  max-inline-size: 46em;
-  font-size: 15px;
-  line-height: 1.8;
+.sm-hero__feats span {
+  font-size: 12.5px;
   color: var(--sm-hero-sub);
 }
 .sm-hero__actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 14px;
-  margin-block-start: 34px;
+  margin-block-start: 30px;
 }
+/* 双按钮：主（白天=品牌蓝实心，夜晚=白实心）+ 次（白底描边） */
 .sm-btn {
   display: inline-flex;
   align-items: center;
@@ -257,16 +285,16 @@
 .sm-btn--dark:is(:hover, :focus-visible) {
   background: var(--sm-btn-2-hover);
 }
-.sm-body .sm-hero__meta {
-  margin: 30px 0 0;
+
+.sm-hero__meta {
+  margin-block-start: 26px;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 4px 10px;
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--sm-hero-muted);
 }
-.sm-body .sm-hero__meta a {
+.sm-hero__meta a {
   color: var(--sm-hero-link);
   text-decoration: none;
 }
@@ -275,9 +303,85 @@
   text-decoration: underline;
   text-underline-offset: 0.21em;
 }
-.sm-body .sm-hero__sep {
+.sm-hero__sep {
   color: var(--sm-hero-sep);
 }
+.sm-hero__visual {
+  margin: 0;
+}
+.sm-hero__visual .aw {
+  inline-size: 100%;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 6%), 0 36px 80px -32px rgb(15 30 60 / 45%);
+}
+.sm-hero__visual figcaption {
+  margin-block-start: 12px;
+  font-size: 12.5px;
+  color: var(--sm-hero-muted);
+  text-align: center;
+}
+/* 统计条：hero 底部（rustfs 式大数字 + 竖线分隔） */
+.sm-hero__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-inline-size: 1240px;
+  margin: clamp(44px, 7vh, 76px) auto 0;
+  padding: clamp(20px, 3vh, 30px) 0 clamp(22px, 3vh, 34px);
+  border-block-start: 1px solid color-mix(in oklab, var(--sm-hero-ink) 14%, transparent);
+}
+.sm-hero__stat {
+  padding-inline: 26px;
+  border-inline-start: 1px solid color-mix(in oklab, var(--sm-hero-ink) 12%, transparent);
+}
+.sm-hero__stat:first-child {
+  border-inline-start: 0;
+  padding-inline-start: 0;
+}
+.sm-hero__stat dt {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+}
+.sm-hero__stat b {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 2.4vw, 2.625rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.sm-hero__stat span {
+  font-size: 13px;
+  font-weight: 500;
+}
+.sm-hero__stat dd {
+  margin: 8px 0 0;
+  font: 500 11px/1.5 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--sm-hero-muted);
+}
+@media (max-width: 980px) {
+  .sm-hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sm-hero__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 0;
+  }
+  .sm-hero__stat:nth-child(3) {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+  }
+}
+@media (max-width: 600px) {
+  .sm-hero__stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sm-hero__stat {
+    border-inline-start: 0;
+    padding-inline: 0;
+  }
+}
+
 
 /* ---------- 白底分区通用 ---------- */
 .sm-section {
@@ -423,37 +527,6 @@
 }
 
 /* 统计条：数字 + 单位 + 说明 */
-.sm-stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  max-inline-size: 1080px;
-  margin: 64px auto 0;
-  padding-block-start: 44px;
-  border-block-start: 1px solid var(--sm-line);
-}
-.sm-stats > div {
-  text-align: center;
-}
-.sm-stat__num {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 44px;
-  font-weight: var(--display-weight);
-  line-height: 1;
-  color: var(--sm-accent);
-}
-.sm-stat__num small {
-  margin-inline-start: 6px;
-  font: 500 14px/1 var(--font-text);
-  color: var(--sm-ink);
-}
-.sm-stat__note {
-  margin: 10px 0 0;
-  font-size: 12.5px;
-  line-height: 1.6;
-  color: var(--sm-muted);
-}
 
 /* ---------- 产品视觉：双窗口展示 ---------- */
 .sm-visual {
@@ -1057,8 +1130,8 @@
 .sm-dipper {
   opacity: var(--sm-dipper-o);
   position: absolute;
-  top: 13%;
-  right: 5%;
+  top: 5%;
+  left: 4%;
   inline-size: clamp(150px, 18vw, 260px);
   overflow: visible;
 }
@@ -1404,4 +1477,10 @@
 }
 [data-theme="light"] .sm-theme-toggle .icon-sun {
   display: none;
+}
+[data-theme="night"] .sm-dipper {
+  top: 1%;
+  left: 3%;
+  right: auto;
+  inline-size: clamp(120px, 13vw, 185px);
 }

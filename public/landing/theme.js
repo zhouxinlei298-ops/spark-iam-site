@@ -19,7 +19,7 @@
     if (btn) btn.setAttribute('aria-label', theme === 'light' ? '切换到夜晚模式' : '切换到白天模式');
   };
 
-  apply(read() || 'night');
+  apply(read() || 'light');
 
   const bind = () => {
     const btn = document.querySelector('.sm-theme-toggle');
