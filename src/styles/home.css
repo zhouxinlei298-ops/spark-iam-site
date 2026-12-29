@@ -222,18 +222,24 @@
   z-index: 1;
 }
 .sm-hero__inner {
+  flex: 1 1 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: clamp(32px, 5vw, 72px);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(36px, 5vw, 80px);
   align-items: center;
   max-inline-size: 1240px;
+  width: 100%;
   margin: 0 auto;
+  padding-block: clamp(24px, 5vh, 64px);
 }
 .sm-hero__tag {
-  margin: 0 0 18px;
+  margin: 0 0 24px;
   font: 500 13px/1.4 var(--font-mono);
   letter-spacing: 0.06em;
   color: var(--sm-hero-tag);
+}
+.sm-hero__tag strong {
+  font-weight: 700;
 }
 .sm-hero__tag strong {
   font-weight: 700;
@@ -253,26 +259,24 @@
   color: transparent;
 }
 .sm-hero__lead {
-  margin: 20px 0 0;
+  margin: 24px 0 0;
   font-size: clamp(1.15rem, 1.6vw, 1.45rem);
   font-weight: 700;
-  /* !important：kit 的 h1+p :is 高特异性规则会把紧跟标题的段落压成 --muted（同 sub） */
   color: var(--sm-hero-ink) !important;
 }
 .sm-hero__sub {
-  margin: 20px 0 0;
+  margin: 24px 0 0;
   max-inline-size: 36em;
   font-size: 14.5px;
   line-height: 1.85;
-  /* !important：kit 的 h1+p :is 高特异性规则会把它压成 --muted（同 lead 的处理） */
   color: var(--sm-hero-sub) !important;
 }
 .sm-hero__feats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 26px;
-  margin: 28px 0 0;
-  padding: 22px 0 0;
+  gap: 18px 30px;
+  margin: 36px 0 0;
+  padding: 28px 0 0;
   border-block-start: 1px solid color-mix(in oklab, var(--sm-hero-ink) 12%, transparent);
   list-style: none;
 }
@@ -291,8 +295,8 @@
 .sm-hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-block-start: 30px;
+  gap: 16px;
+  margin-block-start: 40px;
 }
 /* 双按钮：主（白天=品牌蓝实心，夜晚=白实心）+ 次（白底描边） */
 .sm-btn {
@@ -321,7 +325,7 @@
 }
 
 .sm-hero__meta {
-  margin-block-start: 26px;
+  margin-block-start: 34px;
   display: flex;
   flex-wrap: wrap;
   gap: 4px 10px;
@@ -349,14 +353,14 @@
   align-items: center;
 }
 .sm-hero__visual figcaption {
-  margin-block-start: 16px;
+  margin-block-start: 18px;
   font-size: 12.5px;
   color: var(--sm-hero-muted);
   text-align: center;
 }
 .sm-orbit {
   position: relative;
-  min-block-size: 100%;
+  min-block-size: min(58vh, 560px);
 }
 .sm-orbit__ring {
   position: absolute;
