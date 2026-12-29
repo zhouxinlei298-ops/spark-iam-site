@@ -390,7 +390,7 @@
 /* 三张浮动能力卡 */
 .sm-float {
   position: absolute;
-  translate: -50% -50%;
+  translate: -50% calc(-50% - 17px);
   display: grid;
   justify-items: center;
   gap: 7px;
@@ -1988,4 +1988,16 @@
 }
 [data-theme="night"] .sm-float__label {
   color: rgb(255 255 255 / 88%);
+}
+
+/* 卫星徽章自转：缓慢一圈（20s），尊重减弱动效偏好 */
+@media (prefers-reduced-motion: no-preference) {
+  .sm-float__badge {
+    animation: sm-badge-spin 20s linear infinite;
+  }
+}
+@keyframes sm-badge-spin {
+  to {
+    rotate: 360deg;
+  }
 }

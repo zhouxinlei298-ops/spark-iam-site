@@ -157,7 +157,7 @@
       }
     }
 
-    // 轨道（虚线圆）
+    // 主轨道（虚线圆：卫星公转轨道）
     ctx.strokeStyle = P.orbit;
     ctx.lineWidth = 1.2;
     ctx.setLineDash([4, 6]);
@@ -165,6 +165,28 @@
     ctx.arc(cx, cy, R, 0, 6.29);
     ctx.stroke();
     ctx.setLineDash([]);
+
+    // 交叉椭圆轨道线（原子式轨道系统装饰：不同倾角/大小的椭圆交叉）
+    const decoOrbits = [
+      { rx: R * 1.22, ry: R * 0.42, rot: -0.48, alpha: 0.4, dash: [3, 5] },
+      { rx: R * 1.05, ry: R * 0.34, rot: 0.62, alpha: 0.3, dash: [2, 6] },
+      { rx: R * 0.72, ry: R * 0.88, rot: 0.1, alpha: 0.25, dash: [] },
+    ];
+    for (const o of decoOrbits) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(o.rot);
+      ctx.strokeStyle = P.orbit;
+      ctx.globalAlpha = o.alpha;
+      ctx.lineWidth = 1;
+      if (o.dash.length) ctx.setLineDash(o.dash);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, o.rx, o.ry, 0, 0, 6.29);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+      ctx.restore();
+    }
 
     // 星球光晕
     const glow = ctx.createRadialGradient(cx, cy, PR * 0.6, cx, cy, PR * 2.1);
