@@ -90,8 +90,12 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 0;
-  padding: clamp(72px, 12vh, 132px) 24px clamp(96px, 16vh, 168px);
+  /* 首屏占满：视口高度减去 64px 吸顶导航；svh 在移动端地址栏收缩时也保持满屏 */
+  min-height: calc(100vh - 64px);
+  min-height: calc(100svh - 64px);
+  padding: clamp(48px, 8vh, 96px) 24px clamp(72px, 14vh, 144px);
   text-align: center;
   color: #fff;
   background: var(--sm-deep);
