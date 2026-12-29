@@ -234,7 +234,8 @@
   max-inline-size: 1240px;
   width: 100%;
   margin: 0 auto;
-  padding-block: clamp(24px, 5vh, 64px);
+  /* 上侧间距加大：让内容块与 15% 弧线拉开（实测原间距仅 8px） */
+  padding-block: clamp(56px, 10vh, 120px) clamp(24px, 5vh, 64px);
 }
 .sm-hero__tag {
   margin: 0 0 24px;
