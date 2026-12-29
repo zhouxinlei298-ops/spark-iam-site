@@ -210,10 +210,10 @@
 .sm-hero::after {
   content: "";
   position: absolute;
-  /* top 定位：弧顶在 hero 52%，弧光占比控制在一半以内 */
-  inset-inline: -30%;
-  top: 20%;
-  aspect-ratio: 2 / 1;
+  /* 弧光缩窄到 hero 底部：上边缘（~55%）远低于文字区，衰减边界不再接触文字 */
+  inset-inline: -40%;
+  bottom: -87%;
+  aspect-ratio: 3;
   border-radius: 50%;
   background:
     radial-gradient(58% 62% at 50% 0%, var(--sm-arc-a), transparent 64%),
