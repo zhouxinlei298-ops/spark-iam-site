@@ -15,7 +15,7 @@ import homeHref from '../styles/home.css?url';
  */
 
 // 来源：原落地页 NextSteps.vue 的四步接入；detail 为本页补充的实现细节，where 标注对应控制台页面
-const STEPS = [
+const STEPS: Readonly<{ title: string; text: string; detail: string; where: string; code?: string }[]> = [
   {
     title: '新建应用',
     text: '在「应用列表」里新建应用，填写应用名称。',
@@ -39,6 +39,7 @@ const STEPS = [
     text: '应用用授权码 + PKCE 发起登录。用户登录一次，会话有效期内进入其他应用不再登录。',
     detail: '标准授权码流程：应用跳转统一登录 → 用户完成认证 → 平台携授权码回调 → 应用用码换令牌。',
     where: '你的应用 · 只改登录跳转地址',
+    code: 'GET /oauth/authorize?response_type=code&client_id=spark-web&code_challenge=…&code_challenge_method=S256',
   },
 ] as const;
 
@@ -189,6 +190,40 @@ const COMPARISON = [
   {
     bad: '组织、角色、菜单与应用权限难以对齐',
     good: '租户、组织、角色、菜单与应用接入在一处管理',
+  },
+] as const;
+
+/** 生态兼容：六种接入形态（全部基于标准 OIDC / OAuth 流程，无专有 SDK）。 */
+const ECOSYSTEM = [
+  {
+    tag: 'WEB',
+    title: 'Web 后端应用',
+    text: '授权码 + PKCE：应用 302 跳转统一登录，回调换取令牌。Java、Go、Node 等任意后端按标准 SDK 接入。',
+  },
+  {
+    tag: 'SPA',
+    title: '单页应用',
+    text: '前端直连授权与令牌端点，PKCE 保护授权码，没有后端也能安全接入。',
+  },
+  {
+    tag: 'MOBILE',
+    title: '移动应用',
+    text: '系统浏览器发起登录、自定义 scheme 回调；Passkey 在移动端同样可用。',
+  },
+  {
+    tag: 'PROXY',
+    title: '反向代理 / 网关',
+    text: '配合 oauth2-proxy 类网关在入口处完成鉴权，后端服务零改动。',
+  },
+  {
+    tag: 'CLI',
+    title: 'CLI 与桌面端',
+    text: '设备授权流程适合无浏览器的终端；桌面应用走本地回调端口。',
+  },
+  {
+    tag: 'SERVICE',
+    title: '服务间调用',
+    text: '客户端凭证模式（client credentials）为服务到服务的调用签发令牌。',
   },
 ] as const;
 
@@ -363,6 +398,9 @@ const PANORAMA_SPEC = JSON.stringify({
               <p class="sm-step__text">{step.text}</p>
               <p class="sm-step__detail">{step.detail}</p>
               <p class="sm-step__where">{step.where}</p>
+              {'code' in step && step.code ? (
+                <pre class="sm-step__code"><code>{step.code}</code></pre>
+              ) : null}
             </li>
           ))
         }
@@ -421,6 +459,7 @@ const PANORAMA_SPEC = JSON.stringify({
         {
           FEATURE_MATRIX.map((group) => (
             <div class="sm-mgroup" data-reveal>
+              <span class="sm-mgroup__tag">{group.tag}</span>
               <h3 class="sm-mgroup__head">
                 <span class="sm-mgroup__icon"><UiIcon name={group.icon} /></span>
                 <span class="sm-mgroup__name">{group.name}</span>
@@ -540,6 +579,24 @@ const PANORAMA_SPEC = JSON.stringify({
       </p>
     </section>
 
+    <section class="sm-section sm-eco">
+      <p class="sm-tag" data-reveal>生态兼容</p>
+      <h2 class="sm-h2" data-reveal>标准协议，随处接入</h2>
+      <p class="sm-eco__lead" data-reveal>
+        只要是讲标准 OIDC / OAuth 的客户端，都能直接把登录交给 Spark IAM——不需要专有 SDK。
+      </p>
+      <div class="sm-eco__grid">
+        {
+          ECOSYSTEM.map((item) => (
+            <div class="sm-eco__card" data-reveal>
+              <span class="sm-eco__tag">{item.tag}</span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
     <section class="sm-section sm-resources">
       <h2 class="sm-h2" data-reveal>开源双仓，随时自托管</h2>
       <div class="sm-resources__grid">

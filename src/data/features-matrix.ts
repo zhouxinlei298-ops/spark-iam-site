@@ -10,15 +10,25 @@ export interface FeatureGroup {
   items: readonly string[];
 }
 
+/** 卡片右上角的 mono 类别角标（rustfs 式小标签）。 */
+export interface FeatureGroup {
+  name: string;
+  icon: string;
+  tag: string;
+  items: readonly string[];
+}
+
 export const FEATURE_MATRIX: readonly FeatureGroup[] = [
   {
     name: '统一登录',
     icon: 'log-out',
+    tag: 'SSO',
     items: ['登录、注册、找回密码', '确认授权与安全验证', '单点登录（SSO 会话策略）'],
   },
   {
     name: '协议与令牌',
     icon: 'key-round',
+    tag: 'PROTOCOL',
     items: [
       'OAuth 2.0 / 2.1 授权服务器',
       'OpenID Connect 提供方',
@@ -30,6 +40,7 @@ export const FEATURE_MATRIX: readonly FeatureGroup[] = [
   {
     name: '身份源与验证',
     icon: 'globe',
+    tag: 'IDP',
     items: [
       '账号密码',
       '社交身份源（GitHub · Gitee）',
@@ -41,6 +52,7 @@ export const FEATURE_MATRIX: readonly FeatureGroup[] = [
   {
     name: '组织与权限',
     icon: 'users',
+    tag: 'TENANT',
     items: [
       '租户管理',
       '组织类别、组织列表',
@@ -51,6 +63,7 @@ export const FEATURE_MATRIX: readonly FeatureGroup[] = [
   {
     name: '应用接入',
     icon: 'grid',
+    tag: 'APP',
     items: [
       '应用列表',
       'OIDC 客户端配置',
@@ -62,6 +75,7 @@ export const FEATURE_MATRIX: readonly FeatureGroup[] = [
   {
     name: '安全审计与运维',
     icon: 'refresh-cw',
+    tag: 'AUDIT',
     items: [
       'IAM 安全审计',
       '登录日志、操作日志审计',
