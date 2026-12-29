@@ -372,8 +372,28 @@ const PANORAMA_SPEC = JSON.stringify({
           </p>
         </div>
         <figure class="sm-hero__visual">
-          <AppWindow view="signin" />
-          <figcaption>统一登录页示例：正在访问的应用、多种登录方式与 Passkey。</figcaption>
+          <div class="sm-orbit" aria-hidden="true">
+            <span class="sm-orbit__ring"></span>
+            <span class="sm-orbit__ring sm-orbit__ring--2"></span>
+            <div class="sm-core-card">
+              <span class="sm-core-card__icon"><UiIcon name="shield-check" /></span>
+              <span class="sm-core-card__label">统一认证</span>
+              <span class="sm-core-card__sub">一个账号 · 全部应用</span>
+            </div>
+            <div class="sm-float-card sm-float-card--1">
+              <UiIcon name="key-round" /><span>Passkey 登录</span>
+            </div>
+            <div class="sm-float-card sm-float-card--2">
+              <UiIcon name="users" /><span>社交身份源</span>
+            </div>
+            <div class="sm-float-card sm-float-card--3">
+              <UiIcon name="fingerprint-pattern" /><span>多因素认证</span>
+            </div>
+            <div class="sm-float-card sm-float-card--4">
+              <UiIcon name="grid" /><span>多租户隔离</span>
+            </div>
+          </div>
+          <figcaption>Passkey、社交登录、多因素认证——各种认证方式，汇聚一处。</figcaption>
         </figure>
       </div>
       <dl class="sm-hero__stats">
