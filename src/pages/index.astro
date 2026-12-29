@@ -94,7 +94,8 @@ const STATS = [
   { value: '6', unit: '大管理域', note: '工作台、组织权限、应用身份、审计、租户、运维' },
 ] as const;
 
-/** hero 星空：确定性伪随机（固定 seed），每次构建/刷新的星空一致；每 6 颗出一颗亮星。 */
+/** hero 夜空：确定性伪随机（固定 seed），每次构建/刷新的星空一致。
+    三档星星（微星/常规/亮星）；两成星星沿对角「银河带」聚集，模拟真实夜空。 */
 function seeded(seed: number) {
   return () => {
     seed = (seed * 1664525 + 1013904223) % 4294967296;
@@ -102,17 +103,30 @@ function seeded(seed: number) {
   };
 }
 const rand = seeded(20261229);
-const STARS = Array.from({ length: 24 }, (_, i) => {
-  const bright = i % 6 === 0;
+const STARS = Array.from({ length: 42 }, (_, i) => {
+  const kind = i % 8 === 0 ? 'bright' : i % 3 === 0 ? 'micro' : 'normal';
   return {
     x: (2 + rand() * 96).toFixed(2),
-    y: (4 + rand() * 68).toFixed(2),
-    size: (bright ? 2.4 + rand() * 0.8 : 1 + rand() * 1.2).toFixed(2),
+    y: (4 + rand() * 66).toFixed(2),
+    size: (kind === 'bright' ? 2.4 + rand() * 0.8 : kind === 'micro' ? 0.7 + rand() * 0.4 : 1.2 + rand() * 1).toFixed(2),
     duration: (2.6 + rand() * 3.4).toFixed(2),
     delay: (rand() * 6).toFixed(2),
-    bright,
+    kind,
   };
 });
+// 银河带：14 颗微星沿「左下 → 右上」对角密集分布，模拟星带
+const MILKY = Array.from({ length: 14 }, () => {
+  const t = rand();
+  return {
+    x: (6 + t * 86).toFixed(2),
+    y: (72 - t * 60 + (rand() - 0.5) * 14).toFixed(2),
+    size: (0.7 + rand() * 0.9).toFixed(2),
+    duration: (3 + rand() * 3).toFixed(2),
+    delay: (rand() * 6).toFixed(2),
+    kind: 'micro',
+  };
+});
+const ALL_STARS = [...STARS, ...MILKY];
 
 // 两个产品视觉窗口各自的三条要点
 const VISUAL_POINTS = {
@@ -210,9 +224,9 @@ const PANORAMA_SPEC = JSON.stringify({
     <header class="sm-hero" id="top">
       <div class="sm-stars" aria-hidden="true">
         {
-          STARS.map((star) => (
+          ALL_STARS.map((star) => (
             <span
-              class:list={["sm-star", { "sm-star--bright": star.bright }]}
+              class:list={["sm-star", { "sm-star--bright": star.kind === 'bright', "sm-star--micro": star.kind === 'micro' }]}
               style={`left:${star.x}%;top:${star.y}%;inline-size:${star.size}px;block-size:${star.size}px;--d:${star.duration}s;--dl:-${star.delay}s;`}
             />
           ))
