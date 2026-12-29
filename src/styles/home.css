@@ -384,7 +384,7 @@
 
 /* ---------- 产品视觉：双窗口展示 ---------- */
 .sm-visual {
-  /* 底色交替：features 白 → matrix 灰 → visual 白 → console 灰 → … */
+  /* 浅色分区统一白底（用户口径：与「几分钟接入一个应用」一致） */
   background: #fff;
 }
 .sm-visual__grid {
@@ -656,9 +656,9 @@
   }
 }
 
-/* ---------- 功能全景：六组目录（灰底白卡，3×2 满格） ---------- */
+/* ---------- 功能全景：六组目录（白底，卡片靠边框与柔和阴影分层，3×2 满格） ---------- */
 .sm-matrix {
-  background: var(--sm-panel);
+  background: #fff;
 }
 .sm-matrix__lead {
   max-inline-size: 46em;
@@ -680,6 +680,8 @@
   border-radius: 14px;
   background: #fff;
   border: 1px solid var(--sm-line);
+  /* 统一白底后靠柔和常驻阴影分层（与 .aw 窗口同款姿态） */
+  box-shadow: 0 1px 2px rgb(0 0 0 / 4%), 0 10px 26px -18px rgb(30 31 36 / 14%);
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 .sm-mgroup:is(:hover, :focus-within) {
@@ -746,9 +748,9 @@
   opacity: 0.55;
 }
 
-/* ---------- 管理面窗口墙（灰底衬托白窗口） ---------- */
+/* ---------- 管理面窗口墙 ---------- */
 .sm-console {
-  background: var(--sm-panel);
+  background: #fff;
 }
 .sm-console__grid {
   display: grid;
