@@ -74,8 +74,8 @@
   --sm-arc-b: rgb(34 108 255 / 22%);
   --sm-arc-c: #1a2233;
   --sm-arc-c2: #161b26;
-  --sm-arc-line: rgb(138 178 255 / 72%);
-  --sm-arc-shadow: rgb(80 140 255 / 55%);
+  --sm-arc-line: rgb(150 185 255 / 85%);
+  --sm-arc-shadow: rgb(80 140 255 / 68%);
   --sm-btn-1-bg: #ffffff;
   --sm-btn-1-ink: var(--sm-ink);
   --sm-btn-2-bg: rgb(255 255 255 / 10%);
@@ -210,13 +210,12 @@
 .sm-hero::after {
   content: "";
   position: absolute;
-  /* 弧光在 hero 底部：弧面位于内容与卫星之下，不干扰上方文字 */
-  inset-inline: -30%;
-  bottom: -45%;
+  inset-inline: -25%;
+  bottom: -52%;
   aspect-ratio: 2 / 1;
   border-radius: 50%;
   background:
-    radial-gradient(58% 62% at 50% 0%, var(--sm-arc-a), transparent 78%),
+    radial-gradient(58% 62% at 50% 0%, var(--sm-arc-a), transparent 64%),
     radial-gradient(100% 100% at 50% 0%, var(--sm-arc-b), var(--sm-arc-c) 58%, var(--sm-arc-c2) 100%);
   box-shadow: 0 -1px 0 0 var(--sm-arc-line), 0 -20px 72px -10px var(--sm-arc-shadow);
   pointer-events: none;
@@ -384,19 +383,14 @@
 }
 .sm-orbit__ring {
   position: absolute;
-  left: 50%;
   top: 50%;
-  inline-size: min(100%, clamp(420px, 62vh, 560px));
-  aspect-ratio: 1;
+  left: 50%;
   translate: -50% -50%;
-  border: 1.5px dashed color-mix(in oklab, var(--p-accent) 30%, transparent);
+  inline-size: min(78%, 440px);
+  aspect-ratio: 1;
   border-radius: 50%;
+  border: 1.5px dashed color-mix(in oklab, var(--p-accent) 32%, transparent);
   z-index: 1;
-}
-.sm-orbit__ring--2 {
-  inline-size: min(76%, 440px);
-  border-style: solid;
-  border-color: color-mix(in oklab, var(--p-accent) 12%, transparent);
 }
 @media (prefers-reduced-motion: no-preference) {
 }
@@ -462,20 +456,36 @@
 /* 三张浮动能力卡 */
 .sm-float {
   position: absolute;
+  translate: -50% -50%;
   display: grid;
   justify-items: center;
-  gap: 8px;
+  gap: 7px;
   z-index: 4;
 }
 .sm-float__badge {
   display: grid;
   place-items: center;
-  inline-size: clamp(44px, 6vh, 54px);
+  inline-size: 54px;
   aspect-ratio: 1;
   border-radius: 50%;
   background: #fff;
   border: 1px solid var(--sm-line);
   box-shadow: 0 10px 28px -12px rgb(15 30 60 / 30%);
+}
+.sm-float__badge .ui-icon {
+  inline-size: 24px;
+  block-size: 24px;
+  fill: none;
+  stroke: var(--sm-accent);
+  stroke-width: 2;
+}
+[data-theme="night"] .sm-float__badge {
+  background: rgb(255 255 255 / 9%);
+  border-color: rgb(255 255 255 / 16%);
+  backdrop-filter: blur(8px);
+}
+[data-theme="night"] .sm-float__badge .ui-icon {
+  stroke: #9dc0ff;
 }
 .sm-float__badge .ui-icon {
   inline-size: clamp(19px, 2.7vh, 24px);
@@ -489,6 +499,9 @@
   font-weight: 600;
   color: var(--sm-ink);
   white-space: nowrap;
+}
+[data-theme="night"] .sm-float__label {
+  color: rgb(255 255 255 / 88%);
 }
 .sm-float__icon .ui-icon {
   inline-size: 18px;
@@ -538,19 +551,7 @@
   color: rgb(255 255 255 / 62%);
 }
 [data-theme="night"] .sm-orbit__ring {
-  border-color: color-mix(in oklab, #9dc0ff 34%, transparent);
-}
-[data-theme="night"] .sm-orbit__ring--front {
-  border-color: color-mix(in oklab, #9dc0ff 42%, transparent);
-}
-.sm-orbit__ring--front {
-  transform: rotateX(58deg) rotateZ(-16deg);
-  clip-path: inset(52% 0 0 0);
-  z-index: 3;
-  border-color: color-mix(in oklab, #9dc0ff 38%, transparent);
-}
-[data-theme="night"] .sm-orbit__ring--2 {
-  border-color: rgb(255 255 255 / 10%);
+  border-color: color-mix(in oklab, #9dc0ff 36%, transparent);
 }
 @media (prefers-reduced-motion: no-preference) {
   .sm-idcard {
@@ -1926,27 +1927,17 @@
   gap: 7px;
   z-index: 4;
 }
-.sm-float--1 { top: 7%; left: 50%; translate: -50% 0; z-index: 4; }
-.sm-float--2 { top: 58%; left: 100%; translate: -50% 0; z-index: 4; }
-.sm-float--3 { top: 58%; left: 0; translate: -50% 0; z-index: 4; }
-.sm-float--4 { left: 16%; top: 88%; }
-.sm-float--5 { left: 50%; top: 97%; }
 
 /* 卫星统一浮动：同周期小幅呼吸，相位错开（尊重减弱动效偏好） */
 @media (prefers-reduced-motion: no-preference) {
   .sm-float {
     animation: sm-float 5.5s ease-in-out infinite;
   }
-  .sm-float--2 {
-    animation-delay: 0.4s;
-  }
-  .sm-float--3 {
-    animation-delay: 0.8s;
-  }
-  .sm-float--4 {
-    animation-delay: 1.2s;
-  }
-  .sm-float--5 {
-    animation-delay: 1.6s;
-  }
-}
+        }
+
+/* 五颗卫星：轨道圆周等距五点（72° 间隔），与星球中心等距 */
+.sm-float--1 { left: 50%; top: 8%; }
+.sm-float--2 { left: 90%; top: 29%; }
+.sm-float--3 { left: 90%; top: 71%; }
+.sm-float--4 { left: 10%; top: 71%; }
+.sm-float--5 { left: 10%; top: 29%; }
