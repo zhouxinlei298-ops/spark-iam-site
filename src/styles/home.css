@@ -210,9 +210,9 @@
 .sm-hero::after {
   content: "";
   position: absolute;
-  /* top 定位：椭圆上边缘在 hero 55%，弧线平缓贯穿下部、两端垂出页面 */
+  /* top 定位：弧顶在 hero 52%，弧光占比控制在一半以内 */
   inset-inline: -30%;
-  top: 55%;
+  top: 20%;
   aspect-ratio: 2 / 1;
   border-radius: 50%;
   background:
