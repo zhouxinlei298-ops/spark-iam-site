@@ -72,8 +72,8 @@
   --sm-page-arc-fill: color-mix(in oklab, #9dc0ff 9%, transparent);
   --sm-arc-a: rgb(80 140 255 / 48%);
   --sm-arc-b: rgb(34 108 255 / 22%);
-  --sm-arc-c: #1a2233;
-  --sm-arc-c2: #161b26;
+  --sm-arc-c: #22304f;
+  --sm-arc-c2: #16203c;
   --sm-arc-line: rgb(150 185 255 / 85%);
   --sm-arc-shadow: rgb(80 140 255 / 68%);
   --sm-btn-1-bg: #ffffff;
@@ -210,15 +210,19 @@
 .sm-hero::after {
   content: "";
   position: absolute;
-  /* 弧光缩窄到 hero 底部：上边缘（~55%）远低于文字区，衰减边界不再接触文字 */
-  inset-inline: -30%;
-  top: 15%;
-  aspect-ratio: 2 / 1;
+  /* 顶部下弯弧形色块：巨大圆（圆心在上方远处）的下缘，弧线中间低两端高，
+     走向与水平文字错开；文字浮在弧面色块上保持清晰 */
+  inset-inline: -40%;
+  top: -334%;
+  aspect-ratio: 1.6 / 1;
   border-radius: 50%;
-  background:
-    radial-gradient(58% 62% at 50% 0%, var(--sm-arc-a), transparent 64%),
-    radial-gradient(100% 100% at 50% 0%, var(--sm-arc-b), var(--sm-arc-c) 58%, var(--sm-arc-c2) 100%);
-  box-shadow: 0 -1px 0 0 var(--sm-arc-line), 0 -20px 72px -10px var(--sm-arc-shadow);
+  background: linear-gradient(
+    180deg,
+    var(--sm-arc-c2) 0%,
+    var(--sm-arc-c) 42%,
+    var(--sm-arc-b) 72%,
+    transparent 96%
+  );
   pointer-events: none;
 }
 .sm-hero > * {
