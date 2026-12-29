@@ -216,13 +216,16 @@
   top: -334%;
   aspect-ratio: 1.6 / 1;
   border-radius: 50%;
-  background: linear-gradient(
-    180deg,
-    var(--sm-arc-c2) 0%,
-    var(--sm-arc-c) 42%,
-    var(--sm-arc-b) 72%,
-    transparent 96%
-  );
+  background:
+    /* 弧面光晕：椭圆光斑叠加在色块上（A/B 对比用，不喜欢可移除这一层） */
+    radial-gradient(58% 46% at 50% 58%, var(--sm-arc-a), transparent 74%),
+    linear-gradient(
+      180deg,
+      var(--sm-arc-c2) 0%,
+      var(--sm-arc-c) 42%,
+      var(--sm-arc-b) 72%,
+      transparent 96%
+    );
   pointer-events: none;
 }
 .sm-hero > * {
