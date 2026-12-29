@@ -338,13 +338,17 @@ const PANORAMA_SPEC = JSON.stringify({
       <p class="sm-tag" data-reveal>功能全景</p>
       <h2 class="sm-h2" data-reveal>从登录到运维的完整功能目录</h2>
       <p class="sm-matrix__lead" data-reveal>
-        七组能力，每一项都是管理控制台里的一个页面、菜单或配置项——不是概念清单，是点开就能用的功能。
+        六组能力，每一项都是管理控制台里的一个页面、菜单或配置项——不是概念清单，是点开就能用的功能。
       </p>
       <div class="sm-matrix__grid">
         {
           FEATURE_MATRIX.map((group) => (
             <div class="sm-mgroup" data-reveal>
-              <h3 class="sm-mgroup__head"><UiIcon name={group.icon} />{group.name}</h3>
+              <h3 class="sm-mgroup__head">
+                <span class="sm-mgroup__icon"><UiIcon name={group.icon} /></span>
+                <span class="sm-mgroup__name">{group.name}</span>
+                <span class="sm-mgroup__count">{group.items.length} 类</span>
+              </h3>
               <ul class="sm-mgroup__items">
                 {group.items.map((item) => (
                   <li>{item}</li>
