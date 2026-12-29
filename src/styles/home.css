@@ -1026,3 +1026,270 @@
     inline-size: clamp(120px, 34vw, 170px);
   }
 }
+
+/* ---------- 为什么选择：×/✓ 两列对照表（借鉴 rustfs） ---------- */
+.sm-compare__lead {
+  max-inline-size: 46em;
+  margin: 18px auto 0;
+  text-align: center;
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--sm-muted);
+}
+.sm-compare__table {
+  max-inline-size: 1080px;
+  margin: 44px auto 0;
+  border: 1px solid var(--sm-line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+}
+.sm-compare__head,
+.sm-compare__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.sm-compare__head > span {
+  padding: 14px 22px;
+  font: 500 12px/1 var(--font-mono);
+  letter-spacing: 0.12em;
+}
+.sm-compare__head > .is-bad {
+  color: var(--sm-muted);
+}
+.sm-compare__head > .is-good {
+  color: var(--sm-accent);
+}
+.sm-compare__head,
+.sm-compare__row + .sm-compare__row,
+.sm-compare__row:first-of-type {
+  border-block-start: 1px solid var(--sm-line);
+}
+.sm-compare__head {
+  border-block-start: 0;
+}
+.sm-compare__bad,
+.sm-compare__good {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px 22px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.sm-compare__bad {
+  color: var(--sm-muted);
+}
+.sm-compare__row .sm-compare__bad {
+  border-inline-end: 1px solid var(--sm-line);
+}
+.sm-compare__good {
+  color: var(--sm-ink);
+  font-weight: 500;
+}
+.sm-compare__mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  margin-block-start: 1px;
+  border-radius: 50%;
+}
+.sm-compare__mark .ui-icon {
+  inline-size: 11px;
+  block-size: 11px;
+  fill: none;
+  stroke-width: 2.2;
+}
+.sm-compare__mark.is-x {
+  border: 1px solid var(--sm-line);
+  color: var(--sm-muted);
+}
+.sm-compare__mark.is-check {
+  background: var(--sm-accent-soft);
+  color: var(--sm-accent);
+}
+@media (max-width: 700px) {
+  .sm-compare__head,
+  .sm-compare__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sm-compare__row .sm-compare__bad {
+    border-inline-end: 0;
+    padding-block-end: 0;
+  }
+  .sm-compare__head > .is-bad {
+    display: none;
+  }
+}
+
+/* ---------- 管理面联动面板：tab 矩阵 + 单窗口展示 ---------- */
+.sm-console__tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-inline-size: 1240px;
+  margin: 44px auto 0;
+}
+.sm-console__tab {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--sm-line);
+  border-radius: 12px;
+  background: #fff;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+.sm-console__tab:is(:hover, :focus-visible) {
+  border-color: color-mix(in oklab, var(--p-accent) 40%, var(--sm-line));
+}
+.sm-console__tab.is-active {
+  border-color: color-mix(in oklab, var(--p-accent) 45%, var(--sm-line));
+  background: color-mix(in oklab, var(--p-accent) 4%, #fff);
+  box-shadow: inset 3px 0 0 0 var(--sm-accent);
+}
+.sm-console__tab-tag {
+  font: 500 11px/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  color: var(--sm-accent);
+}
+.sm-console__tab-icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 34px;
+  block-size: 34px;
+  border-radius: 9px;
+  background: var(--sm-accent-soft);
+  color: var(--sm-accent);
+}
+.sm-console__tab-icon .ui-icon {
+  inline-size: 18px;
+  block-size: 18px;
+  fill: none;
+  stroke-width: 2;
+}
+.sm-console__tab.is-active .sm-console__tab-icon {
+  background: var(--sm-accent);
+  color: #fff;
+}
+.sm-console__tab-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--sm-ink);
+}
+.sm-console__panels {
+  max-inline-size: 1080px;
+  margin: 0 auto;
+}
+.sm-console__panel {
+  margin: 32px auto 0;
+}
+.sm-console__panel .aw {
+  inline-size: 100%;
+}
+.sm-console__panel figcaption h3 {
+  margin: 16px 0 6px;
+  font-size: 15.5px;
+  font-weight: 600;
+}
+.sm-console__panel figcaption p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--sm-muted);
+}
+/* 无 JS 时四面板平铺；JS 就绪后只显示激活面板 */
+.sm-console.js-ready .sm-console__panel:not(.is-active) {
+  display: none;
+}
+@media (max-width: 900px) {
+  .sm-console__tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .sm-console__tabs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- 页脚：多列结构（深底 + 倒弧光保留） ---------- */
+.sm-foot__inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 32px;
+  max-inline-size: 1240px;
+  margin: 0 auto;
+  padding: clamp(40px, 6vh, 64px) clamp(20px, 4vw, 48px) 0;
+}
+.sm-foot__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff;
+}
+.sm-foot__logo img {
+  display: block;
+  inline-size: 24px;
+  block-size: 25px;
+}
+.sm-foot__desc {
+  margin: 0;
+  max-inline-size: 34em;
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgb(255 255 255 / 55%);
+}
+.sm-foot__col {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+.sm-foot__col h3 {
+  margin: 0 0 4px;
+  font: 500 12px/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 40%);
+}
+.sm-foot__col a {
+  color: rgb(255 255 255 / 70%);
+  text-decoration: none;
+  font-size: 14px;
+}
+.sm-foot__col a:is(:hover, :focus-visible) {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.21em;
+}
+.sm-foot__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 18px;
+  max-inline-size: 1240px;
+  margin: 36px auto 0;
+  padding: 18px clamp(20px, 4vw, 48px) 0;
+  border-block-start: 1px solid rgb(255 255 255 / 10%);
+  font-size: 12.5px;
+  color: rgb(255 255 255 / 42%);
+}
+@media (max-width: 900px) {
+  .sm-foot__inner {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .sm-foot__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -158,10 +158,38 @@ const FLOW = [
 
 // 管理面窗口墙：来源原落地页 ConsoleStory.vue 的三个视图 + 客户端配置视图
 const CONSOLE_WINDOWS = [
-  { view: 'audit', title: 'IAM 安全审计', text: '登录、授权、账号锁定等事件逐条可查，错误码定位原因。' },
-  { view: 'client', title: 'OIDC 客户端配置', text: '登录与注销回调地址、启用 PKCE、资源 URI 与受众。' },
-  { view: 'sso', title: 'SSO 会话策略', text: '会话有效期内进入其他应用不再登录，登出一处生效。' },
-  { view: 'error', title: '认证异常页', text: '尝试次数过多时账号临时限制，给出返回应用的出口。' },
+  { view: 'audit', tag: 'AUDIT', icon: 'scroll-text', title: 'IAM 安全审计', text: '登录、授权、账号锁定等事件逐条可查，错误码定位原因。' },
+  { view: 'client', tag: 'OIDC', icon: 'grid', title: 'OIDC 客户端配置', text: '登录与注销回调地址、启用 PKCE、资源 URI 与受众。' },
+  { view: 'sso', tag: 'SSO', icon: 'users', title: 'SSO 会话策略', text: '会话有效期内进入其他应用不再登录，登出一处生效。' },
+  { view: 'error', tag: 'ERROR', icon: 'triangle-alert', title: '认证异常页', text: '尝试次数过多时账号临时限制，给出返回应用的出口。' },
+] as const;
+
+/** 对比表：自研或拼装 vs Spark IAM（借鉴 rustfs 官网的两列对照版式）。 */
+const COMPARISON = [
+  {
+    bad: '每个应用各自实现登录与账号体系，用户体验割裂',
+    good: '一处登录，全部应用复用；会话有效期内不再重复认证',
+  },
+  {
+    bad: '令牌签发、刷新与撤销逻辑分散在各个应用里',
+    good: 'OAuth 2.1 / OIDC 标准流程，令牌集中签发与统一撤销',
+  },
+  {
+    bad: '认证流程写死在代码里，改一次流程要动多处',
+    good: '认证流程可编排：租户级增删节点、调整顺序，不动应用代码',
+  },
+  {
+    bad: '密码、社交登录、多因素各自拼装，口径不一',
+    good: 'Passkey、社交身份源、MFA 开箱即用，策略按租户配置',
+  },
+  {
+    bad: '安全审计分散在应用日志里，事后难以追溯',
+    good: '登录、授权、流程解析与字段揭示审计全留痕',
+  },
+  {
+    bad: '组织、角色、菜单与应用权限难以对齐',
+    good: '租户、组织、角色、菜单与应用接入在一处管理',
+  },
 ] as const;
 
 // 平台全景图 spec：来源原落地页 PlatformMap.vue 的 bowtie 关系图（diagrams/mount.js 渲染）
@@ -334,6 +362,28 @@ const PANORAMA_SPEC = JSON.stringify({
       </dl>
     </section>
 
+    <section class="sm-section sm-compare">
+      <p class="sm-tag" data-reveal>为什么选择</p>
+      <h2 class="sm-h2" data-reveal>Spark IAM 与自研认证</h2>
+      <p class="sm-compare__lead" data-reveal>
+        当标准协议、可编排的认证流程与可追溯的审计，比重复造轮子更重要时，Spark IAM 是更合适的选择。
+      </p>
+      <div class="sm-compare__table" data-reveal>
+        <div class="sm-compare__head">
+          <span class="sm-compare__col-label is-bad">自研或拼装</span>
+          <span class="sm-compare__col-label is-good">Spark IAM</span>
+        </div>
+        {
+          COMPARISON.map((row) => (
+            <div class="sm-compare__row">
+              <div class="sm-compare__bad"><span class="sm-compare__mark is-x"><UiIcon name="x" /></span>{row.bad}</div>
+              <div class="sm-compare__good"><span class="sm-compare__mark is-check"><UiIcon name="check" /></span>{row.good}</div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
     <section class="sm-section sm-matrix">
       <p class="sm-tag" data-reveal>功能全景</p>
       <h2 class="sm-h2" data-reveal>从登录到运维的完整功能目录</h2>
@@ -392,10 +442,28 @@ const PANORAMA_SPEC = JSON.stringify({
     <section class="sm-section sm-console">
       <p class="sm-tag" data-reveal>管理面一览</p>
       <h2 class="sm-h2" data-reveal>审计、客户端与会话，看得见也管得住</h2>
-      <div class="sm-console__grid">
+      <!-- 点击矩阵格切换下方联动窗口（console-tabs.js，无 JS 时四个面板全部平铺） -->
+      <div class="sm-console__tabs" role="tablist" aria-label="管理面板块">
+        {
+          CONSOLE_WINDOWS.map((win, i) => (
+            <button
+              class="sm-console__tab"
+              type="button"
+              role="tab"
+              data-panel={win.view}
+              aria-selected={i === 0 ? 'true' : 'false'}
+            >
+              <span class="sm-console__tab-tag">{win.tag}</span>
+              <span class="sm-console__tab-icon"><UiIcon name={win.icon} /></span>
+              <span class="sm-console__tab-title">{win.title}</span>
+            </button>
+          ))
+        }
+      </div>
+      <div class="sm-console__panels">
         {
           CONSOLE_WINDOWS.map((win) => (
-            <figure class="sm-console__item" data-reveal>
+            <figure class="sm-console__panel" data-panel={win.view}>
               <AppWindow view={win.view} />
               <figcaption>
                 <h3>{win.title}</h3>
@@ -484,14 +552,44 @@ const PANORAMA_SPEC = JSON.stringify({
     </section>
 
     <footer class="sm-foot">
-      <p class="sm-foot__note">
-        <span><span class="brand-en">Spark</span> 统一认证管理平台</span>
+      <div class="sm-foot__inner">
+        <div class="sm-foot__brand">
+          <p class="sm-foot__logo">
+            <img src="/landing/spark-logo.svg" alt="" width="24" height="25" />
+            <span><span class="brand-en">Spark</span> 统一认证管理平台</span>
+          </p>
+          <p class="sm-foot__desc">OAuth 2.0 / OpenID Connect 提供方：多租户、多应用的统一登录与身份权限管理。</p>
+        </div>
+        <nav class="sm-foot__col" aria-label="产品">
+          <h3>产品</h3>
+          <a href={CONSOLE_HREF}>管理控制台</a>
+          <a href="/docs/">使用文档</a>
+          <a href="#steps">接入步骤</a>
+        </nav>
+        <nav class="sm-foot__col" aria-label="开源仓库">
+          <h3>开源仓库</h3>
+          {
+            [...WEB_REPOS, ...SERVER_REPOS].map((repo) => (
+              <a href={repo.href} target="_blank" rel="noopener noreferrer">{repo.name} · {repo.label}</a>
+            ))
+          }
+        </nav>
+        <nav class="sm-foot__col" aria-label="资源">
+          <h3>资源</h3>
+          <a href="#flow">认证流程编排</a>
+          <a href="#panorama">平台全景</a>
+          <a href="#top">回到顶部</a>
+        </nav>
+      </div>
+      <div class="sm-foot__bar">
+        <span>© 2026 Spark 统一认证管理平台</span>
         <span>产品名称与标志归其各自所有者所有。</span>
-      </p>
+      </div>
     </footer>
 
     <script is:inline src="/landing/menu.js"></script>
     <script is:inline src="/landing/reveal.js"></script>
+    <script is:inline src="/landing/console-tabs.js"></script>
     <script is:inline type="module" src="/assets/diagrams/mount.js"></script>
   </body>
 </html>
