@@ -192,6 +192,20 @@
   color: var(--sm-hero-ink);
   background: var(--sm-hero-bg);
 }
+/* 星球弧光（夜）/ 白云地平线（昼）：弧顶 hero 20%，弧面占比 80% */
+.sm-hero::after {
+  content: "";
+  position: absolute;
+  inset-inline: -30%;
+  top: 20%;
+  aspect-ratio: 2 / 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(58% 62% at 50% 0%, var(--sm-arc-a), transparent 64%),
+    radial-gradient(100% 100% at 50% 0%, var(--sm-arc-b), var(--sm-arc-c) 58%, var(--sm-arc-c2) 100%);
+  box-shadow: 0 -1px 0 0 var(--sm-arc-line), 0 -20px 72px -10px var(--sm-arc-shadow);
+  pointer-events: none;
+}
 /* 网格纹理：白天清晰、夜晚极淡（让位给星空） */
 .sm-hero::before {
   content: "";
@@ -205,28 +219,6 @@
 }
 [data-theme="night"] .sm-hero::before {
   opacity: 0.3;
-}
-/* 星球弧光（夜）/ 白云地平线（昼）：底部大椭圆 */
-.sm-hero::after {
-  content: "";
-  position: absolute;
-  /* 顶部下弯弧形色块：巨大圆（圆心在上方远处）的下缘，弧线中间低两端高，
-     走向与水平文字错开；文字浮在弧面色块上保持清晰 */
-  inset-inline: -40%;
-  top: -334%;
-  aspect-ratio: 1.6 / 1;
-  border-radius: 50%;
-  background:
-    /* 弧面光晕：椭圆光斑叠加在色块上（A/B 对比用，不喜欢可移除这一层） */
-    radial-gradient(58% 46% at 50% 58%, var(--sm-arc-a), transparent 74%),
-    linear-gradient(
-      180deg,
-      var(--sm-arc-c2) 0%,
-      var(--sm-arc-c) 42%,
-      var(--sm-arc-b) 72%,
-      transparent 96%
-    );
-  pointer-events: none;
 }
 .sm-hero > * {
   position: relative;
@@ -1004,10 +996,7 @@
   }
 
   /* hero：星球弧光呼吸、品牌字微光扫过（星点由 .sm-star 各自闪烁） */
-  .sm-hero::after {
-    animation: sm-glow 11s ease-in-out infinite alternate;
-  }
-  .sm-hero__title {
+    .sm-hero__title {
     animation: sm-sheen 9s ease-in-out infinite alternate;
   }
 
