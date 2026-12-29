@@ -382,15 +382,19 @@
 }
 .sm-orbit__ring {
   position: absolute;
-  inset: 8% 4%;
-  border: 1.5px dashed color-mix(in oklab, var(--p-accent) 24%, transparent);
+  left: 50%;
+  top: 50%;
+  inline-size: min(100%, 560px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 1.5px dashed color-mix(in oklab, var(--p-accent) 30%, transparent);
   border-radius: 50%;
+  z-index: 1;
 }
 .sm-orbit__ring--2 {
-  inset: 20% 10%;
+  inline-size: min(76%, 440px);
   border-style: solid;
-  border-color: color-mix(in oklab, #9dc0ff 22%, transparent);
-  transform: rotateX(58deg) rotateZ(-16deg);
+  border-color: color-mix(in oklab, var(--p-accent) 12%, transparent);
 }
 @media (prefers-reduced-motion: no-preference) {
 }
@@ -482,6 +486,7 @@
   font-size: 12px;
   font-weight: 600;
   color: var(--sm-ink);
+  white-space: nowrap;
 }
 .sm-float__icon .ui-icon {
   inline-size: 18px;
@@ -504,11 +509,9 @@
   font-size: 11px;
   color: var(--sm-muted);
 }
-.sm-float--1 { top: 8%; left: 2%; z-index: 4; }
-.sm-float--2 { top: 40%; right: 0; z-index: 4; }
-.sm-float--3 { bottom: 8%; left: 6%; z-index: 4; }
-.sm-float--4 { top: 16%; right: 7%; z-index: 4; }
-.sm-float--5 { bottom: 4%; right: 20%; z-index: 4; }
+
+
+
 [data-theme="night"] .sm-float__badge {
   background: rgb(255 255 255 / 9%);
   border-color: rgb(255 255 255 / 16%);
@@ -533,7 +536,7 @@
   color: rgb(255 255 255 / 62%);
 }
 [data-theme="night"] .sm-orbit__ring {
-  border-color: color-mix(in oklab, #9dc0ff 26%, transparent);
+  border-color: color-mix(in oklab, #9dc0ff 34%, transparent);
 }
 [data-theme="night"] .sm-orbit__ring--front {
   border-color: color-mix(in oklab, #9dc0ff 42%, transparent);
@@ -548,11 +551,6 @@
   border-color: rgb(255 255 255 / 10%);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .sm-float--1 { animation: sm-float 5.4s ease-in-out 0s infinite; }
-  .sm-float--2 { animation: sm-float 6.2s ease-in-out 0.8s infinite; }
-  .sm-float--3 { animation: sm-float 5.8s ease-in-out 1.5s infinite; }
-  .sm-float--4 { animation: sm-float 6.6s ease-in-out 0.5s infinite; }
-  .sm-float--5 { animation: sm-float 7.2s ease-in-out 1.1s infinite; }
   .sm-idcard {
     animation: sm-idcard-float 7s ease-in-out infinite alternate;
   }
@@ -1906,4 +1904,47 @@
   font-size: 12px;
   font-weight: 400;
   color: var(--sm-foot-ink);
+}
+
+/* ---------- 卫星轨道层：五颗卫星沿正圆轨道对称公转（反转自转保持正立） ---------- */
+.sm-orbit__track {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  inline-size: min(100%, 560px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  z-index: 3;
+}
+.sm-float {
+  position: absolute;
+  translate: -50% -50%;
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  z-index: 4;
+}
+.sm-float--1 { left: 1%; top: 44%; }
+.sm-float--2 { left: 99%; top: 44%; }
+.sm-float--3 { left: 84%; top: 88%; }
+.sm-float--4 { left: 16%; top: 88%; }
+.sm-float--5 { left: 50%; top: 97%; }
+
+/* 卫星统一浮动：同周期小幅呼吸，相位错开（尊重减弱动效偏好） */
+@media (prefers-reduced-motion: no-preference) {
+  .sm-float {
+    animation: sm-float 5.5s ease-in-out infinite;
+  }
+  .sm-float--2 {
+    animation-delay: 0.4s;
+  }
+  .sm-float--3 {
+    animation-delay: 0.8s;
+  }
+  .sm-float--4 {
+    animation-delay: 1.2s;
+  }
+  .sm-float--5 {
+    animation-delay: 1.6s;
+  }
 }
