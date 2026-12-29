@@ -217,9 +217,11 @@ const PANORAMA_SPEC = JSON.stringify({
 });
 ---
 <!doctype html>
-<html lang="zh-CN" data-type="software">
+<html lang="zh-CN" data-type="software" data-theme="night">
   <head>
     <meta charset="utf-8" />
+    <!-- 主题初始化：head 同步外链（CSP 合规），读取 localStorage 防止 FOUC -->
+    <script is:inline src="/landing/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Spark 统一认证管理平台：多租户、多应用的统一登录与身份权限管理</title>
     <meta
@@ -260,6 +262,15 @@ const PANORAMA_SPEC = JSON.stringify({
       </a>
       <a class="menu__docs" href="/docs/">使用文档</a>
       <a href="#steps" data-ts-keep>接入步骤</a>
+      <button class="sm-theme-toggle" type="button" aria-label="切换白天/夜晚模式">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42M17.66 6.34l1.42-1.42" />
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
       <a class="sm-nav__cta" href={CONSOLE_HREF}>进入管理控制台</a>
     </nav>
 
