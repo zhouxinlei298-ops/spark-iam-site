@@ -147,6 +147,7 @@
   line-height: 1.04;
 }
 .sm-hero__brand .brand-en {
+  background-size: 200% 100%;
   background: linear-gradient(100deg, #fff 24%, #9dc0ff 52%, #fff 78%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -294,6 +295,20 @@
   line-height: 1.75;
   color: var(--sm-muted);
 }
+.sm-step__detail {
+  margin: 12px 0 0;
+  padding-block-start: 12px;
+  border-block-start: 1px dashed var(--sm-line);
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--sm-muted);
+}
+.sm-step__where {
+  margin: 14px 0 0;
+  font: 500 12px/1 var(--font-mono);
+  letter-spacing: 0.02em;
+  color: var(--sm-accent);
+}
 
 /* ---------- 主要特性：4 列图标卡（nacos 式细分隔线） ---------- */
 .sm-features {
@@ -401,6 +416,85 @@
   color: var(--sm-muted);
   text-align: center;
 }
+.sm-visual__points {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sm-visual__points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--sm-line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 12.5px;
+  color: var(--sm-muted);
+}
+.sm-visual__points .ui-icon {
+  flex: none;
+  inline-size: 14px;
+  block-size: 14px;
+  fill: var(--sm-accent);
+}
+
+/* ---------- 认证流程编排 ---------- */
+.sm-flow__lead {
+  max-inline-size: 46em;
+  margin: 18px auto 0;
+  text-align: center;
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--sm-muted);
+}
+.sm-flow__track {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 10px;
+  max-inline-size: 1080px;
+  margin: 40px auto 0;
+  padding: 0;
+  list-style: none;
+}
+.sm-flow__node {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  align-content: center;
+  min-inline-size: 168px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: var(--sm-panel);
+  text-align: center;
+}
+.sm-flow__name {
+  font-size: 15px;
+  font-weight: 600;
+}
+.sm-flow__note {
+  font-size: 12px;
+  color: var(--sm-muted);
+}
+.sm-flow__arrow {
+  display: grid;
+  place-items: center;
+  padding-inline: 4px;
+  color: var(--sm-accent);
+  font-size: 18px;
+}
+.sm-flow__foot {
+  margin: 26px auto 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--sm-muted);
+}
 
 /* ---------- 资源 ---------- */
 .sm-resources__grid {
@@ -420,7 +514,13 @@
   font-size: 15px;
   font-weight: 600;
 }
-.sm-resource p {
+.sm-resource__desc {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--sm-muted);
+}
+.sm-resource__links {
   margin: 0;
   display: flex;
   flex-wrap: wrap;
@@ -489,5 +589,87 @@
   .sm-feature:first-child {
     border-block-start: 0;
     padding-block-start: 8px;
+  }
+}
+
+/* ---------- 滚动入场与动效（reveal.js 加 .is-in；尊重 prefers-reduced-motion） ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.62s ease, transform 0.62s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+  /* 组内子项依次入场：第 2/3/4 个分别延迟 90/180/270ms */
+  .sm-steps__grid > :nth-child(2),
+  .sm-features__grid > :nth-child(2),
+  .sm-resources__grid > :nth-child(2),
+  .sm-visual__grid > :nth-child(2) {
+    transition-delay: 90ms;
+  }
+  .sm-steps__grid > :nth-child(3),
+  .sm-features__grid > :nth-child(3),
+  .sm-resources__grid > :nth-child(3) {
+    transition-delay: 180ms;
+  }
+  .sm-steps__grid > :nth-child(4),
+  .sm-features__grid > :nth-child(4),
+  .sm-resources__grid > :nth-child(4) {
+    transition-delay: 270ms;
+  }
+
+  /* hero：星点缓慢闪烁、星球弧光呼吸、品牌字微光扫过 */
+  .sm-hero::before {
+    animation: sm-twinkle 7s ease-in-out infinite alternate;
+  }
+  .sm-hero::after {
+    animation: sm-glow 11s ease-in-out infinite alternate;
+  }
+  .sm-hero__brand .brand-en {
+    animation: sm-sheen 9s ease-in-out infinite alternate;
+  }
+
+  /* 卡片 hover 微提升 */
+  .sm-step,
+  .sm-resource {
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+  .sm-step:is(:hover, :focus-within),
+  .sm-resource:is(:hover, :focus-within) {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px -16px rgb(30 31 36 / 28%);
+  }
+  .sm-feature__icon {
+    transition: transform 180ms ease;
+  }
+  .sm-feature:is(:hover, :focus-within) .sm-feature__icon {
+    transform: scale(1.08);
+  }
+}
+@keyframes sm-twinkle {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sm-glow {
+  from {
+    opacity: 0.82;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sm-sheen {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: 100% 0;
   }
 }
