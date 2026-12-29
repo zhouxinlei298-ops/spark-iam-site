@@ -87,10 +87,6 @@ const FEATURES = [
   },
 ] as const;
 
-// 来源：原落地页 PlatformMap.vue 的 STATS
-const STATS = [
-  { value: '6', unit: '大管理域', note: '工作台、组织权限、应用身份、审计、租户、运维' },
-] as const;
 
 /** hero 夜空：确定性伪随机（固定 seed），每次构建/刷新的星空一致。
     三档星星（微星/常规/亮星）；两成星星沿对角「银河带」聚集，模拟真实夜空。 */
@@ -398,19 +394,6 @@ const PANORAMA_SPEC = JSON.stringify({
     </header>
 
 
-    <!-- 数据条：满屏 hero 之后的下一屏，完整展示 -->
-    <section class="sm-stats-band" aria-label="平台能力数据">
-      <dl class="sm-stats-band__grid">
-        {
-          STATS.map((stat) => (
-            <div class="sm-stats-band__item">
-              <dt><b>{stat.value}</b><span>{stat.unit}</span></dt>
-              <dd>{stat.note}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </section>
     <section class="sm-section sm-steps" id="steps">
       <p class="sm-tag" data-reveal>快速接入</p>
       <h2 class="sm-h2" data-reveal>几分钟接入一个应用</h2>
