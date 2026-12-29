@@ -128,6 +128,20 @@ const MILKY = Array.from({ length: 22 }, () => {
 });
 const ALL_STARS = [...STARS, ...MILKY];
 
+/** 北斗七星：按真实相对位置排列（斗口四星 + 弯柄三星），连线为极淡虚线辅助辨认。
+    坐标为 64×88 viewBox 内的手绘归一化值；闪烁周期顺序错开。 */
+const DIPPER_STARS = [
+  { name: '天枢', x: 44, y: 30, d: 0 },
+  { name: '天璇', x: 50, y: 44, d: 0.8 },
+  { name: '天玑', x: 38, y: 54, d: 1.6 },
+  { name: '天权', x: 33, y: 40, d: 2.4 },
+  { name: '玉衡', x: 24, y: 37, d: 3.2 },
+  { name: '开阳', x: 13, y: 39, d: 4 },
+  { name: '摇光', x: 2, y: 50, d: 4.8 },
+] as const;
+// 斗身（四星闭合）+ 柄（三星延伸）
+const DIPPER_PATH = 'M44 30 L50 44 L38 54 L33 40 Z M33 40 L24 37 L13 39 L2 50';
+
 // 两个产品视觉窗口各自的三条要点
 const VISUAL_POINTS = {
   signin: ['正在访问的应用始终可见', 'Passkey / 社交 / 账号密码并行', '认证页可换成租户自己的品牌'],
@@ -231,6 +245,17 @@ const PANORAMA_SPEC = JSON.stringify({
             />
           ))
         }
+        <svg class="sm-dipper" viewBox="0 0 64 88" aria-hidden="true">
+          <path class="sm-dipper__line" d={DIPPER_PATH} fill="none" />
+          {
+            DIPPER_STARS.map((star) => (
+              <g class="sm-dipper__star" style={`--d:${4 + star.d / 2}s;--dl:-${star.d}s;`}>
+                <circle class="sm-dipper__halo" cx={star.x} cy={star.y} r={2.6} />
+                <circle class="sm-dipper__core" cx={star.x} cy={star.y} r={1.5} />
+              </g>
+            ))
+          }
+        </svg>
       </div>
       <h1 class="sm-hero__brand"><span class="brand-en">Spark</span> IAM</h1>
       <p class="sm-hero__lead">一个面向多租户、多应用的统一登录与身份权限管理平台</p>
