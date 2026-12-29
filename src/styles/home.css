@@ -186,6 +186,9 @@
   position: relative;
   overflow: hidden;
   padding: clamp(36px, 6vh, 80px) clamp(20px, 4vw, 48px) 0;
+  /* 首屏占满：视口高度减去 64px 吸顶导航，任何视口自适应贴底 */
+  min-height: calc(100vh - 64px);
+  min-height: calc(100svh - 64px);
   color: var(--sm-hero-ink);
   background: var(--sm-hero-bg);
 }
@@ -375,7 +378,7 @@
 }
 .sm-orbit {
   position: relative;
-  min-block-size: min(58vh, 560px);
+  min-block-size: 100%;
 }
 .sm-orbit__ring {
   position: absolute;
@@ -398,14 +401,14 @@
   top: 50%;
   translate: 0 -50%;
   margin-inline: auto;
-  inline-size: min(60%, 270px);
+  inline-size: min(46%, 200px);
   aspect-ratio: 1;
   border-radius: 50%;
   display: grid;
   place-items: center;
   align-content: center;
-  gap: 10px;
-  padding: 20px;
+  gap: 8px;
+  padding: 18px;
 
   background:
     radial-gradient(120% 130% at 88% 0%, rgb(255 255 255 / 30%), transparent 52%),
@@ -413,8 +416,8 @@
   box-shadow:
     0 34px 80px -30px rgb(22 93 255 / 65%),
     inset 0 2px 0 rgb(255 255 255 / 45%),
-    0 0 0 12px rgb(22 93 255 / 14%),
-    0 0 0 26px rgb(22 93 255 / 7%);
+    0 0 0 9px rgb(22 93 255 / 14%),
+    0 0 0 20px rgb(22 93 255 / 7%);
   color: #fff;
   z-index: 2;
 }
@@ -422,15 +425,15 @@
   display: inline-grid;
   place-items: center;
   flex: none;
-  inline-size: 56px;
-  block-size: 56px;
+  inline-size: 46px;
+  block-size: 46px;
   border-radius: 50%;
   background: rgb(255 255 255 / 18%);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 32%);
 }
 .sm-idcard__badge .ui-icon {
-  inline-size: 32px;
-  block-size: 32px;
+  inline-size: 26px;
+  block-size: 26px;
   fill: none;
   stroke: #fff;
   stroke-width: 1.6;
@@ -441,36 +444,44 @@
 }
 .sm-idcard__text b {
   font-family: var(--font-display);
-  font-size: 21px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
 .sm-idcard__text i {
   font-style: normal;
-  font-size: 12.5px;
+  font-size: 11.5px;
   color: rgb(255 255 255 / 80%);
 }
 /* 三张浮动能力卡 */
 .sm-float {
   position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 11px 15px;
-  border-radius: 14px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  z-index: 4;
+}
+.sm-float__badge {
+  display: grid;
+  place-items: center;
+  inline-size: 54px;
+  aspect-ratio: 1;
+  border-radius: 50%;
   background: #fff;
   border: 1px solid var(--sm-line);
-  box-shadow: 0 12px 36px -14px rgb(15 30 60 / 30%);
-  white-space: nowrap;
+  box-shadow: 0 10px 28px -12px rgb(15 30 60 / 30%);
 }
-.sm-float__icon {
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  inline-size: 34px;
-  block-size: 34px;
-  border-radius: 10px;
-  background: var(--sm-accent-soft);
+.sm-float__badge .ui-icon {
+  inline-size: 24px;
+  block-size: 24px;
+  fill: none;
+  stroke: var(--sm-accent);
+  stroke-width: 2;
+}
+.sm-float__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sm-ink);
 }
 .sm-float__icon .ui-icon {
   inline-size: 18px;
@@ -493,13 +504,19 @@
   font-size: 11px;
   color: var(--sm-muted);
 }
-.sm-float--1 { top: 9%; left: 0; z-index: 4; }
-.sm-float--2 { top: 42%; right: -1%; z-index: 4; }
-.sm-float--3 { bottom: 10%; left: 4%; z-index: 4; }
-[data-theme="night"] .sm-float {
-  background: rgb(255 255 255 / 7%);
-  border-color: rgb(255 255 255 / 14%);
+.sm-float--1 { top: 8%; left: 2%; z-index: 4; }
+.sm-float--2 { top: 40%; right: 0; z-index: 4; }
+.sm-float--3 { bottom: 8%; left: 6%; z-index: 4; }
+[data-theme="night"] .sm-float__badge {
+  background: rgb(255 255 255 / 9%);
+  border-color: rgb(255 255 255 / 16%);
   backdrop-filter: blur(8px);
+}
+[data-theme="night"] .sm-float__badge .ui-icon {
+  stroke: #9dc0ff;
+}
+[data-theme="night"] .sm-float__label {
+  color: rgb(255 255 255 / 88%);
 }
 [data-theme="night"] .sm-float__icon {
   background: rgb(255 255 255 / 10%);
