@@ -210,9 +210,9 @@
 .sm-hero::after {
   content: "";
   position: absolute;
-  /* 宽平椭圆：弧顶压在 hero 中下部（~56%），左右两端伸出页面两侧，不拱向导航 */
+  /* 宽平椭圆：弧顶在 hero 顶部（~15%），左右两端伸出页面两侧 */
   inset-inline: -60%;
-  top: 56%;
+  top: 15%;
   aspect-ratio: 2 / 1;
   border-radius: 50%;
   background:
