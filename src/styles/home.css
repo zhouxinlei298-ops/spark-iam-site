@@ -220,16 +220,23 @@
 }
 .sm-hero__title {
   margin: 0;
-  color: var(--sm-hero-ink);
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 3.6vw + 0.7rem, 4rem);
+  font-size: clamp(3rem, 4.6vw + 0.8rem, 4.75rem);
   font-weight: var(--display-weight);
   letter-spacing: var(--display-tracking-xl);
-  line-height: 1.16;
+  line-height: 1.05;
+  /* 白天=品牌蓝渐变 / 夜晚=白→淡蓝渐变（--sm-brand-a/b 随主题） */
+  background: linear-gradient(100deg, var(--sm-brand-a) 24%, var(--sm-brand-b) 52%, var(--sm-brand-a) 78%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-.sm-hero__title em {
-  font-style: normal;
-  color: var(--sm-accent);
+.sm-hero__lead {
+  margin: 20px 0 0;
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  font-weight: 700;
+  color: var(--sm-hero-ink);
 }
 .sm-hero__sub {
   margin: 20px 0 0;
@@ -772,7 +779,7 @@
   .sm-hero::after {
     animation: sm-glow 11s ease-in-out infinite alternate;
   }
-  .sm-hero__brand .brand-en {
+  .sm-hero__title {
     animation: sm-sheen 9s ease-in-out infinite alternate;
   }
 
