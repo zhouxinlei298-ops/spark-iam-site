@@ -507,6 +507,8 @@
 .sm-float--1 { top: 8%; left: 2%; z-index: 4; }
 .sm-float--2 { top: 40%; right: 0; z-index: 4; }
 .sm-float--3 { bottom: 8%; left: 6%; z-index: 4; }
+.sm-float--4 { top: 16%; right: 7%; z-index: 4; }
+.sm-float--5 { bottom: 4%; right: 20%; z-index: 4; }
 [data-theme="night"] .sm-float__badge {
   background: rgb(255 255 255 / 9%);
   border-color: rgb(255 255 255 / 16%);
@@ -549,6 +551,8 @@
   .sm-float--1 { animation: sm-float 5.4s ease-in-out 0s infinite; }
   .sm-float--2 { animation: sm-float 6.2s ease-in-out 0.8s infinite; }
   .sm-float--3 { animation: sm-float 5.8s ease-in-out 1.5s infinite; }
+  .sm-float--4 { animation: sm-float 6.6s ease-in-out 0.5s infinite; }
+  .sm-float--5 { animation: sm-float 7.2s ease-in-out 1.1s infinite; }
   .sm-idcard {
     animation: sm-idcard-float 7s ease-in-out infinite alternate;
   }
