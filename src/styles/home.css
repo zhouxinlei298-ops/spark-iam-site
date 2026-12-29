@@ -216,7 +216,7 @@
   aspect-ratio: 2 / 1;
   border-radius: 50%;
   background:
-    radial-gradient(58% 62% at 50% 0%, var(--sm-arc-a), transparent 64%),
+    radial-gradient(58% 62% at 50% 0%, var(--sm-arc-a), transparent 78%),
     radial-gradient(100% 100% at 50% 0%, var(--sm-arc-b), var(--sm-arc-c) 58%, var(--sm-arc-c2) 100%);
   box-shadow: 0 -1px 0 0 var(--sm-arc-line), 0 -20px 72px -10px var(--sm-arc-shadow);
   pointer-events: none;
