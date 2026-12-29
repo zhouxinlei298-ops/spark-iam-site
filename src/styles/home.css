@@ -115,7 +115,11 @@
     radial-gradient(2px 2px at 78% 44%, rgb(255 255 255 / 80%), transparent 60%),
     radial-gradient(1px 1px at 88% 26%, rgb(255 255 255 / 55%), transparent 60%),
     radial-gradient(1.4px 1.4px at 8% 66%, rgb(255 255 255 / 45%), transparent 60%),
-    radial-gradient(1.4px 1.4px at 93% 68%, rgb(255 255 255 / 45%), transparent 60%);
+    radial-gradient(1.4px 1.4px at 93% 68%, rgb(255 255 255 / 45%), transparent 60%),
+    /* 三颗亮星：更大的核 + 十字光晕，提升精致度 */
+    radial-gradient(2.6px 2.6px at 30% 46%, rgb(255 255 255 / 95%), transparent 62%),
+    radial-gradient(2.2px 2.2px at 71% 12%, rgb(255 255 255 / 90%), transparent 62%),
+    radial-gradient(2.4px 2.4px at 87% 58%, rgb(255 255 255 / 88%), transparent 62%);
   pointer-events: none;
 }
 /* 星球弧光：底部大椭圆的蓝色辉光边缘 */
@@ -599,12 +603,13 @@
 
 /* ---------- 滚动入场与动效（reveal.js 加 .is-in；尊重 prefers-reduced-motion） ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  [data-reveal] {
+  /* 只有 JS 可用（reveal.js 给根节点加了 .js-reveal）才允许初始隐藏 */
+  .js-reveal [data-reveal] {
     opacity: 0;
     transform: translateY(18px);
     transition: opacity 0.62s ease, transform 0.62s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
-  [data-reveal].is-in {
+  .js-reveal [data-reveal].is-in {
     opacity: 1;
     transform: none;
   }
@@ -826,4 +831,102 @@
   .sm-matrix__grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* ---------- 背景装饰体系：延续 hero 的「星空 / 星球弧光」主题 ----------
+   全部纯 CSS 渐变，透明度压在 14% 以下，只给分区提供呼吸感，不与内容争抢。
+   .sm-section 统一开启 relative + overflow，装饰伪元素 z-index 0、内容 z-index 1。 */
+.sm-section {
+  position: relative;
+  overflow: hidden;
+}
+.sm-section > * {
+  position: relative;
+  z-index: 1;
+}
+.sm-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* 快速接入：顶部中央一道从 hero 星球「照下来」的品牌色光晕 */
+.sm-steps::before {
+  background: radial-gradient(52% 38% at 50% -6%, color-mix(in oklab, var(--p-accent) 7%, transparent), transparent 70%);
+}
+
+/* 主要特性：右上角两道同心圆环（呼应星球弧线） */
+.sm-features::before {
+  background:
+    radial-gradient(40% 34% at 86% 4%, color-mix(in oklab, var(--p-accent) 5%, transparent), transparent 72%);
+}
+.sm-features::after {
+  content: "";
+  position: absolute;
+  top: -150px;
+  right: -130px;
+  inline-size: 430px;
+  block-size: 430px;
+  border: 1.5px solid color-mix(in oklab, var(--p-accent) 15%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.sm-features > .sm-h2::after {
+  content: none;
+}
+/* 圆环的第二圈：挂在网格容器之后，避免与特性列的竖线混淆 */
+.sm-features__grid::before {
+  content: "";
+  position: absolute;
+  top: -96px;
+  right: -56px;
+  inline-size: 300px;
+  block-size: 300px;
+  border: 1px solid color-mix(in oklab, var(--p-accent) 11%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.sm-features__grid {
+  position: relative;
+}
+.sm-features__grid > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 产品一览：左下一枚淡光斑，衬托白窗口 */
+.sm-visual::before {
+  background: radial-gradient(36% 42% at 12% 96%, color-mix(in oklab, var(--p-accent) 5%, transparent), transparent 70%);
+}
+
+/* 认证流程编排：流程条下方一道地平线光晕 */
+.sm-flow::before {
+  background: radial-gradient(46% 30% at 50% 64%, color-mix(in oklab, var(--p-accent) 6%, transparent), transparent 72%);
+}
+
+/* 资源区：左下淡光斑 */
+.sm-resources::before {
+  background: radial-gradient(40% 46% at 8% 100%, color-mix(in oklab, var(--p-accent) 5%, transparent), transparent 70%);
+}
+
+/* 页脚：顶部倒置弧光，与 hero 星球首尾呼应 */
+.sm-foot {
+  position: relative;
+  overflow: hidden;
+}
+.sm-foot::before {
+  content: "";
+  position: absolute;
+  inset-inline: -30%;
+  top: -82%;
+  aspect-ratio: 2 / 1;
+  border-radius: 50%;
+  background: radial-gradient(58% 62% at 50% 100%, rgb(64 128 255 / 16%), transparent 62%);
+  box-shadow: 0 1px 0 0 rgb(122 168 255 / 30%);
+  pointer-events: none;
+}
+.sm-foot > * {
+  position: relative;
+  z-index: 1;
 }

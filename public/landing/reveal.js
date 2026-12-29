@@ -3,6 +3,9 @@
 (() => {
   const els = document.querySelectorAll('[data-reveal]');
   if (!els.length) return;
+  // 渐进增强：只有 JS 可用时才允许「初始隐藏」；无 JS/爬虫/打印环境内容直接可见
+  document.documentElement.classList.add('js-reveal');
+  addEventListener('beforeprint', () => els.forEach((el) => el.classList.add('is-in')));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced || !('IntersectionObserver' in window)) {
     els.forEach((el) => el.classList.add('is-in'));
