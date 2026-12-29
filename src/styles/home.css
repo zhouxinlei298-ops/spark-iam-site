@@ -27,6 +27,8 @@
   --sm-brand-a: #165dff;
   --sm-brand-b: #5c99ff;
   --sm-hero-tag: #165dff;
+  --sm-page-arc-line: color-mix(in oklab, #165dff 45%, transparent);
+  --sm-page-arc-fill: color-mix(in oklab, #165dff 10%, #ffffff);
   --sm-arc-a: rgb(255 255 255 / 82%);
   --sm-arc-b: rgb(214 232 255 / 55%);
   --sm-arc-c: #eaf2ff;
@@ -66,6 +68,8 @@
   --sm-brand-a: #ffffff;
   --sm-brand-b: #9dc0ff;
   --sm-hero-tag: #9dc0ff;
+  --sm-page-arc-line: color-mix(in oklab, #9dc0ff 55%, transparent);
+  --sm-page-arc-fill: color-mix(in oklab, #9dc0ff 9%, transparent);
   --sm-arc-a: rgb(80 140 255 / 48%);
   --sm-arc-b: rgb(34 108 255 / 22%);
   --sm-arc-c: #1a2233;
@@ -92,11 +96,27 @@
 /* ---------- 白天模式：浅蓝天空 + 白云地平线，星星淡出 ---------- */
 
 .sm-body {
+  position: relative;
+  isolation: isolate;
   margin: 0;
   background: #fff;
   color: var(--sm-ink);
   font-family: var(--font-text);
   -webkit-font-smoothing: antialiased;
+}
+/* 贯穿整个首页的大弧形：圆心在页底下方中央，弧线从首屏一直延伸到页尾（at 50% 保证对称不歪） */
+.sm-body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    175% 78% at 50% 108%,
+    transparent 61.4%,
+    var(--sm-page-arc-line) 62%,
+    var(--sm-page-arc-fill) 62.6%
+  );
 }
 
 .sm-body .brand-en {
@@ -704,7 +724,8 @@
 
 /* ---------- 主要特性：4 列图标卡（nacos 式细分隔线） ---------- */
 .sm-features {
-  background: #fff;
+  /* 背景透明：透出 body 的贯穿弧形 */
+  background: transparent;
 }
 .sm-features__grid {
   display: grid;
@@ -758,8 +779,8 @@
 
 /* ---------- 产品视觉：双窗口展示 ---------- */
 .sm-visual {
-  /* 浅色分区统一白底（用户口径：与「几分钟接入一个应用」一致） */
-  background: #fff;
+  /* 背景透明：透出 body 的贯穿弧形 */
+  background: transparent;
 }
 .sm-visual__grid {
   display: grid;
@@ -1032,7 +1053,8 @@
 
 /* ---------- 功能全景：六组目录（白底，卡片靠边框与柔和阴影分层，3×2 满格） ---------- */
 .sm-matrix {
-  background: #fff;
+  /* 背景透明：透出 body 的贯穿弧形 */
+  background: transparent;
 }
 .sm-matrix__lead {
   max-inline-size: 46em;
@@ -1124,7 +1146,8 @@
 
 /* ---------- 管理面窗口墙 ---------- */
 .sm-console {
-  background: #fff;
+  /* 背景透明：透出 body 的贯穿弧形 */
+  background: transparent;
 }
 .sm-console__grid {
   display: grid;
