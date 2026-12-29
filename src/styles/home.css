@@ -236,15 +236,6 @@
   /* 上侧间距加大：让内容块与 15% 弧线拉开（实测原间距仅 8px） */
   padding-block: clamp(72px, 13vh, 150px) clamp(24px, 5vh, 64px);
 }
-.sm-hero__tag {
-  margin: 0 0 24px;
-  font: 500 13px/1.4 var(--font-mono);
-  letter-spacing: 0.06em;
-  color: var(--sm-hero-tag);
-}
-.sm-hero__tag strong {
-  font-weight: 700;
-}
 .sm-hero__tag strong {
   font-weight: 700;
 }
