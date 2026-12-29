@@ -104,7 +104,7 @@
   font-family: var(--font-text);
   -webkit-font-smoothing: antialiased;
 }
-/* 贯穿整个首页的大弧形：圆心在页底下方中央，弧线从首屏一直延伸到页尾（at 50% 保证对称不歪） */
+/* 贯穿整个首页的平缓大弧形：弧顶压在下屏板块（~78% 页高），两端从页面左右中部平缓穿过，不拱向导航 */
 .sm-body::before {
   content: "";
   position: absolute;
@@ -112,10 +112,10 @@
   z-index: 0;
   pointer-events: none;
   background: radial-gradient(
-    175% 78% at 50% 108%,
-    transparent 61.4%,
-    var(--sm-page-arc-line) 62%,
-    var(--sm-page-arc-fill) 62.6%
+    230% 45% at 50% 105%,
+    transparent 61%,
+    var(--sm-page-arc-line) 61.4%,
+    var(--sm-page-arc-fill) 62%
   );
 }
 
@@ -210,8 +210,9 @@
 .sm-hero::after {
   content: "";
   position: absolute;
-  inset-inline: -30%;
-  bottom: -72%;
+  /* 宽平椭圆：弧顶压在 hero 中下部（~56%），左右两端伸出页面两侧，不拱向导航 */
+  inset-inline: -60%;
+  top: 56%;
   aspect-ratio: 2 / 1;
   border-radius: 50%;
   background:
