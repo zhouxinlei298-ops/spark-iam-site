@@ -198,7 +198,7 @@
 .sm-hero::after {
   content: "";
   position: absolute;
-  /* 弧顶 hero 20%，弧面占比 80%（下弯云海弧面覆盖大部） */
+  /* 弧顶 hero 20%，弧面占比 80%（星球弧光地平线） */
   inset-inline: -30%;
   top: 20%;
   aspect-ratio: 2 / 1;
@@ -393,7 +393,7 @@
 /* 三张浮动能力卡 */
 .sm-float {
   position: absolute;
-  translate: -50% calc(-50% - 17px);
+  translate: -50% calc(-50% - 16px);
   display: grid;
   justify-items: center;
   gap: 7px;
