@@ -396,18 +396,22 @@ const PANORAMA_SPEC = JSON.stringify({
           <figcaption>Passkey、社交登录、多因素认证——各种认证方式，汇聚一处。</figcaption>
         </figure>
       </div>
-      <dl class="sm-hero__stats">
+    </header>
+
+
+    <!-- 数据条：独立于满屏 hero 之外，滚动后的下一屏完整展示 -->
+    <section class="sm-stats-band" aria-label="平台能力数据">
+      <dl class="sm-stats-band__grid">
         {
           STATS.map((stat) => (
-            <div class="sm-hero__stat">
+            <div class="sm-stats-band__item">
               <dt><b>{stat.value}</b><span>{stat.unit}</span></dt>
               <dd>{stat.note}</dd>
             </div>
           ))
         }
       </dl>
-    </header>
-
+    </section>
     <section class="sm-section sm-steps" id="steps">
       <p class="sm-tag" data-reveal>快速接入</p>
       <h2 class="sm-h2" data-reveal>几分钟接入一个应用</h2>
