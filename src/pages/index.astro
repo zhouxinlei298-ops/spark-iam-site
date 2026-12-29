@@ -1,16 +1,60 @@
 ---
-import ConsoleStory from '../components/ConsoleStory.vue';
-import HeroOpening from '../components/HeroOpening.vue';
-import LoginStory from '../components/LoginStory.vue';
-import NextSteps from '../components/NextSteps.vue';
-import PlatformMap from '../components/PlatformMap.vue';
-import { CONSOLE_HREF, WEB_REPOS } from '../data/links';
-// own-css 用 ?url 拿打包产物地址、手写 <link>，保证「kit 样式在前、自有样式在后」的加载顺序契约。
+import AppWindow from '../components/AppWindow.vue';
+import UiIcon from '../components/UiIcon.vue';
+import { CONSOLE_HREF, WEB_REPOS, SERVER_REPOS } from '../data/links';
 import tokensHref from '../styles/tokens.less?url';
-import landingHref from '../styles/landing.css?url';
+import windowHref from '../styles/window.css?url';
+import homeHref from '../styles/home.css?url';
+
+/**
+ * nacos 官网风格的首页：深黑星空 hero → 白底快速接入 → 主要特性 → 产品视觉 → 资源。
+ * 文案素材沿用原落地页（NextSteps 四步、LoginStory 功能全景、PlatformMap 统计），
+ * 版式与节奏对齐 nacos.io（2026-12 版：深色 hero + 白底特性列 + 居中大标题分区）。
+ * docs 页保持 kit 风格不变；本页样式独立在 home.css，不与 landing 分册共享。
+ */
+
+// 来源：原落地页 NextSteps.vue 的四步接入（文案未改）
+const STEPS = [
+  { title: '新建应用', text: '在「应用列表」里新建应用，填写应用名称。' },
+  { title: '登记回调地址', text: '在应用详情里填「登录回调地址」，打开「启用 PKCE」。' },
+  { title: '配置登录流程', text: '在「认证流程配置」里选择继承默认，或者自定义。' },
+  { title: '应用发起登录', text: '应用用授权码 + PKCE 发起登录。用户登录一次，会话有效期内进入其他应用不再登录。' },
+] as const;
+
+// 来源：原落地页 LoginStory 功能全景与 window-data AUTH_BENEFITS，提炼四组主要特性
+const FEATURES = [
+  {
+    icon: 'shield-check',
+    title: '标准协议提供方',
+    lines: ['OAuth 2.0 / 2.1 与 OpenID Connect 授权服务器', '授权码 + PKCE、令牌签发与刷新', '单点登录（SSO 会话策略）与统一登出'],
+  },
+  {
+    icon: 'fingerprint-pattern',
+    title: '多因素与无密码',
+    lines: ['认证器口令、短信验证码、Passkey 三种二次验证', '社交身份源：GitHub、Gitee 等标准绑定', '认证流程按租户编排，继承平台默认或自定义'],
+  },
+  {
+    icon: 'users',
+    title: '多租户多应用',
+    lines: ['租户初始化模板，组织、用户组、角色一站式管理', '应用、OIDC 客户端与资源 URI 集中登记', '扩展属性配置，适配业务自定义 claims'],
+  },
+  {
+    icon: 'scroll-text',
+    title: '生产级安全审计',
+    lines: ['IAM 安全审计、登录与操作日志审计', 'Flow 解析审计、受保护字段揭示审计', '安全审计 Outbox 对接外部平台'],
+  },
+] as const;
+
+// 来源：原落地页 PlatformMap.vue 的 STATS
+const STATS = [
+  { value: '5', unit: '类认证页', note: '登录、注册、找回密码、MFA、授权确认' },
+  { value: '3', unit: '种二次验证', note: '认证器、短信验证码、Passkey' },
+  { value: '5', unit: '类审计', note: '安全审计、登录、操作、Flow、字段揭示' },
+  { value: '6', unit: '大管理域', note: '工作台、组织权限、应用身份、审计、租户、运维' },
+] as const;
 ---
 <!doctype html>
-<html lang="zh-CN" data-type="software" data-radius="soft" data-action="accent" data-buttons="solid" data-density="regular" data-heading-reveal="fade" data-motion>
+<html lang="zh-CN" data-type="software">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -27,67 +71,166 @@ import landingHref from '../styles/landing.css?url';
     />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/landing/spark-logo.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#e8f3ff" />
-    <meta name="site-kind" content="software" />
-    <meta name="page-type" content="software" />
-    <!-- CSP 与管理后台同一姿态：只放行同源脚本与样式，字体走同源与 data:（kit 的 font.css 内嵌字体），不接第三方 CDN。
-         仅生产构建输出（dev 模式下 Astro 的开发脚本需要内联与 ws，不受此约束）；
-         岛屿运行时的内联脚本哈希由 scripts/inject-csp-hashes.mjs 在构建后注入。 -->
+    <meta name="theme-color" content="#0b0c0e" />
     {import.meta.env.PROD && (
       <meta
         http-equiv="Content-Security-Policy"
         content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
       />
     )}
-    <!-- kit 样式，顺序按 starter：system → cards → motion → backgrounds → layout → icons → ui -->
     <link rel="stylesheet" href="/assets/system.css" />
-    <link rel="stylesheet" href="/assets/motion/motion.css" />
-    <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css" />
-    <link rel="stylesheet" href="/assets/layout/layout.css" />
     <link rel="stylesheet" href="/assets/icons/icon.css" />
-    <link rel="stylesheet" href="/assets/diagrams/diagram.css" />
     <link rel="stylesheet" href="/assets/ui/base.css" />
     <link rel="stylesheet" href="/assets/ui/window/fragment.css" />
     <link rel="stylesheet" href="/landing/font.css" />
     <link rel="stylesheet" href="/landing/menu.css" />
-    <!-- 调色板与字体变量：主色、文字色取自管理后台的 sp-palette.less（见 tokens.less），置于 layout.css 之后 -->
     <link rel="stylesheet" href={tokensHref} />
-    <!-- 页面自有样式，置于 kit 样式之后（own-css） -->
-    <link rel="stylesheet" href={landingHref} />
-    <script is:inline src="/landing/boot.js"></script>
-    <script is:inline src="/assets/backgrounds/backgrounds.js"></script>
+    <link rel="stylesheet" href={windowHref} />
+    <link rel="stylesheet" href={homeHref} />
   </head>
-  <body class="bg-paper">
-    <main id="top">
-      <HeroOpening />
-      <PlatformMap />
-      <!-- 滚动驱动的固定舞台是页面唯一的客户端水合点；其余板块全部静态输出，零框架 JS。 -->
-      <LoginStory client:visible />
-      <ConsoleStory />
-      <NextSteps />
-    </main>
-    <footer class="lp-foot ground-inverse bg-deep">
-      <div class="lp-foot__row">
-        <a class="lp-foot__brand" href="#top">
-          <img src="/landing/spark-logo.svg" alt="" width="24" height="25" />
-          <span><span class="brand-en">Spark</span> 统一认证管理平台</span>
-        </a>
-        <nav class="lp-foot__nav" aria-label="页脚">
-          <a href={CONSOLE_HREF}>管理控制台</a>
-          <a href="#next">接入步骤</a>
-          {WEB_REPOS.map((repo) => (
-            <a href={repo.href} target="_blank" rel="noopener noreferrer">{repo.name}</a>
-          ))}
-        </nav>
+  <body class="sm-body">
+    <nav class="sm-nav" data-ts-menu aria-label="主导航">
+      <a class="sm-nav__home menu__home" rel="home" href="#top">
+        <img class="menu__logo" src="/landing/spark-logo.svg" alt="" width="28" height="29" />
+        <span><span class="brand-en">Spark</span> 统一认证管理平台</span>
+      </a>
+      <a class="menu__docs" href="/docs/">使用文档</a>
+      <a href="#steps" data-ts-keep>接入步骤</a>
+      <a class="sm-nav__cta" href={CONSOLE_HREF}>进入管理控制台</a>
+    </nav>
+
+    <header class="sm-hero" id="top">
+      <h1 class="sm-hero__brand"><span class="brand-en">Spark</span> IAM</h1>
+      <p class="sm-hero__lead">一个面向多租户、多应用的统一登录与身份权限管理平台</p>
+      <p class="sm-hero__sub">OAuth 2.0 / OpenID Connect 提供方：授权码 + PKCE、单点登录、多因素认证、Passkey 与社交身份源，应用与权限在一处管理。</p>
+      <div class="sm-hero__actions">
+        <a class="sm-btn sm-btn--light" href={CONSOLE_HREF}>进入管理控制台</a>
+        <a class="sm-btn sm-btn--dark" href="/docs/">查看使用文档</a>
       </div>
-      <p class="lp-foot__note">产品名称与标志归其各自所有者所有。</p>
+      <p class="sm-hero__meta">
+        {
+          WEB_REPOS.map((repo, i) => (
+            <>
+              {i > 0 && <span class="sm-hero__sep">|</span>}
+              <a href={repo.href} target="_blank" rel="noopener noreferrer">前端 {repo.name}</a>
+            </>
+          ))
+        }
+        <span class="sm-hero__sep">|</span>
+        {
+          SERVER_REPOS.map((repo, i) => (
+            <>
+              {i > 0 && <span class="sm-hero__sep">|</span>}
+              <a href={repo.href} target="_blank" rel="noopener noreferrer">服务端 {repo.name}</a>
+            </>
+          ))
+        }
+      </p>
+    </header>
+
+    <section class="sm-section sm-steps" id="steps">
+      <p class="sm-tag">快速接入</p>
+      <h2 class="sm-h2">几分钟接入一个应用</h2>
+      <p class="sm-sec-link"><a href="/docs/">查看完整文档 →</a></p>
+      <ol class="sm-steps__grid">
+        {
+          STEPS.map((step, index) => (
+            <li class="sm-step">
+              <span class="sm-step__num">{index + 1}</span>
+              <h3 class="sm-step__title">{step.title}</h3>
+              <p class="sm-step__text">{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="sm-section sm-features">
+      <p class="sm-tag">主要特性</p>
+      <h2 class="sm-h2">为统一认证而生的完整能力</h2>
+      <div class="sm-features__grid">
+        {
+          FEATURES.map((feature) => (
+            <div class="sm-feature">
+              <span class="sm-feature__icon"><UiIcon name={feature.icon} /></span>
+              <h3 class="sm-feature__title">{feature.title}</h3>
+              <ul class="sm-feature__lines">
+                {feature.lines.map((line) => (
+                  <li>{line}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+      <dl class="sm-stats">
+        {
+          STATS.map((stat) => (
+            <div class="sm-stat">
+              <dt class="sm-stat__num">{stat.value}<small>{stat.unit}</small></dt>
+              <dd class="sm-stat__note">{stat.note}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section class="sm-section sm-visual">
+      <p class="sm-tag">产品一览</p>
+      <h2 class="sm-h2">认证页与控制台，都在一处管理</h2>
+      <div class="sm-visual__grid">
+        <figure class="sm-visual__item">
+          <AppWindow view="signin" />
+          <figcaption>统一登录页：正在访问的应用、多种登录方式与 Passkey。</figcaption>
+        </figure>
+        <figure class="sm-visual__item">
+          <AppWindow view="apps" />
+          <figcaption>管理控制台：应用列表、OIDC 客户端配置与 PKCE 一览。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sm-section sm-resources">
+      <h2 class="sm-h2">开源双仓，随时自托管</h2>
+      <div class="sm-resources__grid">
+        <div class="sm-resource">
+          <h3>前端 spark-user-web</h3>
+          <p>
+            {
+              WEB_REPOS.map((repo) => (
+                <a href={repo.href} target="_blank" rel="noopener noreferrer">{repo.name}</a>
+              ))
+            }
+          </p>
+        </div>
+        <div class="sm-resource">
+          <h3>服务端 spark-iam-server</h3>
+          <p>
+            {
+              SERVER_REPOS.map((repo) => (
+                <a href={repo.href} target="_blank" rel="noopener noreferrer">{repo.name}</a>
+              ))
+            }
+          </p>
+        </div>
+        <div class="sm-resource">
+          <h3>使用文档</h3>
+          <p><a href="/docs/">接入步骤与配置说明</a></p>
+        </div>
+        <div class="sm-resource">
+          <h3>管理控制台</h3>
+          <p><a href={CONSOLE_HREF}>立即登录体验</a></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sm-foot">
+      <p class="sm-foot__note">
+        <span><span class="brand-en">Spark</span> 统一认证管理平台</span>
+        <span>产品名称与标志归其各自所有者所有。</span>
+      </p>
     </footer>
-    <!-- kit 模块脚本在页面渲染之后各加载一次，顺序按 starter；模块脚本是 deferred 语义，与原 onMounted 动态加载等价。 -->
-    <script is:inline type="module" src="/assets/system.js"></script>
-    <script is:inline type="module" src="/assets/motion/motion.js"></script>
-    <script is:inline type="module" src="/assets/layout/layout.js"></script>
-    <script is:inline type="module" src="/assets/diagrams/mount.js"></script>
-    <!-- 开场菜单在窄屏下折叠成按钮，是普通脚本。 -->
+
     <script is:inline src="/landing/menu.js"></script>
   </body>
 </html>

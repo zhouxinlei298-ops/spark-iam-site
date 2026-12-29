@@ -1,0 +1,489 @@
+/* nacos 官网风格的首页样式：深黑星空 hero + 白底分区 + 蓝色强调。
+   配色沿用站点令牌（tokens.less 的 --p 系与 --font 系变量），版式节奏对齐 nacos.io（2026-12 版）。
+   仅首页引用；docs 页保持 kit 风格（doc.css），不共享本文件。 */
+
+:root {
+  --sm-ink: #1e1f24;
+  --sm-muted: #818598;
+  --sm-deep: #0b0c0e;
+  --sm-deep-2: #121316;
+  --sm-panel: #f4f4f6;
+  --sm-line: #ebecef;
+  --sm-accent: var(--p-accent, #165dff);
+  --sm-accent-soft: var(--p-accent-soft, #e8f3ff);
+}
+
+.sm-body {
+  margin: 0;
+  background: #fff;
+  color: var(--sm-ink);
+  font-family: var(--font-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.sm-body .brand-en {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+}
+
+/* ---------- 顶部导航（黑底，品牌居左 / 链接与 CTA 靠右） ---------- */
+.sm-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 28px;
+  block-size: 64px;
+  padding: 0 clamp(20px, 4vw, 48px);
+  background: var(--sm-deep);
+  color: #fff;
+}
+.sm-nav a {
+  color: rgb(255 255 255 / 78%);
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 1;
+}
+.sm-nav a:is(:hover, :focus-visible) {
+  color: #fff;
+}
+.sm-nav__home {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-inline-end: auto;
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff;
+}
+.sm-nav .menu__logo {
+  display: block;
+  flex: none;
+  inline-size: 24px;
+  block-size: 25px;
+}
+.sm-nav__cta {
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--sm-ink) !important;
+  font-weight: 600;
+}
+.sm-nav__cta:is(:hover, :focus-visible) {
+  background: var(--sm-accent-soft);
+}
+/* menu.js 折叠按钮在深底下的配色与占位 */
+.sm-nav > .ts-fold {
+  color: #fff;
+}
+.sm-nav > .ts-routes[popover] {
+  background: var(--sm-deep-2);
+}
+
+/* ---------- Hero：深黑星空 + 底部星球弧光，居中排版 ---------- */
+.sm-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: clamp(72px, 12vh, 132px) 24px clamp(96px, 16vh, 168px);
+  text-align: center;
+  color: #fff;
+  background: var(--sm-deep);
+}
+/* 星点：若干白色小径向渐变，位置手工散布 */
+.sm-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgb(255 255 255 / 85%), transparent 60%),
+    radial-gradient(1px 1px at 24% 58%, rgb(255 255 255 / 55%), transparent 60%),
+    radial-gradient(1.8px 1.8px at 33% 30%, rgb(255 255 255 / 75%), transparent 60%),
+    radial-gradient(1px 1px at 46% 14%, rgb(255 255 255 / 60%), transparent 60%),
+    radial-gradient(1.5px 1.5px at 58% 38%, rgb(255 255 255 / 70%), transparent 60%),
+    radial-gradient(1px 1px at 67% 20%, rgb(255 255 255 / 50%), transparent 60%),
+    radial-gradient(2px 2px at 78% 44%, rgb(255 255 255 / 80%), transparent 60%),
+    radial-gradient(1px 1px at 88% 26%, rgb(255 255 255 / 55%), transparent 60%),
+    radial-gradient(1.4px 1.4px at 8% 66%, rgb(255 255 255 / 45%), transparent 60%),
+    radial-gradient(1.4px 1.4px at 93% 68%, rgb(255 255 255 / 45%), transparent 60%);
+  pointer-events: none;
+}
+/* 星球弧光：底部大椭圆的蓝色辉光边缘 */
+.sm-hero::after {
+  content: "";
+  position: absolute;
+  inset-inline: -30%;
+  bottom: -72%;
+  aspect-ratio: 2 / 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(58% 62% at 50% 0%, rgb(64 128 255 / 34%), transparent 62%),
+    radial-gradient(100% 100% at 50% 0%, rgb(22 93 255 / 10%), #101114 58%, #0d0e11 100%);
+  box-shadow: 0 -1px 0 0 rgb(122 168 255 / 55%), 0 -18px 64px -12px rgb(64 128 255 / 45%);
+  pointer-events: none;
+}
+.sm-hero > * {
+  position: relative;
+  z-index: 1;
+}
+.sm-hero__brand {
+  margin: 0;
+  /* 显式白色：kit 的 system.css 给标题设置了墨色，会盖过 .sm-hero 的继承色 */
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw + 1rem, 5.25rem);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking-xl);
+  line-height: 1.04;
+}
+.sm-hero__brand .brand-en {
+  background: linear-gradient(100deg, #fff 24%, #9dc0ff 52%, #fff 78%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.sm-hero__lead {
+  margin: 26px 0 0;
+  font-size: clamp(1.125rem, 1.5vw, 1.5rem);
+  font-weight: 600;
+  color: rgb(255 255 255 / 92%);
+}
+.sm-hero__sub {
+  margin: 14px auto 0;
+  max-inline-size: 46em;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--sm-muted);
+}
+.sm-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-block-start: 34px;
+}
+.sm-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 140ms ease;
+}
+.sm-btn:is(:hover, :focus-visible) {
+  transform: translateY(-1px);
+}
+.sm-btn--light {
+  background: #fff;
+  color: var(--sm-ink);
+}
+.sm-btn--dark {
+  background: rgb(255 255 255 / 10%);
+  color: #fff;
+}
+.sm-btn--dark:is(:hover, :focus-visible) {
+  background: rgb(255 255 255 / 16%);
+}
+.sm-hero__meta {
+  margin: 30px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 10px;
+  font-size: 13px;
+  color: rgb(255 255 255 / 45%);
+}
+.sm-hero__meta a {
+  color: rgb(255 255 255 / 62%);
+  text-decoration: none;
+}
+.sm-hero__meta a:is(:hover, :focus-visible) {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.21em;
+}
+.sm-hero__sep {
+  color: rgb(255 255 255 / 22%);
+}
+
+/* ---------- 白底分区通用 ---------- */
+.sm-section {
+  padding: clamp(72px, 10vh, 108px) clamp(20px, 4vw, 48px);
+}
+.sm-section > .sm-tag,
+.sm-section > .sm-h2,
+.sm-section > .sm-sec-link {
+  max-inline-size: 1080px;
+  margin-inline: auto;
+  text-align: center;
+}
+.sm-tag {
+  margin: 0 0 12px;
+  font: 500 13px/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sm-muted);
+}
+.sm-h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.625rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.sm-sec-link {
+  margin: 14px 0 0;
+  font-size: 14px;
+}
+.sm-sec-link a {
+  color: var(--sm-accent);
+  text-decoration: none;
+}
+.sm-sec-link a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.21em;
+}
+
+/* ---------- 快速接入：四步编号卡 ---------- */
+.sm-steps__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  max-inline-size: 1080px;
+  margin: 44px auto 0;
+  padding: 0;
+  list-style: none;
+}
+.sm-step {
+  position: relative;
+  padding: 24px 22px;
+  border-radius: 14px;
+  background: var(--sm-panel);
+}
+.sm-step__num {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 34px;
+  block-size: 34px;
+  border-radius: 10px;
+  background: var(--sm-accent-soft);
+  color: var(--sm-accent);
+  font: 600 16px/1 var(--font-display);
+}
+.sm-step__title {
+  margin: 16px 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.sm-step__text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--sm-muted);
+}
+
+/* ---------- 主要特性：4 列图标卡（nacos 式细分隔线） ---------- */
+.sm-features {
+  background: #fff;
+}
+.sm-features__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  max-inline-size: 1240px;
+  margin: 52px auto 0;
+}
+.sm-feature {
+  padding: 8px 28px;
+  border-inline-start: 1px solid var(--sm-line);
+}
+.sm-feature:first-child {
+  border-inline-start: 0;
+}
+.sm-feature__icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 10px;
+  background: var(--sm-accent-soft);
+  color: var(--sm-accent);
+}
+.sm-feature__icon .ui-icon {
+  inline-size: 24px;
+  block-size: 24px;
+  fill: currentColor;
+}
+.sm-feature__title {
+  margin: 18px 0 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.sm-feature__lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sm-feature__lines li {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--sm-muted);
+  padding-block: 3px;
+}
+
+/* 统计条：数字 + 单位 + 说明 */
+.sm-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  max-inline-size: 1080px;
+  margin: 64px auto 0;
+  padding-block-start: 44px;
+  border-block-start: 1px solid var(--sm-line);
+}
+.sm-stats > div {
+  text-align: center;
+}
+.sm-stat__num {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: var(--display-weight);
+  line-height: 1;
+  color: var(--sm-accent);
+}
+.sm-stat__num small {
+  margin-inline-start: 6px;
+  font: 500 14px/1 var(--font-text);
+  color: var(--sm-ink);
+}
+.sm-stat__note {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--sm-muted);
+}
+
+/* ---------- 产品视觉：双窗口展示 ---------- */
+.sm-visual {
+  background: var(--sm-panel);
+}
+.sm-visual__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  max-inline-size: 1240px;
+  margin: 48px auto 0;
+}
+.sm-visual__item {
+  margin: 0;
+}
+.sm-visual__item .aw {
+  inline-size: 100%;
+}
+.sm-visual__item figcaption {
+  margin-block-start: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--sm-muted);
+  text-align: center;
+}
+
+/* ---------- 资源 ---------- */
+.sm-resources__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  max-inline-size: 1080px;
+  margin: 44px auto 0;
+}
+.sm-resource {
+  padding: 22px;
+  border: 1px solid var(--sm-line);
+  border-radius: 14px;
+}
+.sm-resource h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.sm-resource p {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 14px;
+}
+.sm-resource a {
+  color: var(--sm-accent);
+  text-decoration: none;
+}
+.sm-resource a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.21em;
+}
+
+/* ---------- 页脚 ---------- */
+.sm-foot {
+  padding: 34px 24px;
+  background: var(--sm-deep);
+  color: rgb(255 255 255 / 45%);
+}
+.sm-foot__note {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  font-size: 13px;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1080px) {
+  .sm-features__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 0;
+  }
+  .sm-feature:nth-child(3) {
+    border-inline-start: 0;
+  }
+  .sm-feature {
+    padding: 8px 26px;
+  }
+}
+@media (max-width: 900px) {
+  .sm-steps__grid,
+  .sm-stats,
+  .sm-resources__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sm-visual__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .sm-steps__grid,
+  .sm-stats,
+  .sm-features__grid,
+  .sm-resources__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sm-feature {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--sm-line);
+    padding: 22px 4px 0;
+  }
+  .sm-feature:first-child {
+    border-block-start: 0;
+    padding-block-start: 8px;
+  }
+}
