@@ -94,6 +94,26 @@ const STATS = [
   { value: '6', unit: '大管理域', note: '工作台、组织权限、应用身份、审计、租户、运维' },
 ] as const;
 
+/** hero 星空：确定性伪随机（固定 seed），每次构建/刷新的星空一致；每 6 颗出一颗亮星。 */
+function seeded(seed: number) {
+  return () => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  };
+}
+const rand = seeded(20261229);
+const STARS = Array.from({ length: 24 }, (_, i) => {
+  const bright = i % 6 === 0;
+  return {
+    x: (2 + rand() * 96).toFixed(2),
+    y: (4 + rand() * 68).toFixed(2),
+    size: (bright ? 2.4 + rand() * 0.8 : 1 + rand() * 1.2).toFixed(2),
+    duration: (2.6 + rand() * 3.4).toFixed(2),
+    delay: (rand() * 6).toFixed(2),
+    bright,
+  };
+});
+
 // 两个产品视觉窗口各自的三条要点
 const VISUAL_POINTS = {
   signin: ['正在访问的应用始终可见', 'Passkey / 社交 / 账号密码并行', '认证页可换成租户自己的品牌'],
@@ -188,6 +208,16 @@ const PANORAMA_SPEC = JSON.stringify({
     </nav>
 
     <header class="sm-hero" id="top">
+      <div class="sm-stars" aria-hidden="true">
+        {
+          STARS.map((star) => (
+            <span
+              class:list={["sm-star", { "sm-star--bright": star.bright }]}
+              style={`left:${star.x}%;top:${star.y}%;inline-size:${star.size}px;block-size:${star.size}px;--d:${star.duration}s;--dl:-${star.delay}s;`}
+            />
+          ))
+        }
+      </div>
       <h1 class="sm-hero__brand"><span class="brand-en">Spark</span> IAM</h1>
       <p class="sm-hero__lead">一个面向多租户、多应用的统一登录与身份权限管理平台</p>
       <p class="sm-hero__sub">OAuth 2.0 / OpenID Connect 提供方：授权码 + PKCE、单点登录、多因素认证、Passkey 与社交身份源，应用与权限在一处管理。</p>
