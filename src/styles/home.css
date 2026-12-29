@@ -198,8 +198,9 @@
 .sm-hero::after {
   content: "";
   position: absolute;
+  /* 弧顶 hero 20%，弧面占比 80%（下弯云海弧面覆盖大部） */
   inset-inline: -30%;
-  top: 15%;
+  top: 20%;
   aspect-ratio: 2 / 1;
   border-radius: 50%;
   background:
@@ -928,7 +929,7 @@
 /* ---------- 页脚 ---------- */
 .sm-foot {
   padding: 34px 24px;
-  background: #fff;
+  background: #f0f4f8;
   border-block-start: 1px solid var(--sm-line);
   color: var(--sm-muted);
 }
@@ -1654,7 +1655,7 @@
   margin: 0 0 14px;
   font-size: 17px;
   font-weight: 600;
-  color: #fff;
+  color: var(--sm-ink);
 }
 .sm-foot__logo img {
   display: block;
@@ -2058,4 +2059,8 @@
 /* 平台全景：白底（自身已有轨道装饰，遮 body 贯穿弧形避免重复） */
 .sm-panorama {
   background: #fff;
+}
+
+.sm-eco {
+  background: #f7f9fc;
 }
