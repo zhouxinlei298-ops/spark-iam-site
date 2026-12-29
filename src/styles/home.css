@@ -210,9 +210,9 @@
 .sm-hero::after {
   content: "";
   position: absolute;
-  /* 宽平椭圆：弧顶在 hero 顶部（~15%），左右两端伸出页面两侧 */
-  inset-inline: -60%;
-  top: 15%;
+  /* 弧光在 hero 底部：弧面位于内容与卫星之下，不干扰上方文字 */
+  inset-inline: -30%;
+  bottom: -45%;
   aspect-ratio: 2 / 1;
   border-radius: 50%;
   background:
@@ -1926,9 +1926,9 @@
   gap: 7px;
   z-index: 4;
 }
-.sm-float--1 { left: 1%; top: 44%; }
-.sm-float--2 { left: 99%; top: 44%; }
-.sm-float--3 { left: 84%; top: 88%; }
+.sm-float--1 { top: 7%; left: 50%; translate: -50% 0; z-index: 4; }
+.sm-float--2 { top: 58%; left: 100%; translate: -50% 0; z-index: 4; }
+.sm-float--3 { top: 58%; left: 0; translate: -50% 0; z-index: 4; }
 .sm-float--4 { left: 16%; top: 88%; }
 .sm-float--5 { left: 50%; top: 97%; }
 
