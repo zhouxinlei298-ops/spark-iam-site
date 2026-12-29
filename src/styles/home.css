@@ -384,19 +384,12 @@
   border-radius: 50%;
 }
 .sm-orbit__ring--2 {
-  inset: 20% 14%;
+  inset: 20% 10%;
   border-style: solid;
-  border-color: color-mix(in oklab, var(--p-accent) 10%, transparent);
+  border-color: color-mix(in oklab, #9dc0ff 22%, transparent);
+  transform: rotateX(58deg) rotateZ(-16deg);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .sm-orbit__ring {
-    animation: sm-ring-spin 70s linear infinite;
-  }
-}
-@keyframes sm-ring-spin {
-  to {
-    rotate: 360deg;
-  }
 }
 /* 中央身份卡：横版玻璃渐变卡 */
 .sm-idcard {
@@ -405,27 +398,33 @@
   top: 50%;
   translate: 0 -50%;
   margin-inline: auto;
-  inline-size: min(88%, 430px);
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 26px 30px;
-  border-radius: 22px;
+  inline-size: min(60%, 270px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  padding: 20px;
+
   background:
     radial-gradient(120% 130% at 88% 0%, rgb(255 255 255 / 30%), transparent 52%),
     linear-gradient(135deg, #165dff 0%, #3d7bff 58%, #5c99ff 100%);
   box-shadow:
-    0 30px 70px -28px rgb(22 93 255 / 58%),
-    inset 0 1px 0 rgb(255 255 255 / 40%);
+    0 34px 80px -30px rgb(22 93 255 / 65%),
+    inset 0 2px 0 rgb(255 255 255 / 45%),
+    0 0 0 12px rgb(22 93 255 / 14%),
+    0 0 0 26px rgb(22 93 255 / 7%);
   color: #fff;
+  z-index: 2;
 }
 .sm-idcard__badge {
   display: inline-grid;
   place-items: center;
   flex: none;
-  inline-size: 58px;
-  block-size: 58px;
-  border-radius: 16px;
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: 50%;
   background: rgb(255 255 255 / 18%);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 32%);
 }
@@ -494,9 +493,9 @@
   font-size: 11px;
   color: var(--sm-muted);
 }
-.sm-float--1 { top: 12%; left: -1%; }
-.sm-float--2 { top: 46%; right: -2%; }
-.sm-float--3 { bottom: 14%; left: 6%; }
+.sm-float--1 { top: 9%; left: 0; z-index: 4; }
+.sm-float--2 { top: 42%; right: -1%; z-index: 4; }
+.sm-float--3 { bottom: 10%; left: 4%; z-index: 4; }
 [data-theme="night"] .sm-float {
   background: rgb(255 255 255 / 7%);
   border-color: rgb(255 255 255 / 14%);
@@ -516,6 +515,15 @@
 }
 [data-theme="night"] .sm-orbit__ring {
   border-color: color-mix(in oklab, #9dc0ff 26%, transparent);
+}
+[data-theme="night"] .sm-orbit__ring--front {
+  border-color: color-mix(in oklab, #9dc0ff 42%, transparent);
+}
+.sm-orbit__ring--front {
+  transform: rotateX(58deg) rotateZ(-16deg);
+  clip-path: inset(52% 0 0 0);
+  z-index: 3;
+  border-color: color-mix(in oklab, #9dc0ff 38%, transparent);
 }
 [data-theme="night"] .sm-orbit__ring--2 {
   border-color: rgb(255 255 255 / 10%);
