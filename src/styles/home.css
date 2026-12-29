@@ -394,7 +394,8 @@
 
 /* ---------- 产品视觉：双窗口展示 ---------- */
 .sm-visual {
-  background: var(--sm-panel);
+  /* 底色交替：features 白 → matrix 灰 → visual 白 → console 灰 → … */
+  background: #fff;
 }
 .sm-visual__grid {
   display: grid;
@@ -671,5 +672,153 @@
   }
   to {
     background-position: 100% 0;
+  }
+}
+
+/* ---------- 功能全景：7 组完整目录（灰底白卡） ---------- */
+.sm-matrix {
+  background: var(--sm-panel);
+}
+.sm-matrix__lead {
+  max-inline-size: 46em;
+  margin: 18px auto 0;
+  text-align: center;
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--sm-muted);
+}
+.sm-matrix__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-inline-size: 1240px;
+  margin: 44px auto 0;
+}
+.sm-mgroup {
+  padding: 22px;
+  border-radius: 14px;
+  background: #fff;
+}
+.sm-mgroup__head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 12px;
+  font-size: 15.5px;
+  font-weight: 600;
+}
+.sm-mgroup__head .ui-icon {
+  flex: none;
+  inline-size: 18px;
+  block-size: 18px;
+  fill: var(--sm-accent);
+}
+.sm-mgroup__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sm-mgroup__items li {
+  position: relative;
+  padding: 4px 0 4px 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--sm-muted);
+}
+.sm-mgroup__items li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 12px;
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 50%;
+  background: var(--sm-accent);
+  opacity: 0.55;
+}
+
+/* ---------- 管理面窗口墙（灰底衬托白窗口） ---------- */
+.sm-console {
+  background: var(--sm-panel);
+}
+.sm-console__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 24px;
+  max-inline-size: 1240px;
+  margin: 48px auto 0;
+}
+.sm-console__item {
+  margin: 0;
+}
+.sm-console__item .aw {
+  inline-size: 100%;
+}
+.sm-console__item figcaption {
+  margin-block-start: 14px;
+}
+.sm-console__item h3 {
+  margin: 0 0 6px;
+  font-size: 15.5px;
+  font-weight: 600;
+}
+.sm-console__item figcaption p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--sm-muted);
+}
+
+/* ---------- 平台全景图：frame 撑高、.dg 铺满（复刻原 lp-diagram 结构） ---------- */
+.sm-panorama__lead {
+  max-inline-size: 46em;
+  margin: 18px auto 0;
+  text-align: center;
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--sm-muted);
+}
+.sm-panorama__frame {
+  position: relative;
+  min-block-size: max(20rem, var(--dg-min, 0px));
+  max-inline-size: 1240px;
+  margin: 44px auto 0;
+}
+.sm-panorama__frame > .dg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  --dg-border: transparent;
+}
+.sm-panorama__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 8px;
+  margin: 22px auto 0;
+  font-size: 13px;
+  color: var(--sm-muted);
+}
+.sm-panorama__legend b {
+  flex-basis: 100%;
+  font-weight: 600;
+  color: var(--sm-ink);
+  text-align: center;
+}
+
+/* ---------- 三板块响应式（追加覆盖，同特异性后来者优先） ---------- */
+@media (max-width: 1080px) {
+  .sm-matrix__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .sm-console__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .sm-matrix__grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -2,6 +2,7 @@
 import AppWindow from '../components/AppWindow.vue';
 import UiIcon from '../components/UiIcon.vue';
 import { CONSOLE_HREF, WEB_REPOS, SERVER_REPOS } from '../data/links';
+import { FEATURE_MATRIX } from '../data/features-matrix';
 import tokensHref from '../styles/tokens.less?url';
 import windowHref from '../styles/window.css?url';
 import homeHref from '../styles/home.css?url';
@@ -106,6 +107,38 @@ const FLOW = [
   { name: '授权确认', note: '首次登录时' },
   { name: '回调应用', note: '携带授权码' },
 ] as const;
+
+// 管理面窗口墙：来源原落地页 ConsoleStory.vue 的三个视图 + 客户端配置视图
+const CONSOLE_WINDOWS = [
+  { view: 'audit', title: 'IAM 安全审计', text: '登录、授权、账号锁定等事件逐条可查，错误码定位原因。' },
+  { view: 'client', title: 'OIDC 客户端配置', text: '登录与注销回调地址、启用 PKCE、资源 URI 与受众。' },
+  { view: 'sso', title: 'SSO 会话策略', text: '会话有效期内进入其他应用不再登录，登出一处生效。' },
+  { view: 'error', title: '认证异常页', text: '尝试次数过多时账号临时限制，给出返回应用的出口。' },
+] as const;
+
+// 平台全景图 spec：来源原落地页 PlatformMap.vue 的 bowtie 关系图（diagrams/mount.js 渲染）
+const SOURCES = [
+  { label: '报表中心', icon: 'ui:activity', sub: 'Web 应用' },
+  { label: '移动办公', icon: 'ui:smartphone', sub: '移动应用' },
+  { label: '数据网关控制台', icon: 'ui:server', sub: 'Web 应用' },
+  { label: '合作方门户', icon: 'ui:globe', sub: 'Web 应用' },
+] as const;
+const TARGETS = [
+  { label: '账号密码', icon: 'ui:key-round', sub: '凭据与会话' },
+  { label: '社交身份源', icon: 'github', sub: 'GitHub · Gitee' },
+  { label: '多因素认证', icon: 'ui:fingerprint-pattern', sub: '认证器 · 短信 · Passkey' },
+  { label: '安全审计', icon: 'ui:scroll-text', sub: '登录日志 · 操作日志' },
+] as const;
+const PANORAMA_ALT =
+  '接入的应用把登录请求送到统一认证；平台核对账号密码，或转向 GitHub、Gitee 这样的社交身份源，必要时再做一次多因素认证；之后回调应用、签发令牌，并留下审计记录。';
+const PANORAMA_SPEC = JSON.stringify({
+  layout: 'bowtie',
+  alt: PANORAMA_ALT,
+  sources: SOURCES,
+  core: { label: '统一认证', icon: 'ui:shield-check', tone: 'accent' },
+  targets: TARGETS,
+  gapMax: 200,
+});
 ---
 <!doctype html>
 <html lang="zh-CN" data-type="software">
@@ -134,6 +167,7 @@ const FLOW = [
     )}
     <link rel="stylesheet" href="/assets/system.css" />
     <link rel="stylesheet" href="/assets/icons/icon.css" />
+    <link rel="stylesheet" href="/assets/diagrams/diagram.css" />
     <link rel="stylesheet" href="/assets/ui/base.css" />
     <link rel="stylesheet" href="/assets/ui/window/fragment.css" />
     <link rel="stylesheet" href="/landing/font.css" />
@@ -231,6 +265,28 @@ const FLOW = [
       </dl>
     </section>
 
+    <section class="sm-section sm-matrix">
+      <p class="sm-tag" data-reveal>功能全景</p>
+      <h2 class="sm-h2" data-reveal>从登录到运维的完整功能目录</h2>
+      <p class="sm-matrix__lead" data-reveal>
+        七组能力，每一项都是管理控制台里的一个页面、菜单或配置项——不是概念清单，是点开就能用的功能。
+      </p>
+      <div class="sm-matrix__grid">
+        {
+          FEATURE_MATRIX.map((group) => (
+            <div class="sm-mgroup" data-reveal>
+              <h3 class="sm-mgroup__head"><UiIcon name={group.icon} />{group.name}</h3>
+              <ul class="sm-mgroup__items">
+                {group.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
     <section class="sm-section sm-visual">
       <p class="sm-tag" data-reveal>产品一览</p>
       <h2 class="sm-h2" data-reveal>认证页与控制台，都在一处管理</h2>
@@ -260,6 +316,24 @@ const FLOW = [
       </div>
     </section>
 
+    <section class="sm-section sm-console">
+      <p class="sm-tag" data-reveal>管理面一览</p>
+      <h2 class="sm-h2" data-reveal>审计、客户端与会话，看得见也管得住</h2>
+      <div class="sm-console__grid">
+        {
+          CONSOLE_WINDOWS.map((win) => (
+            <figure class="sm-console__item" data-reveal>
+              <AppWindow view={win.view} />
+              <figcaption>
+                <h3>{win.title}</h3>
+                <p>{win.text}</p>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </section>
+
     <section class="sm-section sm-flow">
       <p class="sm-tag" data-reveal>认证流程编排</p>
       <h2 class="sm-h2" data-reveal>每一次登录，都是可编排的流程</h2>
@@ -281,6 +355,20 @@ const FLOW = [
       </ol>
       <p class="sm-flow__foot" data-reveal>
         登录中的挑战有倒计时、尝试次数有限制；每次认证与授权都会进入 IAM 安全审计。
+      </p>
+    </section>
+
+    <section class="sm-section sm-panorama">
+      <p class="sm-tag" data-reveal>平台全景</p>
+      <h2 class="sm-h2" data-reveal>应用、身份源、平台，怎么连起来</h2>
+      <p class="sm-panorama__lead" data-reveal>
+        每个应用只连统一认证一处；用哪种方式登录、要不要二次验证，由平台按租户的配置决定。
+      </p>
+      <div class="sm-panorama__frame" data-reveal>
+        <div class="dg" role="img" aria-label={PANORAMA_ALT} data-diagram={PANORAMA_SPEC} />
+      </div>
+      <p class="sm-panorama__legend" data-reveal aria-hidden="true">
+        报表中心、移动办公、数据网关控制台、合作方门户 <b>→ 统一认证 →</b> 账号密码、社交身份源、多因素认证、安全审计
       </p>
     </section>
 
@@ -331,5 +419,6 @@ const FLOW = [
 
     <script is:inline src="/landing/menu.js"></script>
     <script is:inline src="/landing/reveal.js"></script>
+    <script is:inline type="module" src="/assets/diagrams/mount.js"></script>
   </body>
 </html>
