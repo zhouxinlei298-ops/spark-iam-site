@@ -375,31 +375,33 @@ const PANORAMA_SPEC = JSON.stringify({
           <div class="sm-orbit" aria-hidden="true">
             <span class="sm-orbit__ring"></span>
             <span class="sm-orbit__ring sm-orbit__ring--2"></span>
-            <div class="sm-core-card">
-              <span class="sm-core-card__icon"><UiIcon name="shield-check" /></span>
-              <span class="sm-core-card__label">统一认证</span>
-              <span class="sm-core-card__sub">一个账号 · 全部应用</span>
+            <div class="sm-idcard">
+              <span class="sm-idcard__badge"><UiIcon name="shield-check" /></span>
+              <div class="sm-idcard__text">
+                <b>统一认证</b>
+                <i>一个账号 · 全部应用</i>
+              </div>
             </div>
-            <div class="sm-float-card sm-float-card--1">
-              <UiIcon name="key-round" /><span>Passkey 登录</span>
+            <div class="sm-float sm-float--1">
+              <span class="sm-float__icon"><UiIcon name="fingerprint-pattern" /></span>
+              <span class="sm-float__text"><b>Passkey</b><i>免密登录</i></span>
             </div>
-            <div class="sm-float-card sm-float-card--2">
-              <UiIcon name="users" /><span>社交身份源</span>
+            <div class="sm-float sm-float--2">
+              <span class="sm-float__icon"><UiIcon name="users" /></span>
+              <span class="sm-float__text"><b>社交身份源</b><i>GitHub · Gitee</i></span>
             </div>
-            <div class="sm-float-card sm-float-card--3">
-              <UiIcon name="fingerprint-pattern" /><span>多因素认证</span>
-            </div>
-            <div class="sm-float-card sm-float-card--4">
-              <UiIcon name="grid" /><span>多租户隔离</span>
+            <div class="sm-float sm-float--3">
+              <span class="sm-float__icon"><UiIcon name="key-round" /></span>
+              <span class="sm-float__text"><b>多因素认证</b><i>认证器 · 短信</i></span>
             </div>
           </div>
-          <figcaption>Passkey、社交登录、多因素认证——各种认证方式，汇聚一处。</figcaption>
+          <figcaption>Passkey、社交登录、多因素认证——汇聚一处，统一管理。</figcaption>
         </figure>
       </div>
     </header>
 
 
-    <!-- 数据条：独立于满屏 hero 之外，滚动后的下一屏完整展示 -->
+    <!-- 数据条：满屏 hero 之后的下一屏，完整展示 -->
     <section class="sm-stats-band" aria-label="平台能力数据">
       <dl class="sm-stats-band__grid">
         {
