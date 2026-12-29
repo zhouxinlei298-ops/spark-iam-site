@@ -732,11 +732,25 @@
 .sm-feature__icon {
   display: inline-grid;
   place-items: center;
-  inline-size: 44px;
-  block-size: 44px;
-  border-radius: 10px;
+  flex: none;
+  inline-size: 42px;
+  block-size: 42px;
+  border-radius: 11px;
   background: var(--sm-accent-soft);
-  color: var(--sm-accent);
+}
+.sm-feature__icon .ui-icon {
+  inline-size: 22px;
+  block-size: 22px;
+  fill: none;
+  stroke: var(--sm-accent);
+  stroke-width: 2;
+}
+.sm-feature__icon .ui-icon {
+  inline-size: 22px;
+  block-size: 22px;
+  fill: none;
+  stroke: var(--sm-accent);
+  stroke-width: 2;
 }
 .sm-feature__icon .ui-icon {
   inline-size: 24px;
@@ -747,7 +761,7 @@
   stroke-width: 2;
 }
 .sm-feature__title {
-  margin: 18px 0 10px;
+  margin: margin: 0;
   font-size: 16px;
   font-weight: 600;
 }
@@ -840,13 +854,13 @@
 }
 .sm-flow__node {
   display: grid;
-  gap: 4px;
   justify-items: center;
-  align-content: center;
-  min-inline-size: 168px;
-  padding: 20px 22px;
+  gap: 6px;
+  padding: 18px 20px 14px;
   border-radius: 14px;
-  background: var(--sm-panel);
+  background: #fff;
+  border: 1px solid var(--sm-line);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 4%), 0 10px 26px -18px rgb(30 31 36 / 16%);
   text-align: center;
 }
 .sm-flow__name {
@@ -914,8 +928,9 @@
 /* ---------- 页脚 ---------- */
 .sm-foot {
   padding: 34px 24px;
-  background: var(--sm-foot-bg);
-  color: var(--sm-foot-ink);
+  background: #fff;
+  border-block-start: 1px solid var(--sm-line);
+  color: var(--sm-muted);
 }
 .sm-foot__note {
   margin: 0;
@@ -1305,8 +1320,6 @@
   top: -82%;
   aspect-ratio: 2 / 1;
   border-radius: 50%;
-  background: radial-gradient(58% 62% at 50% 100%, var(--sm-foot-arc), transparent 62%);
-  box-shadow: 0 1px 0 0 var(--sm-foot-arc-line);
   pointer-events: none;
 }
 .sm-foot > * {
@@ -1462,7 +1475,13 @@
   line-height: 1.65;
 }
 .sm-compare__bad {
-  color: var(--sm-muted);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px 22px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--sm-ink);
 }
 .sm-compare__row .sm-compare__bad {
   border-inline-end: 1px solid var(--sm-line);
@@ -1487,12 +1506,12 @@
   stroke-width: 2.2;
 }
 .sm-compare__mark.is-x {
-  border: 1px solid var(--sm-line);
-  color: var(--sm-muted);
+  border: 1px solid color-mix(in oklab, #d92d20 45%, transparent);
+  color: #d92d20;
 }
 .sm-compare__mark.is-check {
-  background: var(--sm-accent-soft);
-  color: var(--sm-accent);
+  background: color-mix(in oklab, #12b76a 14%, transparent);
+  color: #12b76a;
 }
 @media (max-width: 700px) {
   .sm-compare__head,
@@ -1511,8 +1530,8 @@
 /* ---------- 管理面联动面板：tab 矩阵 + 单窗口展示 ---------- */
 .sm-console__tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(4, minmax(140px, 1fr));
+  gap: 12px;
   max-inline-size: 1240px;
   margin: 44px auto 0;
 }
@@ -1520,15 +1539,23 @@
   position: relative;
   display: grid;
   justify-items: start;
-  gap: 10px;
-  padding: 16px;
+  gap: 9px;
+  padding: 14px 16px 12px;
   border: 1px solid var(--sm-line);
-  border-radius: 12px;
+  border-block-start: 3px solid var(--sm-line);
+  border-radius: 10px;
   background: #fff;
   font: inherit;
   text-align: start;
   cursor: pointer;
   transition: border-color 160ms ease, background-color 160ms ease;
+}
+.sm-console__tab:is(:hover, :focus-visible) {
+  border-color: color-mix(in oklab, var(--p-accent) 40%, var(--sm-line));
+}
+.sm-console__tab.is-active {
+  border-block-start-color: var(--sm-accent);
+  background: color-mix(in oklab, var(--p-accent) 4%, #fff);
 }
 .sm-console__tab:is(:hover, :focus-visible) {
   border-color: color-mix(in oklab, var(--p-accent) 40%, var(--sm-line));
@@ -1589,8 +1616,16 @@
   color: var(--sm-muted);
 }
 /* 无 JS 时四面板平铺；JS 就绪后只显示激活面板 */
-.sm-console.js-ready .sm-console__panel:not(.is-active) {
+.sm-console.js-ready .sm-console__panel {
   display: none;
+}
+.sm-console.js-ready .sm-console__panel.is-active {
+  display: block;
+  animation: sm-panel-in 0.45s ease;
+}
+@keyframes sm-panel-in {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
 }
 @media (max-width: 900px) {
   .sm-console__tabs {
@@ -1631,7 +1666,7 @@
   max-inline-size: 34em;
   font-size: 13px;
   line-height: 1.7;
-  color: var(--sm-foot-ink);
+  color: var(--sm-muted);
 }
 .sm-foot__col {
   display: grid;
@@ -1643,15 +1678,15 @@
   font: 500 12px/1 var(--font-mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--sm-foot-faint);
+  color: var(--sm-faint, #98a2b3);
 }
 .sm-foot__col a {
-  color: var(--sm-foot-link);
+  color: var(--sm-accent);
   text-decoration: none;
   font-size: 14px;
 }
 .sm-foot__col a:is(:hover, :focus-visible) {
-  color: var(--sm-foot-strong);
+  color: var(--sm-accent);
   text-decoration: underline;
   text-underline-offset: 0.21em;
 }
@@ -2011,4 +2046,16 @@
   to {
     rotate: 360deg;
   }
+}
+
+.sm-feature__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-block-end: 14px;
+}
+
+/* 平台全景：白底（自身已有轨道装饰，遮 body 贯穿弧形避免重复） */
+.sm-panorama {
+  background: #fff;
 }

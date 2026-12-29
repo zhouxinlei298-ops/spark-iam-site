@@ -426,8 +426,10 @@ const PANORAMA_SPEC = JSON.stringify({
         {
           FEATURES.map((feature) => (
             <div class="sm-feature" data-reveal>
-              <span class="sm-feature__icon"><UiIcon name={feature.icon} /></span>
-              <h3 class="sm-feature__title">{feature.title}</h3>
+              <div class="sm-feature__head">
+                <span class="sm-feature__icon"><UiIcon name={feature.icon} /></span>
+                <h3 class="sm-feature__title">{feature.title}</h3>
+              </div>
               <ul class="sm-feature__lines">
                 {feature.lines.map((line) => (
                   <li>{line}</li>
@@ -565,6 +567,7 @@ const PANORAMA_SPEC = JSON.stringify({
             <>
               {index > 0 && <li class="sm-flow__arrow" aria-hidden="true">→</li>}
               <li class="sm-flow__node">
+                <span class="sm-flow__dot" aria-hidden="true" />
                 <span class="sm-flow__name">{node.name}</span>
                 <span class="sm-flow__note">{node.note}</span>
               </li>
@@ -584,7 +587,7 @@ const PANORAMA_SPEC = JSON.stringify({
         每个应用只连统一认证一处；用哪种方式登录、要不要二次验证，由平台按租户的配置决定。
       </p>
       <div class="sm-panorama__frame" data-reveal>
-        <div class="dg" role="img" aria-label={PANORAMA_ALT} data-diagram={PANORAMA_SPEC} />
+        <div class="dg" role="img" aria-label={PANORAMA_ALT} data-dg-ground="dots" data-diagram={PANORAMA_SPEC} />
       </div>
       <p class="sm-panorama__legend" data-reveal aria-hidden="true">
         报表中心、移动办公、数据网关控制台、合作方门户 <b>→ 统一认证 →</b> 账号密码、社交身份源、多因素认证、安全审计
