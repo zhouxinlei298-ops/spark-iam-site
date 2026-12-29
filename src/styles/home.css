@@ -5,8 +5,9 @@
 :root {
   --sm-ink: #1e1f24;
   --sm-muted: #818598;
-  --sm-deep: #0b0c0e;
-  --sm-deep-2: #121316;
+  /* 提亮一档：带蓝相的夜空色，比近纯黑更有氛围与层次 */
+  --sm-deep: #12151d;
+  --sm-deep-2: #181d28;
   --sm-panel: #f4f4f6;
   --sm-line: #ebecef;
   --sm-accent: var(--p-accent, #165dff);
@@ -109,9 +110,9 @@
   aspect-ratio: 2 / 1;
   border-radius: 50%;
   background:
-    radial-gradient(58% 62% at 50% 0%, rgb(64 128 255 / 34%), transparent 62%),
-    radial-gradient(100% 100% at 50% 0%, rgb(22 93 255 / 10%), #101114 58%, #0d0e11 100%);
-  box-shadow: 0 -1px 0 0 rgb(122 168 255 / 55%), 0 -18px 64px -12px rgb(64 128 255 / 45%);
+    radial-gradient(58% 62% at 50% 0%, rgb(80 140 255 / 48%), transparent 64%),
+    radial-gradient(100% 100% at 50% 0%, rgb(34 108 255 / 22%), #1a2233 58%, #161b26 100%);
+  box-shadow: 0 -1px 0 0 rgb(138 178 255 / 72%), 0 -20px 72px -10px rgb(80 140 255 / 55%);
   pointer-events: none;
 }
 .sm-hero > * {
