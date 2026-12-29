@@ -137,18 +137,21 @@
   background-clip: text;
   color: transparent;
 }
-.sm-hero__lead {
+.sm-body .sm-hero__lead {
   margin: 26px 0 0;
   font-size: clamp(1.125rem, 1.5vw, 1.5rem);
   font-weight: 600;
-  color: rgb(255 255 255 / 92%);
+  /* 弧光提亮后灰字对比不足：主副标题提到全白/月光蓝白。
+   lead 需 !important：kit system.css 用 :is(.hero-copy > .t-lead 等高特异性参数)
+   的 h1+p 规则把它压成 --muted，普通类选择器赢不了 */
+  color: #fff !important;
 }
-.sm-hero__sub {
+.sm-body .sm-hero__sub {
   margin: 14px auto 0;
   max-inline-size: 46em;
   font-size: 15px;
   line-height: 1.8;
-  color: var(--sm-muted);
+  color: rgb(203 214 236 / 92%);
 }
 .sm-hero__actions {
   display: flex;
@@ -181,17 +184,17 @@
 .sm-btn--dark:is(:hover, :focus-visible) {
   background: rgb(255 255 255 / 16%);
 }
-.sm-hero__meta {
+.sm-body .sm-hero__meta {
   margin: 30px 0 0;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 4px 10px;
   font-size: 13px;
-  color: rgb(255 255 255 / 45%);
+  color: rgb(255 255 255 / 55%);
 }
-.sm-hero__meta a {
-  color: rgb(255 255 255 / 62%);
+.sm-body .sm-hero__meta a {
+  color: rgb(255 255 255 / 78%);
   text-decoration: none;
 }
 .sm-hero__meta a:is(:hover, :focus-visible) {
@@ -199,8 +202,8 @@
   text-decoration: underline;
   text-underline-offset: 0.21em;
 }
-.sm-hero__sep {
-  color: rgb(255 255 255 / 22%);
+.sm-body .sm-hero__sep {
+  color: rgb(255 255 255 / 32%);
 }
 
 /* ---------- 白底分区通用 ---------- */
@@ -529,7 +532,7 @@
 .sm-foot {
   padding: 34px 24px;
   background: var(--sm-deep);
-  color: rgb(255 255 255 / 45%);
+  color: rgb(255 255 255 / 55%);
 }
 .sm-foot__note {
   margin: 0;

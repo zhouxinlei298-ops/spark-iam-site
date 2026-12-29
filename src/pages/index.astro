@@ -103,7 +103,7 @@ function seeded(seed: number) {
   };
 }
 const rand = seeded(20261229);
-const STARS = Array.from({ length: 42 }, (_, i) => {
+const STARS = Array.from({ length: 66 }, (_, i) => {
   const kind = i % 8 === 0 ? 'bright' : i % 3 === 0 ? 'micro' : 'normal';
   return {
     x: (2 + rand() * 96).toFixed(2),
@@ -115,7 +115,7 @@ const STARS = Array.from({ length: 42 }, (_, i) => {
   };
 });
 // 银河带：14 颗微星沿「左下 → 右上」对角密集分布，模拟星带
-const MILKY = Array.from({ length: 14 }, () => {
+const MILKY = Array.from({ length: 22 }, () => {
   const t = rand();
   return {
     x: (6 + t * 86).toFixed(2),
