@@ -1,71 +1,17 @@
-/* 首页首屏与导航保留自己的昼夜配色，正文和文档共用 tokens.less 中的中性色。 */
-
 :root {
-  --sm-ink: #1e1f24;
-  --sm-muted: #818598;
-  /* 提亮一档：带蓝相的夜空色，比近纯黑更有氛围与层次 */
-  --sm-deep: #12151d;
-  --sm-deep-2: #181d28;
-  --sm-panel: #f4f4f6;
-  --sm-line: #ebecef;
-  --sm-accent: var(--p-accent, #165dff);
-  --sm-accent-soft: var(--p-accent-soft, #e8f3ff);
-  /* ---------- 主题变量（白天为默认；夜晚由 html[data-theme="night"] 覆盖） ---------- */
   --sm-nav-bg: var(--sm-page-bg);
-  --sm-nav-ink: #17233d;
-  --sm-nav-muted: rgb(23 35 61 / 72%);
-  --sm-nav-cta-bg: #165dff;
-  --sm-nav-cta-ink: #ffffff;
-  --sm-nav-cta-hover: #0148d6;
-  --sm-hero-bg: linear-gradient(180deg, #d7e7ff 0%, #e6f0ff 52%, #f2f7ff 100%);
-  --sm-hero-ink: #17233d;
-  --sm-hero-sub: rgb(56 78 116 / 88%);
-  --sm-hero-muted: rgb(56 78 116 / 66%);
-  --sm-brand-a: #165dff;
-  --sm-brand-b: #5c99ff;
-  --sm-hero-tag: #165dff;
-  --sm-arc-a: rgb(255 255 255 / 82%);
-  --sm-arc-b: rgb(214 232 255 / 55%);
-  --sm-arc-c: #eaf2ff;
-  --sm-arc-c2: #f2f7ff;
-  --sm-arc-line: rgb(22 93 255 / 30%);
-  --sm-arc-shadow: rgb(22 93 255 / 24%);
-  --sm-btn-1-bg: #165dff;
-  --sm-btn-1-ink: #ffffff;
-  --sm-btn-2-bg: #ffffff;
-  --sm-btn-2-ink: #17233d;
-  --sm-btn-2-hover: #f0f6ff;
-  --sm-stars-o: 0.07;
-  --sm-dipper-o: 0.15;
+  --sm-nav-ink: var(--sm-page-ink);
+  --sm-nav-muted: var(--sm-page-muted);
+  --sm-separator: #e1e5ec;
+  --sm-hero-tint: #f4f7fd;
+  --sm-action: var(--p-accent, #165dff);
+  --sm-action-hover: #104acb;
+  --sm-secondary: #eff1f5;
 }
-
 [data-theme="night"] {
-  --sm-nav-bg: #12151d;
-  --sm-nav-ink: #ffffff;
-  --sm-nav-muted: rgb(255 255 255 / 78%);
-  --sm-nav-cta-bg: #ffffff;
-  --sm-nav-cta-ink: var(--sm-ink);
-  --sm-nav-cta-hover: #f0f4ff;
-  --sm-hero-bg: linear-gradient(180deg, #070a14 0%, #0c1224 46%, #16203c 100%);
-  --sm-hero-ink: #ffffff;
-  --sm-hero-sub: rgb(224 232 247 / 96%);
-  --sm-hero-muted: rgb(255 255 255 / 68%);
-  --sm-brand-a: #ffffff;
-  --sm-brand-b: #9dc0ff;
-  --sm-hero-tag: #9dc0ff;
-  --sm-arc-a: rgb(80 140 255 / 48%);
-  --sm-arc-b: rgb(34 108 255 / 22%);
-  --sm-arc-c: #22304f;
-  --sm-arc-c2: #16203c;
-  --sm-arc-line: rgb(150 185 255 / 85%);
-  --sm-arc-shadow: rgb(80 140 255 / 68%);
-  --sm-btn-1-bg: #ffffff;
-  --sm-btn-1-ink: var(--sm-ink);
-  --sm-btn-2-bg: rgb(255 255 255 / 10%);
-  --sm-btn-2-ink: #ffffff;
-  --sm-btn-2-hover: rgb(255 255 255 / 16%);
-  --sm-stars-o: 1;
-  --sm-dipper-o: 1;
+  --sm-separator: #30394a;
+  --sm-hero-tint: #182337;
+  --sm-secondary: #262f40;
 }
 
 .sm-body {
@@ -78,13 +24,7 @@
   -webkit-font-smoothing: antialiased;
 }
 
-.sm-body .brand-en {
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
-  letter-spacing: var(--display-tracking);
-}
-
-/* ---------- 顶部导航（黑底，品牌居左 / 链接与 CTA 靠右） ---------- */
+/* 导航、首屏和下方演示共用同一条对齐线。 */
 .sm-nav {
   position: sticky;
   top: 0;
@@ -94,7 +34,8 @@
   align-items: center;
   gap: 4px 28px;
   block-size: 64px;
-  padding: 0 clamp(20px, 4vw, 48px);
+  padding-inline: max(clamp(20px, 4vw, 48px), (100% - 1200px) / 2);
+  border-bottom: 1px solid var(--sm-separator);
   background: var(--sm-nav-bg);
   color: var(--sm-nav-ink);
 }
@@ -109,19 +50,19 @@
 }
 .sm-nav__cta {
   padding: 9px 18px;
-  border-radius: 999px;
-  background: var(--sm-nav-cta-bg);
-  color: var(--sm-nav-cta-ink) !important;
+  border-radius: 4px;
+  background: var(--sm-action);
+  color: #fff !important;
   font-weight: 600;
 }
 .sm-nav__cta:is(:hover, :focus-visible) {
-  background: var(--sm-nav-cta-hover);
+  background: var(--sm-action-hover);
 }
 .sm-nav__links { display: flex; align-items: center; gap: 28px; }
 .sm-nav__links a { display: inline-flex; align-items: center; min-height: 40px; }
 .sm-nav__toggle { display: none; }
 .sm-hero { scroll-margin-top: 64px; }
-.sm-body :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.sm-body :focus-visible { outline: 2px solid var(--sm-page-accent); outline-offset: 4px; }
 @media (max-width: 860px) {
   .sm-nav { gap: 8px; min-height: 64px; height: auto; }
   .sm-nav__toggle:not([hidden]) {
@@ -137,415 +78,145 @@
   .sm-nav__toggle:not([hidden])[aria-expanded="false"] + .sm-nav__links { display: none; }
   .sm-nav__links a { min-height: 44px; justify-content: center; }
 }
+.sm-nav .sm-theme-toggle:not([hidden]) { border: none; border-radius: 4px; }
+.sm-nav .sm-theme-toggle:hover { background: var(--sm-secondary); }
 
-/* ---------- Hero：左文右图（rustfs 式）；白天浅蓝天空+网格 / 夜晚深蓝夜空+星空 ---------- */
 .sm-hero {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(36px, 6vh, 80px) clamp(20px, 4vw, 48px) 0;
-  /* 首屏占满：视口高度减去 64px 吸顶导航，任何视口自适应贴底 */
-  min-height: calc(100vh - 64px);
-  min-height: calc(100svh - 64px);
-  color: var(--sm-hero-ink);
-  background: var(--sm-hero-bg);
+  --muted: var(--sm-page-ink);
+  padding: 0 clamp(20px, 4vw, 48px) clamp(40px, 5vw, 72px);
+  background: linear-gradient(110deg, var(--sm-page-bg) 38%, var(--sm-hero-tint));
 }
-/* 白天地平线与夜晚弧光。 */
-.sm-hero::after {
-  content: "";
-  position: absolute;
-  inset-inline: -30%;
-  top: 15%;
-  aspect-ratio: 2 / 1;
-  border-radius: 50%;
-  background:
-    radial-gradient(58% 62% at 50% 0%, var(--sm-arc-a), transparent 64%),
-    radial-gradient(100% 100% at 50% 0%, var(--sm-arc-b), var(--sm-arc-c) 58%, var(--sm-arc-c2) 100%);
-  box-shadow: 0 -1px 0 0 var(--sm-arc-line), 0 -20px 72px -10px var(--sm-arc-shadow);
-  pointer-events: none;
-}
-/* 网格纹理：白天清晰、夜晚极淡（让位给星空） */
-.sm-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(color-mix(in oklab, var(--sm-hero-ink) 5%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in oklab, var(--sm-hero-ink) 5%, transparent) 1px, transparent 1px);
-  background-size: 44px 44px;
-  pointer-events: none;
-}
-[data-theme="night"] .sm-hero::before {
-  opacity: 0.3;
-}
-.sm-hero > * {
-  position: relative;
-  z-index: 1;
+.sm-hero__inner, .sm-hero__feats {
+  max-inline-size: 1200px;
+  margin: 0 auto;
 }
 .sm-hero__inner {
-  flex: 1 1 auto;
   display: grid;
-  grid-template-rows: minmax(0, 1fr);
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(36px, 5vw, 80px);
-  max-inline-size: 1240px;
-  width: 100%;
-  margin: 0 auto;
-  /* 上侧间距加大：让内容块与 15% 弧线拉开（实测原间距仅 8px） */
-  padding-block: clamp(72px, 13vh, 150px) clamp(24px, 5vh, 64px);
-}
-.sm-hero__tag strong {
-  font-weight: 700;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding-block: clamp(24px, min(4vw, 20svh - 120px), 64px);
 }
 .sm-hero__title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(3rem, 4.6vw + 0.8rem, 4.75rem);
-  font-weight: var(--display-weight);
-  letter-spacing: var(--display-tracking-xl);
-  line-height: 1.05;
-  /* 白天=品牌蓝渐变 / 夜晚=白→淡蓝渐变（--sm-brand-a/b 随主题） */
-  background: linear-gradient(100deg, var(--sm-brand-a) 24%, var(--sm-brand-b) 52%, var(--sm-brand-a) 78%);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: inherit;
+  font: 700 clamp(64px, 7vw, 96px)/1.04 var(--font-display);
+  letter-spacing: -0.045em;
+  word-spacing: 0.06em;
 }
 .sm-hero__lead {
-  margin: 24px 0 0;
-  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
-  font-weight: 700;
-  color: var(--sm-hero-ink) !important;
+  margin: 16px 0 0;
+  color: var(--sm-page-ink);
+  font-size: clamp(28px, 2.8vw, 38px);
+  font-weight: 550;
+  line-height: 1.35;
 }
 .sm-hero__sub {
   margin: 24px 0 0;
-  max-inline-size: 36em; text-wrap: balance;
-  font-size: 16px;
-  line-height: 1.85;
-  color: var(--sm-hero-sub) !important;
+  color: var(--sm-page-muted);
+  font-size: clamp(16px, 1.35vw, 18px);
+  line-height: 1.8;
+  text-wrap: pretty;
 }
+.sm-hero__sub span { display: block; }
+.sm-hero__actions { display: flex; gap: 16px; margin-top: 36px; }
+.sm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: min(44%, 184px);
+  min-height: 54px;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 550;
+  text-decoration: none;
+  transition: background-color 160ms;
+}
+.sm-btn .ui-icon { width: 18px; height: 18px; stroke-width: 2; }
+.sm-btn--primary { background: var(--sm-action); color: #fff; }
+.sm-btn--primary:is(:hover, :focus-visible) { background: var(--sm-action-hover); }
+.sm-btn--secondary { background: var(--sm-secondary); color: var(--sm-page-ink); }
+.sm-btn--secondary:is(:hover, :focus-visible) { background: var(--sm-separator); }
+.sm-hero__visual { position: relative; min-width: 0; }
+.sm-hero-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 560 / 480;
+  pointer-events: none;
+}
+/* 将触控范围限制在魔方轮廓内，画布周围留白可正常滚动。 */
+.sm-cube-trigger {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  clip-path: polygon(44% 6%, 86% 21%, 86% 72%, 56% 94%, 14% 79%, 14% 27%);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.sm-hero__visual:has(.sm-cube-trigger:focus-visible) {
+  outline: 2px solid var(--sm-page-accent);
+  outline-offset: -4px;
+}
+
 .sm-hero__feats {
-  display: flex;
-  align-items: stretch;
-  margin: 36px 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 26px 0;
+  border-block: 1px solid var(--sm-separator);
   list-style: none;
 }
 .sm-hero__feats li {
   display: grid;
-  align-content: center;
-  gap: 3px;
-  padding-inline: 24px;
-  border-inline-start: 1px solid color-mix(in oklab, var(--sm-hero-ink) 16%, transparent);
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 5px 16px;
+  padding-inline-start: clamp(20px, 2.6vw, 40px);
+  border-inline-start: 1px solid var(--sm-separator);
 }
-.sm-hero__feats li:first-child {
-  border-inline-start: 0;
-  padding-inline-start: 0;
+.sm-hero__feats li:first-child { border: none; padding: 0; }
+.sm-hero__feats .ui-icon {
+  grid-row: span 2;
+  width: 28px;
+  height: 28px;
+  color: var(--sm-page-accent);
+  stroke-width: 1.65;
 }
-.sm-hero__feats b {
-  font-size: 15px;
-  font-weight: 600;
+.sm-hero__feats b { font-size: 18px; font-weight: 600; }
+.sm-hero__feats span { color: var(--sm-page-muted); font-size: 14px; }
+
+@media (max-width: 1000px) {
+  .sm-hero__feats li { padding-inline-start: 16px; gap: 4px 10px; }
+  .sm-hero__feats b { font-size: 16px; }
+  .sm-hero__feats span { font-size: 13px; }
+  .sm-hero__feats .ui-icon { width: 22px; height: 22px; }
 }
-.sm-hero__feats span {
-  font-size: 12px;
-  color: var(--sm-hero-sub);
+@media (max-width: 860px) {
+  .sm-hero__inner { grid-template-columns: 1fr; padding-block: 44px 12px; gap: 12px; }
+  .sm-hero__title { font-size: clamp(48px, 12vw, 72px); }
+  .sm-hero__lead { font-size: clamp(22px, 6vw, 32px); margin-top: 10px; }
+  .sm-hero__sub { margin-top: 16px; }
+  .sm-hero__sub span { display: inline; }
+  .sm-hero__actions { gap: 12px; margin-top: 24px; }
+  .sm-btn { width: min(50%, 184px); min-height: 48px; font-size: 15px; gap: 6px; }
+  .sm-hero__visual { width: min(100%, 450px); justify-self: center; }
+  .sm-hero__feats { grid-template-columns: repeat(2, 1fr); row-gap: 24px; }
+  .sm-hero__feats li:nth-child(odd) { border: none; padding: 0; }
 }
-.sm-hero__sub span { display: inline-block; }
-.sm-hero__feats li:last-child { padding-inline-end: 0; }
-@media (min-width: 981px) and (max-width: 1350px) {
-  .sm-hero__feats li:not(:first-child) { padding-inline-start: 16px; }
-  .sm-hero__feats li:not(:last-child) { padding-inline-end: 16px; }
-}
-@media (min-width: 981px) and (max-width: 1199px) {
-  .sm-hero__inner { min-height: calc(94svh - 64px); padding-top: max(124px, 13svh); }
+@media (max-width: 540px) {
+  .sm-hero__sub { font-size: 15px; }
   .sm-hero__sub span { display: block; }
-  .sm-hero__feats span { display: none; }
-  .sm-hero__feats b { font-size: 14px; white-space: nowrap; }
-  .sm-hero__feats li:not(:first-child) { padding-inline-start: 10px; }
-  .sm-hero__feats li:not(:last-child) { padding-inline-end: 10px; }
-}
-.sm-hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-block-start: 40px;
-}
-/* 双按钮：主（白天=品牌蓝实心，夜晚=白实心）+ 次（白底描边） */
-.sm-btn {
-  display: inline-flex;
-  align-items: center;
-  padding: 12px 26px;
-  border-radius: 999px;
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: transform 140ms ease;
-}
-.sm-btn:is(:hover, :focus-visible) {
-  transform: translateY(-1px);
-}
-.sm-btn--light {
-  background: var(--sm-btn-1-bg);
-  color: var(--sm-btn-1-ink);
-}
-.sm-btn--dark {
-  background: var(--sm-btn-2-bg);
-  color: var(--sm-btn-2-ink);
-}
-.sm-btn--dark:is(:hover, :focus-visible) {
-  background: var(--sm-btn-2-hover);
+  .sm-hero__feats li { padding-inline-start: 12px; gap: 6px; }
+  .sm-hero__feats .ui-icon { grid-row: auto; width: 18px; height: 18px; }
+  .sm-hero__feats b { font-size: clamp(14px, 4vw, 15px); }
+  .sm-hero__feats span { grid-column: 1 / -1; font-size: 12px; }
 }
 
-.sm-hero__visual {
-  margin: 0;
-}
-.sm-hero__visual {
-  min-block-size: 100%;
-  display: grid;
-  align-items: center;
-  align-self: stretch;
-}
-.sm-hero__visual figcaption {
-  margin-block-start: 18px;
-  font-size: 12.5px;
-  color: var(--sm-hero-muted);
-  text-align: center;
-}
-.sm-orbit {
-  position: relative;
-  min-block-size: 100%;
-}
-.sm-orbit__ring {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  translate: -50% -50%;
-  inline-size: min(78%, 440px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1.5px dashed color-mix(in oklab, var(--p-accent) 32%, transparent);
-  z-index: 1;
-}
-@media (prefers-reduced-motion: no-preference) {
-}
-/* 中央身份卡：横版玻璃渐变卡 */
-/* 三张浮动能力卡 */
-.sm-float {
-  position: absolute;
-  translate: -50% calc(-50% - 16px);
-  display: grid;
-  justify-items: center;
-  gap: 7px;
-  z-index: 4;
-}
-.sm-float__badge {
-  display: grid;
-  place-items: center;
-  inline-size: 54px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #fff;
-  border: 1px solid var(--sm-line);
-  box-shadow: 0 10px 28px -12px rgb(15 30 60 / 30%);
-}
-.sm-float__badge .ui-icon {
-  inline-size: 24px;
-  block-size: 24px;
-  fill: none;
-  stroke: var(--sm-accent);
-  stroke-width: 2;
-}
-[data-theme="night"] .sm-float__badge {
-  background: rgb(255 255 255 / 9%);
-  border-color: rgb(255 255 255 / 16%);
-  backdrop-filter: blur(8px);
-}
-[data-theme="night"] .sm-float__badge .ui-icon {
-  stroke: #9dc0ff;
-}
-.sm-float__badge .ui-icon {
-  inline-size: clamp(19px, 2.7vh, 24px);
-  block-size: clamp(19px, 2.7vh, 24px);
-  fill: none;
-  stroke: var(--sm-accent);
-  stroke-width: 2;
-}
-.sm-float__label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--sm-ink);
-  white-space: nowrap;
-}
-[data-theme="night"] .sm-float__label {
-  color: rgb(255 255 255 / 88%);
-}
-.sm-float__icon .ui-icon {
-  inline-size: 18px;
-  block-size: 18px;
-  fill: none;
-  stroke: var(--sm-accent);
-  stroke-width: 2;
-}
-.sm-float__text {
-  display: grid;
-  gap: 1px;
-}
-.sm-float__text b {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--sm-ink);
-}
-.sm-float__text i {
-  font-style: normal;
-  font-size: 11px;
-  color: var(--sm-muted);
-}
-
-
-
-[data-theme="night"] .sm-float__badge {
-  background: rgb(255 255 255 / 9%);
-  border-color: rgb(255 255 255 / 16%);
-  backdrop-filter: blur(8px);
-}
-[data-theme="night"] .sm-float__badge .ui-icon {
-  stroke: #9dc0ff;
-}
-[data-theme="night"] .sm-float__label {
-  color: rgb(255 255 255 / 88%);
-}
-[data-theme="night"] .sm-float__icon {
-  background: rgb(255 255 255 / 10%);
-}
-[data-theme="night"] .sm-float__icon .ui-icon {
-  stroke: #9dc0ff;
-}
-[data-theme="night"] .sm-float__text b {
-  color: #fff;
-}
-[data-theme="night"] .sm-float__text i {
-  color: rgb(255 255 255 / 62%);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .sm-idcard {
-    animation: sm-idcard-float 7s ease-in-out infinite alternate;
-  }
-}
-@keyframes sm-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-/* ---------- 数据条：满屏 hero 之后的下一屏（白底大数字） ---------- */
-.sm-stats-band {
-  background: #fff;
-  padding: clamp(30px, 4.5vh, 48px) clamp(20px, 4vw, 48px);
-  border-block-end: 1px solid var(--sm-line);
-}
-.sm-stats-band__grid {
-  display: flex;
-  justify-content: center;
-  max-inline-size: 1240px;
-  margin: 0 auto;
-}
-.sm-stats-band__item {
-  text-align: center;
-  align-items: center;
-}
-.sm-stats-band__item dt {
-  display: flex;
-  align-items: baseline;
-  gap: 7px;
-  margin: 0;
-}
-.sm-stats-band__item b {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 2.6vw, 2.875rem);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  color: var(--sm-ink);
-}
-.sm-stats-band__item span {
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--sm-muted);
-}
-.sm-stats-band__item dd {
-  margin: 9px 0 0;
-  font: 500 11.5px/1.55 var(--font-mono);
-  letter-spacing: 0.03em;
-  color: var(--sm-muted);
-}
-/* 统计条：hero 底部（rustfs 式大数字 + 竖线分隔） */
-.sm-hero__stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  max-inline-size: 1240px;
-  margin: clamp(44px, 7vh, 76px) auto 0;
-  padding: clamp(20px, 3vh, 30px) 0 clamp(22px, 3vh, 34px);
-  border-block-start: 1px solid color-mix(in oklab, var(--sm-hero-ink) 14%, transparent);
-}
-.sm-hero__stat {
-  padding-inline: 26px;
-  border-inline-start: 1px solid color-mix(in oklab, var(--sm-hero-ink) 12%, transparent);
-}
-.sm-hero__stat:first-child {
-  border-inline-start: 0;
-  padding-inline-start: 0;
-}
-.sm-hero__stat dt {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  margin: 0;
-}
-.sm-hero__stat b {
-  font-family: var(--font-display);
-  font-size: clamp(1.9rem, 2.4vw, 2.625rem);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.01em;
-}
-.sm-hero__stat span {
-  font-size: 13px;
-  font-weight: 500;
-}
-.sm-hero__stat dd {
-  margin: 8px 0 0;
-  font: 500 11px/1.5 var(--font-mono);
-  letter-spacing: 0.04em;
-  color: var(--sm-hero-muted);
-}
-.sm-hero__copy { display: grid; align-content: center; min-width: 0; }
-@media (max-width: 980px) {
-  .sm-hero { padding-top: 0; }
-  .sm-hero::after { top: 28px; inset-inline: -90%; aspect-ratio: auto; height: 165%; }
-  .sm-hero__inner {
-    grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto;
-    padding-block: clamp(64px, 9svh, 92px) 32px; gap: 24px; text-align: center;
-  }
-  .sm-hero__sub { margin: 14px auto 0; font-size: 16px; line-height: 1.7; text-wrap: balance; }
-  .sm-hero__lead { margin-top: 14px; font-size: 21px; }
-  .sm-hero__actions { margin-top: 24px; justify-content: center; gap: 12px; }
-  .sm-hero__feats { display: none; }
-  .sm-hero__visual { width: min(100%, 426px); justify-self: center; min-height: 0; }
-  .sm-body .sm-hero .sm-dipper { left: auto; right: 2%; top: -18px; width: 76px; }
-}
-@media (max-width: 500px) {
-  .sm-hero__sub { font-size: 15px; text-wrap: wrap; }
-  .sm-hero__sub span { display: block; }
-  .sm-hero__actions .sm-btn { padding-inline: clamp(12px, 4vw, 20px); font-size: 14px; }
-  .sm-hero .sm-float__badge { width: 40px; height: 40px; }
-  .sm-hero .sm-float { gap: 4px; }
-  .sm-hero .sm-canvas-wrap .sm-core-card { width: 40%; padding: 6px; gap: 4px; }
-  .sm-hero .sm-canvas-wrap .sm-core-card__badge { width: 32px; height: 32px; }
-  .sm-hero .sm-canvas-wrap .sm-core-card__sub { display: none; }
-}
-
-/* 颜色限制在正文和页脚内，避免影响导航、星空与卫星。 */
+/* 正文与页脚共享中性色和组件配色。 */
 .sm-section,
 .sm-foot {
   --sm-ink: var(--sm-page-ink);
@@ -826,286 +497,5 @@
   .js-reveal [data-reveal].is-in {
     opacity: 1;
     transform: none;
-  }
-  .sm-hero__title { animation: sm-sheen 9s ease-in-out infinite alternate; }
-}
-@keyframes sm-sheen {
-  from {
-    background-position: 0% 0;
-  }
-  to {
-    background-position: 100% 0;
-  }
-}
-
-/* ---------- hero 独立星星：每颗自己的周期与相位，负延迟让刷新即是闪烁中段 ---------- */
-.sm-stars {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: var(--sm-stars-o);
-}
-.sm-star {
-  position: absolute;
-  border-radius: 50%;
-  background: #fff;
-  opacity: 0.7;
-  --o: 1;
-}
-.sm-star--micro {
-  --o: 0.55;
-}
-.sm-star--bright {
-  box-shadow: 0 0 6px 1px rgb(255 255 255 / 45%);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .sm-star {
-    animation: sm-star var(--d, 4s) ease-in-out var(--dl, 0s) infinite;
-  }
-}
-@keyframes sm-star {
-  0%,
-  100% {
-    opacity: calc(0.18 * var(--o, 1));
-    transform: scale(0.65);
-  }
-  50% {
-    opacity: var(--o, 1);
-    transform: scale(1);
-  }
-}
-
-/* 星云微光：两团淡紫蓝光斑，增加夜空层次 */
-.sm-stars::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(24% 18% at 24% 30%, rgb(147 112 219 / 7%), transparent 70%),
-    radial-gradient(30% 22% at 68% 44%, rgb(80 140 255 / 6%), transparent 70%);
-  pointer-events: none;
-}
-
-/* ---------- 北斗七星：右上空域，真实相对位置 + 极淡虚线辅助辨认 ---------- */
-.sm-dipper {
-  opacity: var(--sm-dipper-o);
-  position: absolute;
-  top: 5%;
-  left: 4%;
-  inline-size: clamp(150px, 18vw, 260px);
-  overflow: visible;
-}
-.sm-dipper__line {
-  /* viewBox 64 宽、显示约 260px，缩放约 4 倍：0.35 ≈ 1.4px */
-  stroke: rgb(160 190 255 / 16%);
-  stroke-width: 0.35;
-  stroke-dasharray: 2 3;
-}
-.sm-dipper__star {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.sm-dipper__halo {
-  fill: rgb(255 255 255 / 12%);
-}
-.sm-dipper__core {
-  fill: #fff;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .sm-dipper__star {
-    animation: sm-star var(--d, 4s) ease-in-out var(--dl, 0s) infinite;
-  }
-  .sm-dipper__line {
-    animation: sm-dipper-line 9s ease-in-out infinite alternate;
-  }
-}
-@keyframes sm-dipper-line {
-  from {
-    stroke-opacity: 0.6;
-  }
-  to {
-    stroke-opacity: 1;
-  }
-}
-@media (max-width: 600px) {
-  .sm-dipper {
-    top: 9%;
-    right: 3%;
-    inline-size: clamp(120px, 34vw, 170px);
-  }
-}
-
-[data-theme="night"] .sm-dipper {
-  top: 0;
-  left: 2%;
-  right: auto;
-  inline-size: clamp(105px, 11vw, 145px);
-}
-
-/* ---------- 卫星轨道层：五颗卫星沿正圆轨道对称公转（反转自转保持正立） ---------- */
-.sm-float {
-  position: absolute;
-  translate: -50% -50%;
-  display: grid;
-  justify-items: center;
-  gap: 7px;
-  z-index: 4;
-}
-
-/* 卫星统一浮动：同周期小幅呼吸，相位错开（尊重减弱动效偏好） */
-@media (prefers-reduced-motion: no-preference) {
-  .sm-float {
-    animation: sm-float 5.5s ease-in-out infinite;
-  }
-        }
-
-/* 五颗卫星：轨道圆周等距五点（72° 间隔），与星球中心等距 */
-.sm-float--1 { left: 50%; top: 8%; }
-.sm-float--2 { left: 90%; top: 29%; }
-.sm-float--3 { left: 90%; top: 71%; }
-.sm-float--4 { left: 10%; top: 71%; }
-.sm-float--5 { left: 10%; top: 29%; }
-
-/* ---------- hero canvas：星空/轨道/星球由 Canvas 绘制，卫星 DOM 卡跟随 ---------- */
-.sm-canvas-wrap {
-  position: relative;
-  aspect-ratio: 1.05;
-  margin-block: auto;
-}
-.sm-hero-canvas {
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  display: block;
-}
-/* 中央「统一认证」卡：居中于星球上方 */
-.sm-canvas-wrap .sm-core-card {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
-  z-index: 2;
-  inline-size: min(52%, 190px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 9px;
-  padding: 14px;
-  background:
-    radial-gradient(110% 110% at 28% 16%, rgb(255 255 255 / 32%), transparent 50%),
-    linear-gradient(135deg, rgb(22 93 255 / 90%), rgb(61 123 255 / 84%));
-  box-shadow:
-    0 24px 56px -20px rgb(22 93 255 / 55%),
-    inset 0 1px 0 rgb(255 255 255 / 40%),
-    0 0 0 10px rgb(22 93 255 / 13%),
-    0 0 0 22px rgb(22 93 255 / 6%);
-  backdrop-filter: blur(6px);
-  color: #fff;
-}
-.sm-canvas-wrap .sm-core-card__badge {
-  display: inline-grid;
-  place-items: center;
-  inline-size: 46px;
-  block-size: 46px;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 20%);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 36%);
-}
-.sm-canvas-wrap .sm-core-card__badge .ui-icon {
-  inline-size: 24px;
-  block-size: 24px;
-  fill: none;
-  stroke: #fff;
-  stroke-width: 1.6;
-}
-.sm-canvas-wrap .sm-core-card__label {
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: #fff;
-}
-.sm-canvas-wrap .sm-core-card__sub {
-  font-size: 11.5px;
-  color: rgb(255 255 255 / 82%);
-}
-.sm-canvas-wrap .sm-core-card__badge {
-  display: inline-grid;
-  place-items: center;
-  inline-size: 48px;
-  block-size: 48px;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 20%);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 36%);
-}
-.sm-canvas-wrap .sm-core-card__badge .ui-icon {
-  inline-size: 26px;
-  block-size: 26px;
-  fill: none;
-  stroke: #fff;
-  stroke-width: 1.6;
-}
-.sm-canvas-wrap .sm-core-card__label {
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: #fff;
-}
-.sm-canvas-wrap .sm-core-card__sub {
-  font-size: 12px;
-  color: rgb(255 255 255 / 82%);
-}
-/* 卫星 DOM 卡：位置由 hero-canvas.js 逐帧设置 */
-.sm-canvas-wrap .sm-float {
-  /* left/top 由 JS 写入；translate 仅做居中锚点 */
-}
-.sm-float__badge {
-  display: grid;
-  place-items: center;
-  inline-size: 52px;
-  block-size: 52px;
-  border-radius: 50%;
-  background: #fff;
-  border: 1px solid var(--sm-line);
-  box-shadow: 0 10px 28px -12px rgb(15 30 60 / 30%);
-}
-.sm-float__badge .ui-icon {
-  inline-size: 23px;
-  block-size: 23px;
-  fill: none;
-  stroke: var(--sm-accent);
-  stroke-width: 2;
-}
-.sm-float__label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--sm-ink);
-  white-space: nowrap;
-}
-[data-theme="night"] .sm-float__badge {
-  background: rgb(255 255 255 / 9%);
-  border-color: rgb(255 255 255 / 16%);
-  backdrop-filter: blur(8px);
-}
-[data-theme="night"] .sm-float__badge .ui-icon {
-  stroke: #9dc0ff;
-}
-[data-theme="night"] .sm-float__label {
-  color: rgb(255 255 255 / 88%);
-}
-
-/* 卫星徽章自转：缓慢一圈（20s），尊重减弱动效偏好 */
-@media (prefers-reduced-motion: no-preference) {
-  .sm-float__badge {
-    animation: sm-badge-spin 20s linear infinite;
-  }
-}
-@keyframes sm-badge-spin {
-  to {
-    rotate: 360deg;
   }
 }

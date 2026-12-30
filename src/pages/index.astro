@@ -11,54 +11,6 @@ import windowHref from '../styles/window.css?url';
 import homeHref from '../styles/home.css?url';
 import { AUTH_PARAMS, STEPS } from '../data/quickstart';
 
-/** hero 夜空：确定性伪随机（固定 seed），每次构建/刷新的星空一致。
-    三档星星（微星/常规/亮星）；两成星星沿对角「银河带」聚集，模拟真实夜空。 */
-function seeded(seed: number) {
-  return () => {
-    seed = (seed * 1664525 + 1013904223) % 4294967296;
-    return seed / 4294967296;
-  };
-}
-const rand = seeded(20261229);
-const STARS = Array.from({ length: 66 }, (_, i) => {
-  const kind = i % 8 === 0 ? 'bright' : i % 3 === 0 ? 'micro' : 'normal';
-  return {
-    x: (2 + rand() * 96).toFixed(2),
-    y: (4 + rand() * 66).toFixed(2),
-    size: (kind === 'bright' ? 2.4 + rand() * 0.8 : kind === 'micro' ? 0.7 + rand() * 0.4 : 1.2 + rand() * 1).toFixed(2),
-    duration: (2.6 + rand() * 3.4).toFixed(2),
-    delay: (rand() * 6).toFixed(2),
-    kind,
-  };
-});
-// 银河带：14 颗微星沿「左下 → 右上」对角密集分布，模拟星带
-const MILKY = Array.from({ length: 22 }, () => {
-  const t = rand();
-  return {
-    x: (6 + t * 86).toFixed(2),
-    y: (72 - t * 60 + (rand() - 0.5) * 14).toFixed(2),
-    size: (0.7 + rand() * 0.9).toFixed(2),
-    duration: (3 + rand() * 3).toFixed(2),
-    delay: (rand() * 6).toFixed(2),
-    kind: 'micro',
-  };
-});
-const ALL_STARS = [...STARS, ...MILKY];
-
-/** 北斗七星：按真实相对位置排列（斗口四星 + 弯柄三星），连线为极淡虚线辅助辨认。
-    坐标为 64×88 viewBox 内的手绘归一化值；闪烁周期顺序错开。 */
-const DIPPER_STARS = [
-  { name: '天枢', x: 44, y: 30, d: 0 },
-  { name: '天璇', x: 50, y: 44, d: 0.8 },
-  { name: '天玑', x: 38, y: 54, d: 1.6 },
-  { name: '天权', x: 33, y: 40, d: 2.4 },
-  { name: '玉衡', x: 24, y: 37, d: 3.2 },
-  { name: '开阳', x: 13, y: 39, d: 4 },
-  { name: '摇光', x: 2, y: 50, d: 4.8 },
-] as const;
-// 斗身（四星闭合）+ 柄（三星延伸）
-const DIPPER_PATH = 'M44 30 L50 44 L38 54 L33 40 Z M33 40 L24 37 L13 39 L2 50';
-
 const CONSOLE_WINDOWS = [
   { view: 'apps', icon: 'grid', short: '应用', title: '应用列表', text: '报表中心已启用。打开应用详情，可核对客户端 ID 和登录回调地址。' },
   { view: 'client', icon: 'globe', short: '客户端', title: '客户端配置', text: '在「OAuth 客户端」核对登录回调，在「协议与资源受众」查看资源绑定。' },
@@ -130,7 +82,7 @@ const PANORAMA_SPEC = JSON.stringify({
     />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href={withBase('/landing/spark-logo.svg')} type="image/svg+xml" />
-    <meta name="theme-color" content="#d7e7ff" />
+    <meta name="theme-color" content="#ffffff" />
     {import.meta.env.PROD && (
       <meta
         http-equiv="Content-Security-Policy"
@@ -168,76 +120,29 @@ const PANORAMA_SPEC = JSON.stringify({
     </nav>
 
     <header class="sm-hero" id="top">
-      <div class="sm-stars" aria-hidden="true">
-        {
-          ALL_STARS.map((star) => (
-            <span
-              class:list={["sm-star", { "sm-star--bright": star.kind === 'bright', "sm-star--micro": star.kind === 'micro' }]}
-              style={`left:${star.x}%;top:${star.y}%;inline-size:${star.size}px;block-size:${star.size}px;--d:${star.duration}s;--dl:-${star.delay}s;`}
-            />
-          ))
-        }
-        <svg class="sm-dipper" viewBox="0 0 64 88" aria-hidden="true">
-          <path class="sm-dipper__line" d={DIPPER_PATH} fill="none" />
-          {
-            DIPPER_STARS.map((star) => (
-              <g class="sm-dipper__star" style={`--d:${4 + star.d / 2}s;--dl:-${star.d}s;`}>
-                <circle class="sm-dipper__halo" cx={star.x} cy={star.y} r={2.6} />
-                <circle class="sm-dipper__core" cx={star.x} cy={star.y} r={1.5} />
-              </g>
-            ))
-          }
-        </svg>
-      </div>
       <div class="sm-hero__inner">
         <div class="sm-hero__copy">
-          <h1 class="sm-hero__title"><span class="brand-en">Spark</span> IAM</h1>
+          <h1 class="sm-hero__title">Spark IAM</h1>
           <p class="sm-hero__lead">一个账号，登录所有应用。</p>
           <p class="sm-hero__sub">
-            支持 OAuth 2.0 与 OpenID Connect，<span>集中管理租户、应用与权限。</span>
+            支持 OAuth 2.0 与 OpenID Connect，<span>集中管理租户、应用和访问权限。</span>
           </p>
-          <ul class="sm-hero__feats">
-            <li><b>OAuth 2.1 / OIDC</b><span>标准协议提供方</span></li>
-            <li><b>Passkey · MFA</b><span>多因素与无密码登录</span></li>
-            <li><b>多租户</b><span>组织与应用相互隔离</span></li>
-            <li><b>全链路审计</b><span>登录到运维全程留痕</span></li>
-          </ul>
           <div class="sm-hero__actions">
-            <a class="sm-btn sm-btn--light" href="#product">查看产品演示</a>
-            <a class="sm-btn sm-btn--dark" href={withBase('/docs/')}>接入指南</a>
+            <a class="sm-btn sm-btn--primary" href="#product">查看产品演示 <UiIcon name="arrow-right" /></a>
+            <a class="sm-btn sm-btn--secondary" href={withBase('/docs/')}>接入指南</a>
           </div>
         </div>
-        <figure class="sm-hero__visual">
-          <div class="sm-canvas-wrap" aria-hidden="true">
-            <canvas class="sm-hero-canvas"></canvas>
-            <div class="sm-core-card">
-              <span class="sm-core-card__badge"><UiIcon name="shield-check" /></span>
-              <span class="sm-core-card__label">统一认证</span>
-              <span class="sm-core-card__sub">一个账号 · 全部应用</span>
-            </div>
-            <div class="sm-float sm-float--1" data-sat="0">
-              <span class="sm-float__badge"><UiIcon name="fingerprint-pattern" /></span>
-              <span class="sm-float__label">Passkey</span>
-            </div>
-            <div class="sm-float sm-float--2" data-sat="1">
-              <span class="sm-float__badge"><UiIcon name="users" /></span>
-              <span class="sm-float__label">社交身份源</span>
-            </div>
-            <div class="sm-float sm-float--3" data-sat="2">
-              <span class="sm-float__badge"><UiIcon name="key-round" /></span>
-              <span class="sm-float__label">多因素认证</span>
-            </div>
-            <div class="sm-float sm-float--4" data-sat="3">
-              <span class="sm-float__badge"><UiIcon name="globe" /></span>
-              <span class="sm-float__label">单点登录</span>
-            </div>
-            <div class="sm-float sm-float--5" data-sat="4">
-              <span class="sm-float__badge"><UiIcon name="scroll-text" /></span>
-              <span class="sm-float__label">安全审计</span>
-            </div>
-          </div>
-        </figure>
+        <div class="sm-hero__visual">
+          <canvas class="sm-hero-canvas" width="560" height="480" aria-hidden="true"></canvas>
+          <button class="sm-cube-trigger" type="button" aria-label="点亮魔方，触发粒子特效" hidden></button>
+        </div>
       </div>
+      <ul class="sm-hero__feats">
+        <li><UiIcon name="grid" /><b>单点登录</b><span>跨应用复用登录状态</span></li>
+        <li><UiIcon name="fingerprint-pattern" /><b>Passkey · MFA</b><span>无密码与多因素认证</span></li>
+        <li><UiIcon name="building-2" /><b>多租户</b><span>按租户隔离组织与应用</span></li>
+        <li><UiIcon name="scroll-text" /><b>安全审计</b><span>追踪登录与操作记录</span></li>
+      </ul>
     </header>
 
     <main>
@@ -259,7 +164,7 @@ const PANORAMA_SPEC = JSON.stringify({
           {STEPS.map((step, index) => (
             <li class="sm-step" data-reveal>
               <span class="sm-step__num" aria-hidden="true">{index + 1}</span>
-              <h3><a href={`/docs/#${step.id}`}>{step.title}</a></h3>
+              <h3><a href={withBase(`/docs/#${step.id}`)}>{step.title}</a></h3>
               <p>{step.text}<span>{step.next}</span></p>
             </li>
           ))}
