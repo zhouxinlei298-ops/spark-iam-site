@@ -19,7 +19,7 @@
 - `src/components/`：7 个 Vue 组件（HeroOpening、PlatformMap、LoginStory、ConsoleStory、NextSteps、AppWindow、UiIcon）+ 数据模块（window-data.ts、icons.ts）+ use-stage.ts。
 - `src/styles/`：tokens.less（调色板与字体变量）+ landing.css（@import opening/hero/window/sections）。
 - `src/data/links.ts`：控制台入口与仓库链接。
-- `public/assets/`、`public/landing/`：kit 静态资源与页面资源（boot.js、menu、font.css、logo），2026-12-28 快照拷自 spark-user-web/public；kit 升级时两边同步，不单边演进。
+- `public/assets/`、`public/landing/`：kit 静态资源与页面资源（boot.js、menu、font.css、logo），2026-12-28 快照拷自 spark-user-web/public；2026-12-30 上游已整体删除落地页（8fb0d98），本仓为 kit 资源的唯一演进处，不再与上游同步。
 
 ## 硬约束
 
