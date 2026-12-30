@@ -1,0 +1,37 @@
+---
+import AppWindow from './AppWindow.vue';
+import UiIcon from './UiIcon.vue';
+import type { WindowView } from './window-data';
+
+interface Props {
+  label: string;
+  title: string;
+  description: string;
+  windows: readonly { view: WindowView; icon: string; title: string; short?: string; text: string }[];
+}
+const { label, title, description, windows } = Astro.props;
+---
+<div class="sm-demo" data-demo>
+  <div class="sm-demo__intro">
+    <p class="sm-tag">{label}</p>
+    <h2 class="sm-h2">{title}</h2>
+    <p class="sm-lead">{description}</p>
+    <div class="sm-tabs" role="tablist" aria-label={label} hidden>
+      {windows.map((win) => (
+        <button type="button" role="tab" aria-label={win.title} id={`tab-${win.view}`} aria-controls={`panel-${win.view}`}>
+          <UiIcon name={win.icon} />
+          <span class={win.short && "sm-tab-full"}>{win.title}</span>
+          {win.short && <span class="sm-tab-short">{win.short}</span>}
+        </button>
+      ))}
+    </div>
+  </div>
+  <div class="sm-previews">
+    {windows.map((win) => (
+      <figure class="sm-preview" id={`panel-${win.view}`}>
+        <AppWindow view={win.view} />
+        <figcaption><strong>{win.title}</strong>{win.text}</figcaption>
+      </figure>
+    ))}
+  </div>
+</div>

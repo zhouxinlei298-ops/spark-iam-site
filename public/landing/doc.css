@@ -1,38 +1,95 @@
-/* 文档占位页样式：复用落地页令牌（tokens），保持与 kit 同一套字体与调色板。 */
-.doc-wrap {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: clamp(6rem, 14vh, 10rem) 24px 6rem;
-  color: var(--p-ink);
+.doc-page {
+  --bg: var(--sm-page-bg);
+  --ink: var(--sm-page-ink);
+  --muted: var(--sm-page-muted);
+  --accent: var(--sm-page-accent);
+  --sm-nav-ink: var(--ink);
+  --heading-ink: var(--ink);
+  --rule: color-mix(in oklab, var(--ink) 14%, transparent);
+  --tint: color-mix(in oklab, var(--accent) 8%, var(--bg));
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.8 var(--font-text);
+  -webkit-font-smoothing: antialiased;
 }
-.doc-tag {
-  font: 500 13px/1 var(--font-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--p-muted);
+.doc-nav {
+  display: flex; align-items: center; gap: clamp(12px, 3vw, 28px);
+  padding-inline: clamp(16px, 4vw, 48px); height: 64px;
+  position: sticky; top: 0; z-index: 10;
+  background: var(--bg); border-bottom: 1px solid var(--rule);
 }
-.doc-title {
-  margin: 16px 0 20px;
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
-  font-size: clamp(2rem, 5vw, 3rem);
-  line-height: 1.15;
-  letter-spacing: var(--display-tracking);
+.doc-nav [data-ts-keep] { flex: none; font-size: 15px; }
+.doc-layout {
+  display: grid; grid-template-columns: 200px minmax(0, 760px);
+  gap: clamp(40px, 7vw, 104px); justify-content: center; align-items: start;
+  padding: clamp(36px, 5vw, 72px) 32px 48px;
 }
-.doc-lead {
-  margin: 0 0 28px;
-  font: 400 17px/1.7 var(--font-text);
-  color: var(--p-muted);
+.doc-toc { position: sticky; top: 104px; font-size: 15px; }
+.doc-toc__home { display: inline-block; font-weight: 600; font-size: 17px; margin-bottom: 14px; }
+.doc-toc ol { list-style: none; padding: 0; margin: 0; border-left: 1px solid var(--rule); }
+.doc-toc li a {
+  display: flex; align-items: center; gap: 12px; min-height: 44px; color: var(--muted);
+  padding-inline: 16px; margin-left: -1px; border-left: 2px solid transparent;
 }
-.doc-action {
-  margin: 0;
-}
+.doc-toc li a::before { content: counter(list-item, decimal-leading-zero); font: 13px var(--font-mono); }
+.doc-toc [aria-current] { color: var(--accent); background: var(--tint); border-color: currentColor; font-weight: 600; }
+.doc-toc a:hover, .doc-nav [data-ts-keep]:hover { color: var(--accent); }
+
+.doc-wrap { min-width: 0; counter-reset: chapter; scroll-margin-top: 108px; overflow-wrap: anywhere; }
+.doc-title { font: 600 clamp(28px, 4vw, 44px)/1.25 var(--font-display); margin-bottom: 20px; }
+.doc-wrap :is(p, li, dd) { color: var(--muted); text-wrap: pretty; }
+.doc-wrap :is(p, ol, ul, aside, dl, .doc-example) { margin: 16px 0; }
+.doc-wrap a:not(.doc-btn) { color: var(--accent); font-weight: 500; text-underline-offset: 4px; }
+.doc-wrap a:not(.doc-btn):hover, .doc-wrap :is(li, details) a { text-decoration: underline; }
 .doc-btn {
-  display: inline-block;
-  padding: 12px 24px;
-  border-radius: 999px;
-  background: var(--lp-btn);
-  color: var(--lp-btn-ink);
-  font: 500 15px/1 var(--font-text);
-  text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  margin-top: 4px; padding-inline: 20px; border-radius: 8px; font-size: 15px; font-weight: 600;
+  color: var(--bg); background: var(--accent);
+}
+.doc-btn:hover { background: color-mix(in oklab, var(--accent) 82%, var(--ink)); }
+.doc-page .doc-wrap > section {
+  counter-increment: chapter; margin-top: 40px; padding: 36px 0 0;
+  border-top: 1px solid var(--rule); scroll-margin-top: 72px;
+}
+.doc-wrap h2 { display: flex; align-items: baseline; gap: 14px; font: 600 clamp(22px, 2.3vw, 28px)/1.4 var(--font-display); }
+.doc-wrap h2::before { content: counter(chapter, decimal-leading-zero); color: var(--accent); font: 500 0.72em var(--font-mono); }
+.doc-wrap dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); padding-block: 6px; }
+.doc-wrap :is(dt, dd) { margin: 0; border-bottom: 1px solid var(--rule); padding-block: 9px; }
+.doc-wrap dt { padding-right: 32px; font-weight: 600; }
+.doc-wrap aside { border-left: 3px solid var(--accent); padding: 12px 18px; background: var(--tint); }
+.doc-wrap :is(ol, ul) { padding-left: 1.5em; }
+.doc-wrap ol { list-style: decimal; }
+.doc-wrap ul { list-style: disc; }
+.doc-wrap li + li { margin-top: 12px; }
+.doc-wrap li::marker { color: var(--accent); }
+.doc-wrap strong { color: var(--ink); font-weight: 600; }
+.doc-wrap code { color: var(--ink); font: 0.9em/1.75 var(--font-mono); }
+.doc-example { border-radius: 10px; background: var(--sm-page-alt); border: 1px solid var(--rule); }
+.doc-example > div { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding-inline: 20px; font-size: 14px; border-bottom: 1px solid var(--rule); }
+.doc-example button { color: var(--accent); border: none; background: none; font: inherit; cursor: pointer; min-height: 44px; padding: 0; }
+.doc-example pre { margin: 0; padding: 16px 20px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; }
+.doc-wrap details { border-bottom: 1px solid var(--rule); }
+.doc-wrap summary { padding-block: 14px; cursor: pointer; font-weight: 500; }
+.doc-wrap summary::marker, .doc-wrap summary:hover, .doc-wrap details[open] summary { color: var(--accent); }
+.doc-wrap details p { margin-top: 0; }
+.doc-wrap footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 32px; font-size: 15px; }
+
+@media (max-width: 900px), (max-height: 430px) {
+  .doc-layout { grid-template-columns: minmax(0, 760px); gap: 28px; padding: 24px clamp(18px, 4vw, 32px) 40px; }
+  .doc-toc { position: static; }
+  .doc-toc__home { margin-bottom: 8px; }
+  .doc-toc ol { display: grid; grid-template-columns: repeat(3, 1fr); border-left: 0; border-bottom: 1px solid var(--rule); padding-bottom: 12px; }
+  .doc-toc li a { border: 0; margin: 0; padding: 0; gap: 8px; }
+  .doc-wrap { scroll-margin-top: 84px; }
+}
+@media (max-width: 580px) {
+  .doc-toc ol { grid-template-columns: 1fr 1fr; }
+  .doc-toc li a { font-size: 14px; }
+  .doc-page .doc-wrap > section { margin-top: 28px; padding-top: 24px; }
+  .doc-wrap dl { display: block; }
+  .doc-wrap dt { padding: 6px 0 0; border: none; }
+  .doc-wrap dd { padding-top: 2px; }
+  .doc-example pre, .doc-example > div { padding-inline: 12px; }
+  .doc-wrap code { font-size: 13px; }
+  .doc-wrap footer { font-size: 14px; }
 }

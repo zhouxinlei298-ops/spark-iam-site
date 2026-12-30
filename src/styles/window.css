@@ -142,10 +142,10 @@
 .aw-st::before { content: ""; flex: none; inline-size: 6px; block-size: 6px; border-radius: 50%; background: currentColor; }
 .aw-st--on { color: var(--u-ink); }
 .aw-st--fail { color: #b42318; }
-.aw-detail { display: flex; align-items: center; gap: 8px; margin-block-start: 12px; padding: 8px 10px; border-radius: 8px; background: var(--u-fill); font-size: 13px; color: var(--u-muted); white-space: nowrap; overflow: hidden; }
+.aw-detail { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block-start: 12px; padding: 8px 10px; border-radius: 8px; background: var(--u-fill); font-size: 13px; color: var(--u-muted); white-space: nowrap; overflow: hidden; }
 .aw-detail b { color: var(--u-ink); font-weight: 500; }
 .aw-detail .ui-icon { flex: none; color: var(--u-accent); }
-.aw-detail .aw-mono { overflow: hidden; text-overflow: ellipsis; }
+.aw-detail .aw-mono { white-space: normal; overflow-wrap: anywhere; min-width: 0; }
 
 /* 键值与开关 */
 .aw-kv { display: grid; gap: 2px; }
@@ -156,6 +156,9 @@
 .aw-kv__row > span { white-space: nowrap; }
 .aw-kv__row b { min-inline-size: 0; font-weight: 400; color: var(--u-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .aw-kv__row .aw-ph { color: var(--u-soft); }
+/* 配置值较长时独占下一行，保留完整的回调路径。 */
+.aw-kv--pair .aw-kv__row { flex-wrap: wrap; row-gap: 2px; padding-block: 4px; }
+.aw-kv--pair .aw-kv__row b { white-space: normal; overflow-wrap: anywhere; }
 .aw-tg { position: relative; flex: none; inline-size: 30px; block-size: 18px; border-radius: 9px; background: var(--u-fill-3); }
 .aw-tg::after { content: ""; position: absolute; top: 2px; left: 2px; inline-size: 14px; block-size: 14px; border-radius: 50%; background: var(--u-bg); box-shadow: 0 1px 2px rgb(0 0 0 / 20%); }
 .aw-tg--on { background: var(--u-accent); }

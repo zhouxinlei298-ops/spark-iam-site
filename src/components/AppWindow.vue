@@ -1,6 +1,8 @@
 <script setup lang="ts">
-  import { computed } from 'vue';
+  import { computed, h } from 'vue';
   import UiIcon from './UiIcon.vue';
+  import { withBase } from '../lib/base';
+  import { SAMPLE_CALLBACK } from '../data/quickstart';
   import {
     APP_ROWS,
     AUDIT_ROWS,
@@ -39,6 +41,12 @@
   const meta = computed(() => VIEW_META[props.view]);
   const passkeyFirst = computed(() => props.method === 'passkey');
 
+  // 让示例网址优先在域名与路径之间换行，复制时仍是完整地址。
+  const PreviewValue = ({ value = '' }: { value?: string }) => {
+    const url = /^(https?:\/\/[^/]+)(\/.*)$/.exec(value);
+    return url ? [url[1], h('wbr'), url[2]] : value;
+  };
+
   /** 面包屑右侧的搜索提示，用真实页面的查询字段名或占位提示。 */
   const searchHints: Partial<Record<WindowView, string>> = {
     apps: '应用名称',
@@ -72,7 +80,7 @@
       <div class="aw__bar">
         <span class="ui-dots"><i></i><i></i><i></i></span>
         <span class="aw__brand">
-          <img class="aw__logo" src="/landing/spark-logo.svg" alt="" width="16" height="17" />
+          <img class="aw__logo" :src="withBase('/landing/spark-logo.svg')" alt="" width="16" height="17" />
           <b>Spark 统一认证管理平台</b>
         </span>
         <span class="ui-spacer"></span>
@@ -122,7 +130,7 @@
               <div class="awc__alt-row">
                 <span v-if="!passkeyFirst" class="ui-btn ui-btn--ghost"><UiIcon name="fingerprint-pattern" />Passkey 登录</span>
                 <span v-for="provider in SOCIAL_PROVIDERS" :key="provider.name" class="ui-btn ui-btn--ghost">
-                  <img class="ui-brand awc__brand" :src="provider.icon" alt="" width="16" height="16" />{{ provider.name }}
+                  <img class="ui-brand awc__brand" :src="withBase(provider.icon)" alt="" width="16" height="16" />{{ provider.name }}
                 </span>
               </div>
             </div>
@@ -214,25 +222,25 @@
               <div class="aw-detail">
                 <UiIcon name="key-round" /><b>{{ SAMPLE_APP }}</b
                 ><span>启用 PKCE</span>
-                <span class="aw-mono">https://report.example.com/callback</span>
+                <span class="aw-mono"><PreviewValue :value="SAMPLE_CALLBACK" /></span>
               </div>
             </div>
 
             <div v-else-if="view === 'client'" class="awv">
               <div class="aw-kv aw-kv--pair">
                 <div class="aw-kv__col">
-                  <div class="aw-kv__title">OIDC 客户端配置</div>
+                  <div class="aw-kv__title">OAuth 客户端</div>
                   <div v-for="field in CLIENT_FIELDS" :key="field.label" class="aw-kv__row">
                     <span>{{ field.label }}</span>
                     <i v-if="typeof field.on === 'boolean'" class="aw-tg" :class="{ 'aw-tg--on': field.on }"></i>
-                    <b v-else class="aw-mono">{{ field.value }}</b>
+                    <b v-else class="aw-mono"><PreviewValue :value="field.value" /></b>
                   </div>
                 </div>
                 <div class="aw-kv__col">
-                  <div class="aw-kv__title">协议配置</div>
+                  <div class="aw-kv__title">协议与资源受众</div>
                   <div v-for="field in RESOURCE_FIELDS" :key="field.label" class="aw-kv__row">
                     <span>{{ field.label }}</span>
-                    <b v-if="field.value" class="aw-mono">{{ field.value }}</b>
+                    <b v-if="field.value" class="aw-mono"><PreviewValue :value="field.value" /></b>
                     <b v-else class="aw-ph">{{ field.hint }}</b>
                   </div>
                 </div>
@@ -299,7 +307,7 @@
                     >
                     <span v-else-if="cell.chip" class="ui-chip" :class="{ 'ui-chip--accent': cell.chipOn }">{{ cell.text }}</span>
                     <span v-else :class="{ 'awt__name': cell.name, 'aw-mono': cell.mono, 'awt--md': tableView.columns[cellIndex]?.narrow }">
-                      <img v-if="cell.logo" class="ui-brand awc__brand" :src="cell.logo" alt="" width="16" height="16" />{{ cell.text }}
+                      <img v-if="cell.logo" class="ui-brand awc__brand" :src="withBase(cell.logo)" alt="" width="16" height="16" />{{ cell.text }}
                     </span>
                   </template>
                 </div>

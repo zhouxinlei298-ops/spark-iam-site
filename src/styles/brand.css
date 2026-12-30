@@ -1,0 +1,76 @@
+.sm-nav__home {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-inline-end: auto;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--sm-nav-ink);
+}
+.sm-nav__home .menu__logo {
+  display: block;
+  flex: none;
+  inline-size: 24px;
+  block-size: 25px;
+}
+.sm-nav__wordmark {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--sm-nav-ink);
+  white-space: nowrap;
+}
+.sm-nav__divider {
+  flex: none;
+  inline-size: 1px;
+  block-size: 16px;
+  background: color-mix(in oklab, var(--sm-nav-ink) 25%, transparent);
+}
+.sm-nav__cn {
+  font-size: 12.5px;
+  color: color-mix(in oklab, var(--sm-nav-ink) 62%, transparent);
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .sm-nav__divider,
+  .sm-nav__cn {
+    display: none;
+  }
+}
+
+/* ---------- 主题切换按钮（日月图标随主题显隐） ---------- */
+.sm-theme-toggle:not([hidden]) {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 38px;
+  block-size: 38px;
+  border: 1px solid color-mix(in oklab, var(--sm-nav-ink) 18%, transparent);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--sm-nav-ink);
+  cursor: pointer;
+  transition: border-color 160ms ease;
+}
+.sm-theme-toggle:is(:hover, :focus-visible) {
+  border-color: color-mix(in oklab, var(--sm-nav-ink) 45%, transparent);
+}
+.sm-theme-toggle svg {
+  inline-size: 18px;
+  block-size: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sm-theme-toggle .icon-moon {
+  display: none;
+}
+[data-theme="light"] .sm-theme-toggle .icon-moon {
+  display: block;
+}
+[data-theme="light"] .sm-theme-toggle .icon-sun {
+  display: none;
+}

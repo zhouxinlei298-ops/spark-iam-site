@@ -26,7 +26,7 @@
 1. **CSP**：生产构建输出 CSP meta（script-src 'self'，无 unsafe-inline）。脚本一律外链；Astro 岛屿运行时的内联引导脚本由 `scripts/inject-csp-hashes.mjs` 构建后自动注入 sha256，新增页面无需手工维护哈希（脚本处理 dist/**/*.html）。dev 模式无 CSP（import.meta.env.PROD 条件）。
 2. **样式顺序契约**：kit 样式（public 外链 link）在前，own-css（tokens、landing）在后；own-css 用 `?url` 导入产物地址 + 手写 `<link>` 保持顺序，不能用 frontmatter import（顺序不可控）。
 3. **水合策略**：只有 LoginStory 用 `client:visible`（滚动驱动换拍需要客户端）；其余板块零 JS。组件 `<script setup>` 顶层禁止直接访问 window/document（SSR 构建期会炸），需要时用 `typeof window !== 'undefined'` 守卫，SSR 先按桌面形态渲染、水合后切换。
-4. **部署边界**：`base: '/'`，按独立域名根路径部署。若挂主站子路径（如 /landing/），需同步改 base 与页面内 /assets、/landing 绝对引用。
+4. **部署边界**：`base` 默认 `'/'`（独立域名根路径）；GitHub Pages 项目站点构建时设 `PUBLIC_BASE=/spark-iam-site`（CI 已内置）。页面与组件内的静态资源、站内链接统一经 `src/lib/base.ts` 的 `withBase` 拼接，新增引用必须走它，不要再写 `/assets/...` 裸绝对路径；`public/` 下的 CSS/JS 保持相对引用。`public/.nojekyll` 不可删除。
 5. **调色板**：tokens.less 内嵌 Arco 调色板变量快照（逐值取自 spark-user-web 的 sp-palette.less，2026-12-28）；站点已独立，不 @import 管理后台源码树。换品牌色改快照值。
 6. **产物契约**：`pnpm build` 清空并重建 dist/，dist/index.html 与 dist/docs/index.html 为两个页面；kit 资源以 public/ 原样拷贝进 dist。
 

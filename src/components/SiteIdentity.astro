@@ -1,0 +1,21 @@
+---
+import { withBase } from '../lib/base';
+
+interface Props { href: string }
+const { href } = Astro.props;
+---
+<a class="sm-nav__home" rel="home" href={href}>
+  <img class="menu__logo" src={withBase('/landing/spark-logo.svg')} alt="" width="28" height="29" />
+  <span class="sm-nav__wordmark">Spark&nbsp;IAM</span>
+  <span class="sm-nav__divider" aria-hidden="true"></span>
+  <span class="sm-nav__cn">统一认证管理平台</span>
+</a>
+<button class="sm-theme-toggle" type="button" hidden aria-label="切换到夜晚模式">
+  <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42M17.66 6.34l1.42-1.42" />
+  </svg>
+  <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+  </svg>
+</button>

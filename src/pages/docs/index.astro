@@ -1,47 +1,156 @@
 ---
-// 文档占位页：顶部导航「使用文档」的落点，避免死链。后续在此目录补充使用文档章节
-// （docs/<章节>.astro → /docs/<章节>/），并移除 noindex。
+import SiteIdentity from '../../components/SiteIdentity.astro';
+import { withBase } from '../../lib/base';
+import { CONSOLE_ATTRS, CONSOLE_HREF } from '../../data/links';
+import { AUTH_PARAMS, SAMPLE_CALLBACK, STEPS } from '../../data/quickstart';
 import tokensHref from '../../styles/tokens.less?url';
+import brandHref from '../../styles/brand.css?url';
+
+const chapters = [
+  ...STEPS,
+  { id: 'verify', title: '联调验收' },
+  { id: 'troubleshoot', title: '常见问题' },
+];
 ---
 <!doctype html>
-<html lang="zh-CN" data-type="software" data-radius="soft" data-action="accent" data-buttons="solid" data-density="regular" data-heading-reveal="fade" data-motion>
+<html data-theme="light" lang="zh-CN" data-type="software" data-radius="soft" data-action="accent" data-buttons="solid" data-density="regular" data-heading-reveal="fade" data-motion>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>使用文档 · Spark 统一认证管理平台</title>
-    <meta name="description" content="Spark 统一认证管理平台使用文档：接入步骤、认证流程配置、租户与应用管理。" />
-    <meta name="robots" content="noindex" />
-    <link rel="icon" href="/landing/spark-logo.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#e8f3ff" />
+    <title>Web 应用接入指南 · Spark IAM</title>
+    <meta name="description" content="在 Spark IAM 登记服务端应用，配置 OpenID Connect 授权码登录与 PKCE S256，验证回调并排查登录问题。" />
+    <link rel="icon" href={withBase('/landing/spark-logo.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#ffffff" />
     {import.meta.env.PROD && (
       <meta
         http-equiv="Content-Security-Policy"
         content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
       />
     )}
-    <link rel="stylesheet" href="/assets/system.css" />
-    <link rel="stylesheet" href="/assets/layout/layout.css" />
-    <link rel="stylesheet" href="/landing/font.css" />
-    <link rel="stylesheet" href="/landing/menu.css" />
+    <script is:inline src={withBase('/landing/theme.js')}></script>
+    <link rel="stylesheet" href={withBase('/assets/system.css')} />
+    <link rel="stylesheet" href={withBase('/assets/layout/layout.css')} />
+    <link rel="stylesheet" href={withBase('/landing/font.css')} />
     <link rel="stylesheet" href={tokensHref} />
-    <link rel="stylesheet" href="/landing/doc.css" />
+    <link rel="stylesheet" href={brandHref} />
+    <link rel="stylesheet" href={withBase('/landing/doc.css')} />
   </head>
-  <body class="bg-paper">
-    <nav class="menu" data-ts-menu aria-label="主导航">
-      <a class="menu__home" rel="home" href="/">
-        <img class="menu__logo" src="/landing/spark-logo.svg" alt="" width="28" height="29" />
-        <span><span class="brand-en">Spark</span> 统一认证管理平台</span>
-      </a>
-      <a href="/" data-ts-keep>返回首页</a>
+  <body class="doc-page" id="top">
+    <nav class="doc-nav" aria-label="主导航">
+      <SiteIdentity href={withBase("/")} />
+      <a href={withBase("/")} data-ts-keep>返回首页</a>
     </nav>
-    <main class="doc-wrap">
-      <p class="doc-tag">Docs</p>
-      <h1 class="doc-title">使用文档建设中</h1>
-      <p class="doc-lead">
-        平台的使用文档正在整理：接入步骤、认证流程配置、租户与应用管理、安全审计等章节将陆续发布。
-        在此之前，可以先进入管理控制台，按页面内的引导完成接入。
-      </p>
-      <p class="doc-action"><a class="doc-btn" href="/">进入管理控制台</a></p>
-    </main>
+    <div class="doc-layout">
+      <nav class="doc-toc" aria-label="章节导航">
+        <a class="doc-toc__home" href="#guide">接入指南</a>
+        <ol>
+          {chapters.map(({ id, title }) => (
+            <li><a href={`#${id}`}>{title}</a></li>
+          ))}
+        </ol>
+      </nav>
+      <main class="doc-wrap" id="guide">
+        <header>
+          <h1 class="doc-title">接入第一个 Web 应用</h1>
+          <p>以有后端的「报表中心」为例，用 OpenID Connect（OIDC）授权码流程接入统一登录。用户完成认证后，浏览器回到报表中心，由应用后端验证身份并建立会话。</p>
+          <p>开始前，确认你有目标租户的应用管理权限，并准备好能接收登录回调的 HTTPS 地址。</p>
+          <a class="doc-btn" href={CONSOLE_HREF ?? withBase("/#product")} {...CONSOLE_ATTRS}>
+            {CONSOLE_HREF ? "进入管理控制台" : "查看控制台示例"}
+          </a>
+        </header>
+
+        <section id={chapters[0].id}>
+          <h2>{chapters[0].title}</h2>
+          <p>在目标租户的「应用列表」点击「新建应用」，选择服务端应用。请将示例域名换成实际域名。</p>
+          <dl>
+            <dt>应用名称</dt><dd>报表中心</dd>
+            <dt>应用地址</dt><dd><code>https://report.example.com</code></dd>
+            <dt>登录回调</dt><dd><code>{SAMPLE_CALLBACK}</code></dd>
+          </dl>
+          <p>应用地址是用户访问的入口。登录回调用于接收授权码，每行填一个地址。服务端应用填写登录回调后即可启用授权码模式。</p>
+          <p>「应用标识（Client ID）」留空可自动生成。自定义标识必须全平台唯一，创建后不可修改，删除应用也不会释放。点击「提交」，从列表的「应用ID」列记录完整值。</p>
+          <a href={withBase('/?view=apps#product')}>查看应用列表示例 →</a>
+        </section>
+
+        <section id={chapters[1].id}>
+          <h2>{chapters[1].title}</h2>
+          <p>打开应用详情，在「OAuth 客户端」的「授权配置」里核对授权模式包含「授权码」，并确认「登录回调地址」与应用配置完全一致。如有修改，点击「保存客户端配置」。</p>
+          <aside>当前授权码流程始终校验 PKCE，且只接受 <code>S256</code>。「启用 PKCE」开关用于标记客户端元数据，关闭它也不能省略请求中的挑战值。</aside>
+          <p>进入同一应用的「端点信息」，把当前租户的配置交给 OIDC 客户端库。请直接取用页面列出的地址，避免手工拼接路径。</p>
+          <dl>
+            <dt>Issuer</dt><dd>预期的令牌签发方，须与发现文档中的 <code>issuer</code> 一致。</dd>
+            <dt>Discovery</dt><dd>发现文档地址，客户端库据此获取端点和签名算法等信息。</dd>
+            <dt>Authorization</dt><dd>浏览器发起登录的授权端点。</dd>
+            <dt>Token</dt><dd>应用后端用授权码换取令牌的端点。</dd>
+            <dt>JWKS</dt><dd>客户端库验证令牌签名时使用的公钥集地址。</dd>
+          </dl>
+          <p>按登记的令牌端点认证方式配置客户端。若需密钥，点击应用详情顶部的「下载密钥」，将密钥安全保存在后端。单页应用等公共客户端不使用客户端密钥。</p>
+          <a href={withBase('/?view=client#product')}>查看客户端配置示例 →</a>
+        </section>
+
+        <section id={chapters[2].id}>
+          <h2>{chapters[2].title}</h2>
+          <p>用户点击登录时，由客户端库生成独立的 <code>state</code>、<code>nonce</code> 和 <code>code_verifier</code>，保存在与当前浏览器会话关联的服务端记录中。用 S256 从校验值生成 <code>code_challenge</code>。</p>
+          <p>让浏览器跳转到授权端点。以下仅列出参数，尖括号内的值由应用替换，交给客户端库编码。</p>
+          <div class="doc-example">
+            <div>授权请求参数<button type="button" hidden aria-live="polite">复制参数</button></div>
+            <pre><code>{AUTH_PARAMS}</code></pre>
+          </div>
+          <p>首次联调只请求 <code>openid</code>。需要昵称或邮箱时，再核对「OAuth 客户端」中的 Scope 授权策略，按需申请 <code>profile</code> 或 <code>email</code>。敏感权限需要用户确认。</p>
+          <a href={withBase('/?view=consent#flow')}>查看扩展权限的授权确认示例 →</a>
+        </section>
+
+        <section id={chapters[3].id}>
+          <h2>{chapters[3].title}</h2>
+          <ol>
+            <li><strong>核对回调。</strong>先核对返回的 <code>state</code> 与会话记录是否一致。缺失、不匹配或返回 <code>error</code> 时终止登录，不建立会话。</li>
+            <li><strong>换取令牌。</strong>由后端向 Token 端点发送 POST 请求，使用 <code>grant_type=authorization_code</code>、一次性授权码 <code>code</code>、原请求的 <code>redirect_uri</code> 和对应的 <code>code_verifier</code>，按登记方式完成客户端认证。</li>
+            <li><strong>验证身份。</strong>让客户端库验证 ID 令牌的签名、签发方、受众和有效期，核对 <code>nonce</code>。全部通过后，以签发方和用户标识（<code>iss</code>、<code>sub</code>）关联用户，建立应用会话。</li>
+          </ol>
+          <p>清除本次登录的临时记录，跳转到不带授权码的应用页面。不要把授权码、令牌或客户端密钥写入日志。</p>
+        </section>
+
+        <section id={chapters[4].id}>
+          <h2>{chapters[4].title}</h2>
+          <p>先用测试账号走通默认流程，再逐项验证租户启用的策略。</p>
+          <ul>
+            <li><strong>首次登录</strong>　从报表中心发起登录，认证后返回应用，确认显示的是当前测试用户。刷新页面应保持应用会话。</li>
+            <li><strong>取消授权</strong>　在确认页拒绝授权，应用应提示登录未完成，并允许重新发起登录。</li>
+            <li><strong>二次验证</strong>　如果启用了多因素认证，用符合触发条件的账号或设备测试。完成<a href={withBase('/?view=mfa#flow')}>二次验证</a>后才应登录成功。</li>
+            <li><strong>单点登录</strong>　在同一浏览器访问同租户的另一应用，核对是否按<a href={withBase('/?view=sso#product')}>会话策略</a>复用登录状态。应用自己的会话与平台会话可能在不同时间过期。</li>
+          </ul>
+        </section>
+
+        <section id={chapters[5].id}>
+          <h2>{chapters[5].title}</h2>
+          <p>先在应用详情的「安全策略」中查看「认证尝试记录」。需要追踪授权事件时，在「IAM 安全审计」中按应用和时间定位，再核对结果与错误码。</p>
+          <details>
+            <summary>为什么登录回调地址不匹配？</summary>
+            <p>比较「登录回调地址」、授权请求和换取令牌时的 <code>redirect_uri</code>。检查协议、域名、端口、路径和末尾斜杠，确认填写的是应用实际接收回调的地址。</p>
+          </details>
+          <details>
+            <summary>收到授权码，为什么换不到令牌？</summary>
+            <p>确认授权码没有过期或重复使用，Token 端点与授权端点属于同一租户，客户端认证方式符合登记值。换取令牌要用本次登录保存的原始 <code>code_verifier</code>，不能传挑战值。失败后重新发起登录。</p>
+          </details>
+          <details>
+            <summary>为什么提示账号锁定或不允许访问？</summary>
+            <p>如<a href={withBase('/?view=audit#product')}>审计示例</a>中的 <code>account_locked</code>，请按租户的锁定策略处理。若账号正常，确认应用已启用。开启「限制登录」后，还需在「授权用户」中核对该用户是否有访问权限。</p>
+          </details>
+          <details>
+            <summary>修改认证流程后，为什么仍按旧规则登录？</summary>
+            <p>在当前租户的<a href={withBase('/?view=flow#product')}>认证流程</a>中核对生效配置。继承默认时使用平台规则，自定义流程需要校验并发布草稿。用新会话重新验证，排除已有单点登录会话的影响。</p>
+          </details>
+          <details>
+            <summary>为什么每次访问都需要重新登录？</summary>
+            <p>先区分报表中心的本地会话和平台的 SSO 会话。检查浏览器是否保留应用会话 Cookie，再核对平台的 SSO 状态、最大生命周期和空闲超时。示例中的 8 小时和 30 分钟仅供参考。</p>
+          </details>
+        </section>
+        <footer>
+          <a class="doc-back" href={withBase('/#flow')}>查看登录与授权示例 →</a>
+          <a href="#top">回到顶部 ↑</a>
+        </footer>
+      </main>
+    </div>
+    <script is:inline src={withBase('/landing/guide.js')}></script>
   </body>
 </html>

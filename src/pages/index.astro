@@ -1,92 +1,15 @@
 ---
-import AppWindow from '../components/AppWindow.vue';
+import ProductDemo from '../components/ProductDemo.astro';
+import SiteIdentity from '../components/SiteIdentity.astro';
+import { withBase } from '../lib/base';
 import UiIcon from '../components/UiIcon.vue';
-import { CONSOLE_HREF, WEB_REPOS, SERVER_REPOS } from '../data/links';
+import { CONSOLE_ATTRS, CONSOLE_HREF, WEB_REPOS, SERVER_REPOS } from '../data/links';
 import { FEATURE_MATRIX } from '../data/features-matrix';
 import tokensHref from '../styles/tokens.less?url';
+import brandHref from '../styles/brand.css?url';
 import windowHref from '../styles/window.css?url';
 import homeHref from '../styles/home.css?url';
-
-/**
- * nacos 官网风格的首页：深黑星空 hero → 白底快速接入 → 主要特性 → 产品视觉 → 流程编排 → 资源。
- * 文案素材沿用原落地页（NextSteps 四步、LoginStory 功能全景、PlatformMap 统计、
- * window-data FLOW_NODES），滚动入场由 public/landing/reveal.js + home.css 的 [data-reveal] 完成。
- * docs 页保持 kit 风格不变；本页样式独立在 home.css，不与 landing 分册共享。
- */
-
-// 来源：原落地页 NextSteps.vue 的四步接入；detail 为本页补充的实现细节，where 标注对应控制台页面
-const STEPS: Readonly<{ title: string; text: string; detail: string; where: string; code?: string }[]> = [
-  {
-    title: '新建应用',
-    text: '在「应用列表」里新建应用，填写应用名称。',
-    detail: '区分 Web 应用与移动应用两种类型，应用 ID 自动生成，密钥可随时轮换。',
-    where: '控制台 · 应用列表',
-  },
-  {
-    title: '登记回调地址',
-    text: '在应用详情里填「登录回调地址」，打开「启用 PKCE」。',
-    detail: '回调地址支持配置多个；PKCE 防止授权码被截获重放，公共客户端建议始终开启。',
-    where: '控制台 · 应用详情',
-  },
-  {
-    title: '配置登录流程',
-    text: '在「认证流程配置」里选择继承默认，或者自定义。',
-    detail: '默认流程 = 账号密码 + 必要时多因素认证 + 首次授权确认；每个租户可增删节点、调整顺序。',
-    where: '控制台 · 认证流程配置',
-  },
-  {
-    title: '应用发起登录',
-    text: '应用用授权码 + PKCE 发起登录。用户登录一次，会话有效期内进入其他应用不再登录。',
-    detail: '标准授权码流程：应用跳转统一登录 → 用户完成认证 → 平台携授权码回调 → 应用用码换令牌。',
-    where: '你的应用 · 只改登录跳转地址',
-    code: 'GET /oauth/authorize?response_type=code&client_id=spark-web&code_challenge=…&code_challenge_method=S256',
-  },
-] as const;
-
-// 来源：原落地页 LoginStory 功能全景与 window-data AUTH_BENEFITS，提炼四组主要特性
-const FEATURES = [
-  {
-    icon: 'shield-check',
-    title: '标准协议提供方',
-    lines: [
-      'OAuth 2.0 / 2.1 与 OpenID Connect 授权服务器',
-      '授权码 + PKCE、令牌签发与刷新、令牌撤销',
-      '单点登录（SSO 会话策略）与统一登出',
-      'Scope 目录与 API 资源目录，权限边界清晰',
-    ],
-  },
-  {
-    icon: 'fingerprint-pattern',
-    title: '多因素与无密码',
-    lines: [
-      '认证器口令、短信验证码、Passkey 三种二次验证',
-      '社交身份源：GitHub、Gitee 等标准绑定',
-      '风险密码检测，弱口令主动拦截',
-      '登录、注册、找回密码均可换成租户自己的品牌',
-    ],
-  },
-  {
-    icon: 'users',
-    title: '多租户多应用',
-    lines: [
-      '租户初始化模板，新租户一键开通',
-      '组织、用户组、角色、职位与岗位细分管理',
-      '应用、OIDC 客户端与资源 URI 集中登记',
-      '扩展属性配置，适配业务自定义 claims',
-    ],
-  },
-  {
-    icon: 'scroll-text',
-    title: '生产级安全审计',
-    lines: [
-      'IAM 安全审计、登录与操作日志审计',
-      'Flow 解析审计、受保护字段揭示审计',
-      '安全审计 Outbox 对接外部平台',
-      '签名密钥、配置漂移体检与缓存管理',
-    ],
-  },
-] as const;
-
+import { AUTH_PARAMS, STEPS } from '../data/quickstart';
 
 /** hero 夜空：确定性伪随机（固定 seed），每次构建/刷新的星空一致。
     三档星星（微星/常规/亮星）；两成星星沿对角「银河带」聚集，模拟真实夜空。 */
@@ -136,88 +59,33 @@ const DIPPER_STARS = [
 // 斗身（四星闭合）+ 柄（三星延伸）
 const DIPPER_PATH = 'M44 30 L50 44 L38 54 L33 40 Z M33 40 L24 37 L13 39 L2 50';
 
-// 两个产品视觉窗口各自的三条要点
-const VISUAL_POINTS = {
-  signin: ['正在访问的应用始终可见', 'Passkey / 社交 / 账号密码并行', '认证页可换成租户自己的品牌'],
-  apps: ['应用与 OIDC 客户端一处登记', '启用 PKCE 一键开关', '回调地址多值管理与密钥轮换'],
-} as const;
-
-// 来源：原落地页 window-data.ts 的 FLOW_NODES——默认认证流程的四个节点
-const FLOW = [
-  { name: '账号密码', note: '凭据校验' },
-  { name: '多因素认证', note: '新设备时触发' },
-  { name: '授权确认', note: '首次登录时' },
-  { name: '回调应用', note: '携带授权码' },
-] as const;
-
-// 管理面窗口墙：来源原落地页 ConsoleStory.vue 的三个视图 + 客户端配置视图
 const CONSOLE_WINDOWS = [
-  { view: 'audit', tag: 'AUDIT', icon: 'scroll-text', title: 'IAM 安全审计', text: '登录、授权、账号锁定等事件逐条可查，错误码定位原因。' },
-  { view: 'client', tag: 'OIDC', icon: 'grid', title: 'OIDC 客户端配置', text: '登录与注销回调地址、启用 PKCE、资源 URI 与受众。' },
-  { view: 'sso', tag: 'SSO', icon: 'users', title: 'SSO 会话策略', text: '会话有效期内进入其他应用不再登录，登出一处生效。' },
-  { view: 'error', tag: 'ERROR', icon: 'triangle-alert', title: '认证异常页', text: '尝试次数过多时账号临时限制，给出返回应用的出口。' },
+  { view: 'apps', icon: 'grid', short: '应用', title: '应用列表', text: '报表中心已启用。打开应用详情，可核对客户端 ID 和登录回调地址。' },
+  { view: 'client', icon: 'globe', short: '客户端', title: '客户端配置', text: '在「OAuth 客户端」核对登录回调，在「协议与资源受众」查看资源绑定。' },
+  { view: 'flow', icon: 'activity', short: '流程', title: '认证流程', text: '报表中心在新设备登录时要求二次验证。自定义流程需校验并发布草稿才生效。' },
+  { view: 'sso', icon: 'users', short: '会话', title: '会话策略', text: '示例会话最长持续 8 小时，连续 30 分钟没有活动就会过期。' },
+  { view: 'audit', icon: 'scroll-text', short: '审计', title: '安全审计', text: '10:36 的登录失败记录中，错误码 account_locked 表示账号已锁定。' },
 ] as const;
 
-/** 对比表：自研或拼装 vs Spark IAM（借鉴 rustfs 官网的两列对照版式）。 */
-const COMPARISON = [
-  {
-    bad: '每个应用各自实现登录与账号体系，用户体验割裂',
-    good: '一处登录，全部应用复用；会话有效期内不再重复认证',
-  },
-  {
-    bad: '令牌签发、刷新与撤销逻辑分散在各个应用里',
-    good: 'OAuth 2.1 / OIDC 标准流程，令牌集中签发与统一撤销',
-  },
-  {
-    bad: '认证流程写死在代码里，改一次流程要动多处',
-    good: '认证流程可编排：租户级增删节点、调整顺序，不动应用代码',
-  },
-  {
-    bad: '密码、社交登录、多因素各自拼装，口径不一',
-    good: 'Passkey、社交身份源、MFA 开箱即用，策略按租户配置',
-  },
-  {
-    bad: '安全审计分散在应用日志里，事后难以追溯',
-    good: '登录、授权、流程解析与字段揭示审计全留痕',
-  },
-  {
-    bad: '组织、角色、菜单与应用权限难以对齐',
-    good: '租户、组织、角色、菜单与应用接入在一处管理',
-  },
+const LOGIN_WINDOWS = [
+  { view: 'signin', icon: 'fingerprint-pattern', title: '统一登录', text: '用户从报表中心进入，选择账号密码、Passkey 或已绑定的社交账号。' },
+  { view: 'mfa', icon: 'shield-check', title: '二次验证', text: '策略要求额外验证时，提示用户输入认证器中的动态口令。' },
+  { view: 'consent', icon: 'check', title: '确认授权', text: '用户核对报表中心申请的权限，确认后由平台将授权码返回应用。' },
+  { view: 'error', icon: 'triangle-alert', title: '异常处理', text: '尝试次数过多时，显示限制原因，并提供返回应用的入口。' },
 ] as const;
 
-/** 生态兼容：六种接入形态（全部基于标准 OIDC / OAuth 流程，无专有 SDK）。 */
 const ECOSYSTEM = [
-  {
-    tag: 'WEB',
-    title: 'Web 后端应用',
-    text: '授权码 + PKCE：应用 302 跳转统一登录，回调换取令牌。Java、Go、Node 等任意后端按标准 SDK 接入。',
-  },
-  {
-    tag: 'SPA',
-    title: '单页应用',
-    text: '前端直连授权与令牌端点，PKCE 保护授权码，没有后端也能安全接入。',
-  },
-  {
-    tag: 'MOBILE',
-    title: '移动应用',
-    text: '系统浏览器发起登录、自定义 scheme 回调；Passkey 在移动端同样可用。',
-  },
-  {
-    tag: 'PROXY',
-    title: '反向代理 / 网关',
-    text: '配合 oauth2-proxy 类网关在入口处完成鉴权，后端服务零改动。',
-  },
-  {
-    tag: 'CLI',
-    title: 'CLI 与桌面端',
-    text: '设备授权流程适合无浏览器的终端；桌面应用走本地回调端口。',
-  },
-  {
-    tag: 'SERVICE',
-    title: '服务间调用',
-    text: '客户端凭证模式（client credentials）为服务到服务的调用签发令牌。',
-  },
+  ['Web 应用', '后端用授权码和 PKCE 校验值换取令牌。'],
+  ['单页应用', '使用授权码与 PKCE，避免在浏览器中存放客户端密钥。'],
+  ['移动应用', '通过系统浏览器登录，再回调到应用。'],
+  ['反向代理与网关', '由网关统一验证访问请求，再转发给后端。'],
+  ['命令行与桌面应用', '通过浏览器登录，使用已登记的本地回调地址接收授权码。'],
+  ['服务间调用', '使用客户端凭证获取服务访问令牌。'],
+] as const;
+
+const REPOSITORIES = [
+  { name: 'spark-user-web', description: '管理控制台与登录授权页面，基于 Vue 3 和 Vite。', links: WEB_REPOS },
+  { name: 'spark-iam-server', description: '授权服务器、BFF 与管理 API，基于 Spring Boot。', links: SERVER_REPOS },
 ] as const;
 
 // 平台全景图 spec：来源原落地页 PlatformMap.vue 的 bowtie 关系图（diagrams/mount.js 渲染）
@@ -248,8 +116,6 @@ const PANORAMA_SPEC = JSON.stringify({
 <html lang="zh-CN" data-type="software" data-theme="light">
   <head>
     <meta charset="utf-8" />
-    <!-- 主题初始化：head 同步外链（CSP 合规），读取 localStorage 防止 FOUC -->
-    <script is:inline src="/landing/theme.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Spark 统一认证管理平台：多租户、多应用的统一登录与身份权限管理</title>
     <meta
@@ -263,45 +129,42 @@ const PANORAMA_SPEC = JSON.stringify({
       content="授权码 + PKCE、单点登录、多因素认证、Passkey 与社交身份源，应用与权限在一处管理。"
     />
     <meta name="twitter:card" content="summary" />
-    <link rel="icon" href="/landing/spark-logo.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#12151d" />
+    <link rel="icon" href={withBase('/landing/spark-logo.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#d7e7ff" />
     {import.meta.env.PROD && (
       <meta
         http-equiv="Content-Security-Policy"
         content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
       />
     )}
-    <link rel="stylesheet" href="/assets/system.css" />
-    <link rel="stylesheet" href="/assets/icons/icon.css" />
-    <link rel="stylesheet" href="/assets/diagrams/diagram.css" />
-    <link rel="stylesheet" href="/assets/ui/base.css" />
-    <link rel="stylesheet" href="/assets/ui/window/fragment.css" />
-    <link rel="stylesheet" href="/landing/font.css" />
-    <link rel="stylesheet" href="/landing/menu.css" />
+    <!-- 主题初始化：head 同步外链（CSP 合规），读取 localStorage 防止 FOUC -->
+    <script is:inline src={withBase('/landing/theme.js')}></script>
+    <link rel="stylesheet" href={withBase('/assets/system.css')} />
+    <link rel="stylesheet" href={withBase('/assets/icons/icon.css')} />
+    <link rel="stylesheet" href={withBase('/assets/diagrams/diagram.css')} />
+    <link rel="stylesheet" href={withBase('/assets/ui/base.css')} />
+    <link rel="stylesheet" href={withBase('/assets/ui/window/fragment.css')} />
+    <link rel="stylesheet" href={withBase('/landing/font.css')} />
+    <link rel="stylesheet" href={withBase('/landing/menu.css')} />
     <link rel="stylesheet" href={tokensHref} />
+    <link rel="stylesheet" href={brandHref} />
     <link rel="stylesheet" href={windowHref} />
     <link rel="stylesheet" href={homeHref} />
   </head>
   <body class="sm-body">
-    <nav class="sm-nav" data-ts-menu aria-label="主导航">
-      <a class="sm-nav__home" rel="home" href="#top">
-        <img class="menu__logo" src="/landing/spark-logo.svg" alt="" width="28" height="29" />
-        <span class="sm-nav__wordmark">Spark&nbsp;IAM</span>
-        <span class="sm-nav__divider" aria-hidden="true"></span>
-        <span class="sm-nav__cn">统一认证管理平台</span>
-      </a>
-      <a class="menu__docs" href="/docs/">使用文档</a>
-      <a href="#steps" data-ts-keep>接入步骤</a>
-      <button class="sm-theme-toggle" type="button" aria-label="切换白天/夜晚模式">
-        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42M17.66 6.34l1.42-1.42" />
-        </svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-        </svg>
+    <nav class="sm-nav" aria-label="主导航">
+      <SiteIdentity href="#top" />
+      <button class="sm-nav__toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="导航菜单" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8h18M3 16h18" /></svg>
       </button>
-      <a class="sm-nav__cta" href={CONSOLE_HREF}>进入管理控制台</a>
+      <div class="sm-nav__links" id="nav-links">
+        <a href="#product">产品演示</a>
+        <a href="#steps">接入步骤</a>
+        <a class="menu__docs" href={withBase('/docs/')}>使用文档</a>
+        <a class="sm-nav__cta" href={CONSOLE_HREF ?? "#resources"} {...CONSOLE_ATTRS}>
+          {CONSOLE_HREF ? "进入管理控制台" : "获取源码"}
+        </a>
+      </div>
     </nav>
 
     <header class="sm-hero" id="top">
@@ -331,7 +194,7 @@ const PANORAMA_SPEC = JSON.stringify({
           <h1 class="sm-hero__title"><span class="brand-en">Spark</span> IAM</h1>
           <p class="sm-hero__lead">一个账号，登录所有应用。</p>
           <p class="sm-hero__sub">
-            Spark 统一认证管理平台是 OAuth 2.0 / OpenID Connect 提供方：授权码 + PKCE、单点登录、多因素认证、Passkey 与社交身份源，租户、应用与权限在一处管理。
+            支持 OAuth 2.0 与 OpenID Connect，<span>集中管理租户、应用与权限。</span>
           </p>
           <ul class="sm-hero__feats">
             <li><b>OAuth 2.1 / OIDC</b><span>标准协议提供方</span></li>
@@ -340,28 +203,9 @@ const PANORAMA_SPEC = JSON.stringify({
             <li><b>全链路审计</b><span>登录到运维全程留痕</span></li>
           </ul>
           <div class="sm-hero__actions">
-            <a class="sm-btn sm-btn--light" href={CONSOLE_HREF}>进入管理控制台</a>
-            <a class="sm-btn sm-btn--dark" href="/docs/">查看使用文档</a>
+            <a class="sm-btn sm-btn--light" href="#product">查看产品演示</a>
+            <a class="sm-btn sm-btn--dark" href={withBase('/docs/')}>接入指南</a>
           </div>
-          <p class="sm-hero__meta">
-            {
-              WEB_REPOS.map((repo, i) => (
-                <>
-                  {i > 0 && <span class="sm-hero__sep">|</span>}
-                  <a href={repo.href} target="_blank" rel="noopener noreferrer">前端 {repo.name}</a>
-                </>
-              ))
-            }
-            <span class="sm-hero__sep">|</span>
-            {
-              SERVER_REPOS.map((repo, i) => (
-                <>
-                  {i > 0 && <span class="sm-hero__sep">|</span>}
-                  <a href={repo.href} target="_blank" rel="noopener noreferrer">服务端 {repo.name}</a>
-                </>
-              ))
-            }
-          </p>
         </div>
         <figure class="sm-hero__visual">
           <div class="sm-canvas-wrap" aria-hidden="true">
@@ -396,300 +240,129 @@ const PANORAMA_SPEC = JSON.stringify({
       </div>
     </header>
 
+    <main>
+      <section class="sm-section sm-console" id="product">
+        <ProductDemo
+          label="控制台演示"
+          title="在一处管理应用与身份"
+          description="查看报表中心的配置、登录策略和审计记录。"
+          windows={CONSOLE_WINDOWS}
+        />
+      </section>
 
-    <section class="sm-section sm-steps" id="steps">
-      <p class="sm-tag" data-reveal>快速接入</p>
-      <h2 class="sm-h2" data-reveal>几分钟接入一个应用</h2>
-      <p class="sm-sec-link" data-reveal><a href="/docs/">查看完整文档 →</a></p>
-      <ol class="sm-steps__grid">
-        {
-          STEPS.map((step, index) => (
+      <section class="sm-section sm-steps" id="steps">
+        <div class="sm-heading">
+          <h2 class="sm-h2">接入第一个 Web 应用</h2>
+          <a href={withBase('/docs/')}>阅读接入指南 <UiIcon name="arrow-right" /></a>
+        </div>
+        <ol class="sm-steps__grid">
+          {STEPS.map((step, index) => (
             <li class="sm-step" data-reveal>
-              <span class="sm-step__num">{index + 1}</span>
-              <h3 class="sm-step__title">{step.title}</h3>
-              <p class="sm-step__text">{step.text}</p>
-              <p class="sm-step__detail">{step.detail}</p>
-              <p class="sm-step__where">{step.where}</p>
-              {'code' in step && step.code ? (
-                <pre class="sm-step__code"><code>{step.code}</code></pre>
-              ) : null}
+              <span class="sm-step__num" aria-hidden="true">{index + 1}</span>
+              <h3><a href={`/docs/#${step.id}`}>{step.title}</a></h3>
+              <p>{step.text}<span>{step.next}</span></p>
             </li>
-          ))
-        }
-      </ol>
-    </section>
+          ))}
+        </ol>
+        <details class="sm-example">
+          <summary>查看授权请求参数示例</summary>
+          <p>以下是 OIDC 授权码流程的参数。请替换占位值，由客户端库完成编码。</p>
+          <pre><code>{AUTH_PARAMS}</code></pre>
+          <a href={withBase('/docs/#callback')}>查看回调与令牌校验方法 →</a>
+        </details>
+      </section>
 
-    <section class="sm-section sm-features">
-      <p class="sm-tag" data-reveal>主要特性</p>
-      <h2 class="sm-h2" data-reveal>为统一认证而生的完整能力</h2>
-      <div class="sm-features__grid">
-        {
-          FEATURES.map((feature) => (
-            <div class="sm-feature" data-reveal>
-              <div class="sm-feature__head">
-                <span class="sm-feature__icon"><UiIcon name={feature.icon} /></span>
-                <h3 class="sm-feature__title">{feature.title}</h3>
+      <section class="sm-section sm-flow" id="flow">
+        <ProductDemo
+          label="登录与授权"
+          title="用户如何登录报表中心"
+          description="租户可以按需调整认证流程。选择一个场景，预览用户看到的页面。"
+          windows={LOGIN_WINDOWS}
+        />
+      </section>
+
+      <section class="sm-section sm-panorama" id="panorama">
+        <h2 class="sm-h2">多个应用，共用一个认证入口</h2>
+        <p class="sm-lead">各应用将登录请求交给 Spark IAM，平台按租户策略选择身份源和验证方式。</p>
+        <div class="sm-panorama__frame" data-reveal>
+          <div class="dg" role="img" aria-label={PANORAMA_ALT} data-dg-ground="dots" data-diagram={PANORAMA_SPEC} />
+        </div>
+        <details class="sm-example">
+          <summary>与各应用独立维护登录相比，有哪些变化？</summary>
+          <dl class="sm-changes">
+            <dt>登录体验</dt><dd>用户在会话有效期内访问其他已接入的应用，可以复用登录状态。</dd>
+            <dt>策略维护</dt><dd>在租户的认证流程中调整验证步骤，减少对各应用的重复修改。</dd>
+            <dt>排查问题</dt><dd>在同一份审计记录中按应用追踪登录和授权结果。</dd>
+          </dl>
+        </details>
+      </section>
+
+      <section class="sm-section sm-matrix" id="features">
+        <h2 class="sm-h2">从统一登录到安全运维</h2>
+        <div class="sm-matrix__grid">
+          {
+            FEATURE_MATRIX.map((group) => (
+              <div class="sm-mgroup" data-reveal>
+                <h3 class="sm-mgroup__head">
+                  <span class="sm-mgroup__icon"><UiIcon name={group.icon} /></span>
+                  <span class="sm-mgroup__name">{group.name}</span>
+                </h3>
+                <ul class="sm-mgroup__items">
+                  {group.items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
               </div>
-              <ul class="sm-feature__lines">
-                {feature.lines.map((line) => (
-                  <li>{line}</li>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="sm-section sm-eco" id="integrations">
+        <h2 class="sm-h2">按应用类型选择接入方式</h2>
+        <dl class="sm-eco__grid">
+          {ECOSYSTEM.map(([type, description]) => (
+            <div><dt>{type}</dt><dd>{description}</dd></div>
+          ))}
+        </dl>
+      </section>
+
+      <section class="sm-section sm-resources" id="resources">
+        <h2 class="sm-h2">获取源码</h2>
+        <div class="sm-resources__grid">
+          {REPOSITORIES.map(({ name, description, links }) => (
+            <div class="sm-resource">
+              <h3>{name}</h3>
+              <p>{description}</p>
+              <div class="sm-resource__links">
+                {links.map((repo) => (
+                  <a href={repo.href} target="_blank" rel="noopener noreferrer" aria-label={`${repo.label} · ${repo.name}`}>
+                    <img src={withBase(repo.icon)} alt="" width="18" height="18" />{repo.name}
+                  </a>
                 ))}
-              </ul>
+              </div>
             </div>
-          ))
-        }
-      </div>
-    </section>
-
-    <section class="sm-section sm-compare">
-      <p class="sm-tag" data-reveal>为什么选择</p>
-      <h2 class="sm-h2" data-reveal>Spark IAM 与自研认证</h2>
-      <p class="sm-compare__lead" data-reveal>
-        当标准协议、可编排的认证流程与可追溯的审计，比重复造轮子更重要时，Spark IAM 是更合适的选择。
-      </p>
-      <div class="sm-compare__table" data-reveal>
-        <div class="sm-compare__head">
-          <span class="sm-compare__col-label is-bad">自研或拼装</span>
-          <span class="sm-compare__col-label is-good">Spark IAM</span>
+          ))}
         </div>
-        {
-          COMPARISON.map((row) => (
-            <div class="sm-compare__row">
-              <div class="sm-compare__bad"><span class="sm-compare__mark is-x"><UiIcon name="x" /></span>{row.bad}</div>
-              <div class="sm-compare__good"><span class="sm-compare__mark is-check"><UiIcon name="check" /></span>{row.good}</div>
-            </div>
-          ))
-        }
-      </div>
-    </section>
-
-    <section class="sm-section sm-matrix">
-      <p class="sm-tag" data-reveal>功能全景</p>
-      <h2 class="sm-h2" data-reveal>从登录到运维的完整功能目录</h2>
-      <p class="sm-matrix__lead" data-reveal>
-        六组能力，每一项都是管理控制台里的一个页面、菜单或配置项——不是概念清单，是点开就能用的功能。
-      </p>
-      <div class="sm-matrix__grid">
-        {
-          FEATURE_MATRIX.map((group) => (
-            <div class="sm-mgroup" data-reveal>
-              <span class="sm-mgroup__tag">{group.tag}</span>
-              <h3 class="sm-mgroup__head">
-                <span class="sm-mgroup__icon"><UiIcon name={group.icon} /></span>
-                <span class="sm-mgroup__name">{group.name}</span>
-                <span class="sm-mgroup__count">{group.items.length} 类</span>
-              </h3>
-              <ul class="sm-mgroup__items">
-                {group.items.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </div>
-          ))
-        }
-      </div>
-    </section>
-
-    <section class="sm-section sm-visual">
-      <p class="sm-tag" data-reveal>产品一览</p>
-      <h2 class="sm-h2" data-reveal>认证页与控制台，都在一处管理</h2>
-      <div class="sm-visual__grid">
-        <figure class="sm-visual__item" data-reveal>
-          <AppWindow view="signin" />
-          <ul class="sm-visual__points">
-            {
-              VISUAL_POINTS.signin.map((point) => (
-                <li><UiIcon name="check" />{point}</li>
-              ))
-            }
-          </ul>
-          <figcaption>统一登录页示例：正在访问报表中心。</figcaption>
-        </figure>
-        <figure class="sm-visual__item" data-reveal>
-          <AppWindow view="apps" />
-          <ul class="sm-visual__points">
-            {
-              VISUAL_POINTS.apps.map((point) => (
-                <li><UiIcon name="check" />{point}</li>
-              ))
-            }
-          </ul>
-          <figcaption>管理控制台示例：应用列表与 OIDC 客户端配置。</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="sm-section sm-console">
-      <p class="sm-tag" data-reveal>管理面一览</p>
-      <h2 class="sm-h2" data-reveal>审计、客户端与会话，看得见也管得住</h2>
-      <!-- 点击矩阵格切换下方联动窗口（console-tabs.js，无 JS 时四个面板全部平铺） -->
-      <div class="sm-console__tabs" role="tablist" aria-label="管理面板块">
-        {
-          CONSOLE_WINDOWS.map((win, i) => (
-            <button
-              class="sm-console__tab"
-              type="button"
-              role="tab"
-              data-panel={win.view}
-              aria-selected={i === 0 ? 'true' : 'false'}
-            >
-              <span class="sm-console__tab-tag">{win.tag}</span>
-              <span class="sm-console__tab-icon"><UiIcon name={win.icon} /></span>
-              <span class="sm-console__tab-title">{win.title}</span>
-            </button>
-          ))
-        }
-      </div>
-      <div class="sm-console__panels">
-        {
-          CONSOLE_WINDOWS.map((win) => (
-            <figure class="sm-console__panel" data-panel={win.view}>
-              <AppWindow view={win.view} />
-              <figcaption>
-                <h3>{win.title}</h3>
-                <p>{win.text}</p>
-              </figcaption>
-            </figure>
-          ))
-        }
-      </div>
-    </section>
-
-    <section class="sm-section sm-flow">
-      <p class="sm-tag" data-reveal>认证流程编排</p>
-      <h2 class="sm-h2" data-reveal>每一次登录，都是可编排的流程</h2>
-      <p class="sm-flow__lead" data-reveal>
-        默认流程已经覆盖绝大多数场景；每个租户可以在「认证流程配置」里继承平台默认，或者按自己的合规要求增删节点、调整顺序——改的是流程，不动一行应用代码。
-      </p>
-      <ol class="sm-flow__track" data-reveal>
-        {
-          FLOW.map((node, index) => (
-            <>
-              {index > 0 && <li class="sm-flow__arrow" aria-hidden="true">→</li>}
-              <li class="sm-flow__node">
-                <span class="sm-flow__dot" aria-hidden="true" />
-                <span class="sm-flow__name">{node.name}</span>
-                <span class="sm-flow__note">{node.note}</span>
-              </li>
-            </>
-          ))
-        }
-      </ol>
-      <p class="sm-flow__foot" data-reveal>
-        登录中的挑战有倒计时、尝试次数有限制；每次认证与授权都会进入 IAM 安全审计。
-      </p>
-    </section>
-
-    <section class="sm-section sm-panorama">
-      <p class="sm-tag" data-reveal>平台全景</p>
-      <h2 class="sm-h2" data-reveal>应用、身份源、平台，怎么连起来</h2>
-      <p class="sm-panorama__lead" data-reveal>
-        每个应用只连统一认证一处；用哪种方式登录、要不要二次验证，由平台按租户的配置决定。
-      </p>
-      <div class="sm-panorama__frame" data-reveal>
-        <div class="dg" role="img" aria-label={PANORAMA_ALT} data-dg-ground="dots" data-diagram={PANORAMA_SPEC} />
-      </div>
-      <p class="sm-panorama__legend" data-reveal aria-hidden="true">
-        报表中心、移动办公、数据网关控制台、合作方门户 <b>→ 统一认证 →</b> 账号密码、社交身份源、多因素认证、安全审计
-      </p>
-    </section>
-
-    <section class="sm-section sm-eco">
-      <p class="sm-tag" data-reveal>生态兼容</p>
-      <h2 class="sm-h2" data-reveal>标准协议，随处接入</h2>
-      <p class="sm-eco__lead" data-reveal>
-        只要是讲标准 OIDC / OAuth 的客户端，都能直接把登录交给 Spark IAM——不需要专有 SDK。
-      </p>
-      <div class="sm-eco__grid">
-        {
-          ECOSYSTEM.map((item) => (
-            <div class="sm-eco__card" data-reveal>
-              <span class="sm-eco__tag">{item.tag}</span>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </div>
-          ))
-        }
-      </div>
-    </section>
-    <section class="sm-section sm-resources">
-      <h2 class="sm-h2" data-reveal>开源双仓，随时自托管</h2>
-      <div class="sm-resources__grid">
-        <div class="sm-resource" data-reveal>
-          <h3>前端 spark-user-web</h3>
-          <p class="sm-resource__desc">管理控制台与 OAuth 交互页（Vue 3 + Vite）。</p>
-          <p class="sm-resource__links">
-            {
-              WEB_REPOS.map((repo) => (
-                <a href={repo.href} target="_blank" rel="noopener noreferrer">{repo.name}</a>
-              ))
-            }
-          </p>
-        </div>
-        <div class="sm-resource" data-reveal>
-          <h3>服务端 spark-iam-server</h3>
-          <p class="sm-resource__desc">授权服务器宿主、BFF 与管理 API（Spring Boot）。</p>
-          <p class="sm-resource__links">
-            {
-              SERVER_REPOS.map((repo) => (
-                <a href={repo.href} target="_blank" rel="noopener noreferrer">{repo.name}</a>
-              ))
-            }
-          </p>
-        </div>
-        <div class="sm-resource" data-reveal>
-          <h3>使用文档</h3>
-          <p class="sm-resource__desc">接入步骤、认证流程配置与安全说明，持续补充。</p>
-          <p class="sm-resource__links"><a href="/docs/">查看文档</a></p>
-        </div>
-        <div class="sm-resource" data-reveal>
-          <h3>管理控制台</h3>
-          <p class="sm-resource__desc">本地或已部署环境，直接登录体验完整管理面。</p>
-          <p class="sm-resource__links"><a href={CONSOLE_HREF}>立即登录</a></p>
-        </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
     <footer class="sm-foot">
       <div class="sm-foot__inner">
-        <div class="sm-foot__brand">
-          <p class="sm-foot__logo">
-            <img src="/landing/spark-logo.svg" alt="" width="24" height="25" />
-            <span><span class="brand-en">Spark</span>&nbsp;IAM <small class="sm-foot__cn">统一认证管理平台</small></span>
-          </p>
-          <p class="sm-foot__desc">OAuth 2.0 / OpenID Connect 提供方：多租户、多应用的统一登录与身份权限管理。</p>
-        </div>
-        <nav class="sm-foot__col" aria-label="产品">
-          <h3>产品</h3>
-          <a href={CONSOLE_HREF}>管理控制台</a>
-          <a href="/docs/">使用文档</a>
-          <a href="#steps">接入步骤</a>
-        </nav>
-        <nav class="sm-foot__col" aria-label="开源仓库">
-          <h3>开源仓库</h3>
-          {
-            [...WEB_REPOS, ...SERVER_REPOS].map((repo) => (
-              <a href={repo.href} target="_blank" rel="noopener noreferrer">{repo.name} · {repo.label}</a>
-            ))
-          }
-        </nav>
-        <nav class="sm-foot__col" aria-label="资源">
-          <h3>资源</h3>
-          <a href="#flow">认证流程编排</a>
-          <a href="#panorama">平台全景</a>
-          <a href="#top">回到顶部</a>
-        </nav>
-      </div>
-      <div class="sm-foot__bar">
         <span>© 2026 Spark 统一认证管理平台</span>
-        <span>产品名称与标志归其各自所有者所有。</span>
+        <nav aria-label="页脚导航">
+          <a href="#product">产品演示</a>
+          <a href={withBase('/docs/')}>接入指南</a>
+          <a href="#resources">获取源码</a>
+          <a href="#top">回到顶部 ↑</a>
+        </nav>
       </div>
     </footer>
 
-    <script is:inline src="/landing/menu.js"></script>
-    <script is:inline src="/landing/reveal.js"></script>
-    <script is:inline src="/landing/hero-canvas.js"></script>
-    <script is:inline src="/landing/console-tabs.js"></script>
-    <script is:inline type="module" src="/assets/diagrams/mount.js"></script>
+    <script is:inline src={withBase('/landing/navigation.js')}></script>
+    <script is:inline src={withBase('/landing/reveal.js')}></script>
+    <script is:inline src={withBase('/landing/hero-canvas.js')}></script>
+    <script is:inline src={withBase('/landing/console-tabs.js')}></script>
+    <script is:inline type="module" src={withBase('/assets/diagrams/mount.js')}></script>
   </body>
 </html>

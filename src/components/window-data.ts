@@ -8,6 +8,9 @@
  * 表格行、应用名、ID、地址等是标注为「示例」的演示数据，不代表任何真实租户。
  */
 
+// 首页与指南共用同一组应用示例。
+import { SAMPLE_CALLBACK } from '../data/quickstart';
+
 export type WindowView =
   | 'signin' // 登录
   | 'mfa' // 安全验证
@@ -80,7 +83,7 @@ export const VIEW_META: Readonly<Record<WindowView, ViewMeta>> = {
     nav: '应用与身份',
     group: '应用与身份',
     page: '应用详情',
-    alt: '应用详情示例：登录回调地址、注销回调地址、启用 PKCE、安全增强，以及资源 URI 与受众。',
+    alt: '应用详情示例：登录回调地址、注销回调地址、启用 PKCE、限制登录，以及资源 URI 与受众。',
   },
   flow: {
     layout: 'console',
@@ -175,11 +178,11 @@ export interface AppRow {
 
 /** 应用列表（列名取自 pageconfig/application.json：应用名称、应用类型、应用ID、状态）。5 行，与其他板块的表格体量一致。 */
 export const APP_ROWS: readonly AppRow[] = [
-  { name: SAMPLE_APP, type: 'Web 应用', id: '9f3c…e21a', on: true },
+  { name: SAMPLE_APP, type: '服务端应用', id: '9f3c…e21a', on: true },
   { name: '移动办公', type: '移动应用', id: '4b8d…77c0', on: true },
-  { name: '数据网关控制台', type: 'Web 应用', id: 'c02a…9d4e', on: true },
+  { name: '数据网关控制台', type: '服务端应用', id: 'c02a…9d4e', on: true },
   { name: '设备巡检', type: '移动应用', id: 'd190…a8f3', on: false },
-  { name: '合作方门户', type: 'Web 应用', id: '5c6b…12e4', on: true },
+  { name: '合作方门户', type: '服务端应用', id: '5c6b…12e4', on: true },
 ];
 
 export interface FlowRow {
@@ -216,12 +219,11 @@ export interface Field {
 
 /** 应用详情里的两组配置：标签取自 OIDC 客户端配置与协议配置页。 */
 export const CLIENT_FIELDS: readonly Field[] = [
-  { label: '登录回调地址', value: 'https://report.example.com/callback' },
+  { label: '登录回调地址', value: SAMPLE_CALLBACK },
   { label: '注销回调地址', value: 'https://report.example.com/logout' },
   { label: '启用 PKCE', on: true },
   { label: '客户端级自动授权', on: false },
   { label: '限制登录', on: false },
-  { label: '安全增强', on: true },
 ];
 
 export const RESOURCE_FIELDS: readonly Field[] = [

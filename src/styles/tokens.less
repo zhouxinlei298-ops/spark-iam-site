@@ -57,3 +57,21 @@
   /* 板块上下留白从默认 144px 收到 96–128px，页面更紧凑、有呼吸节奏 */
   --air-side: clamp(6rem, 8vw, 8rem);
 }
+
+/* 官网正文和文档共用中性底色。首屏单独定义天空与星球。 */
+:root {
+  --sm-page-bg: #ffffff;
+  --sm-page-alt: #f6f7f9;
+  --sm-page-surface: #ffffff;
+  --sm-page-ink: @gray-10;
+  --sm-page-muted: @gray-8;
+  --sm-page-accent: #1252dc;
+}
+:root[data-theme="night"] {
+  --sm-page-bg: #12151d;
+  --sm-page-alt: #0e1118;
+  --sm-page-surface: #1c222d;
+  --sm-page-ink: #f0f3fa;
+  --sm-page-muted: #b4becd;
+  --sm-page-accent: #9dc0ff;
+}

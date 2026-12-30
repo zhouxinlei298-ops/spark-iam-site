@@ -1,11 +1,14 @@
-/**
- * 落地页上真实可用的入口。
- *
- * - 管理控制台与管理后台同域（`/`），由同一份 nginx 站点根提供；
- * - 仓库地址取自本机 spark-user-web、spark-iam-server 的远端配置（gitee / github）。
- * 落地页不放个人姓名与电话，页尾入口只有这些。
- */
-export const CONSOLE_HREF = '/';
+// 独立官网与管理后台分开部署。未配置生产地址时只提供站内示例。
+const configured = import.meta.env.PUBLIC_CONSOLE_URL?.trim();
+if (configured && !/^https?:\/\//i.test(configured)) {
+  throw new Error('PUBLIC_CONSOLE_URL 应为完整的 HTTP(S) 地址');
+}
+export const CONSOLE_HREF = configured ? new URL(configured).href : import.meta.env.DEV ? 'http://localhost:3000/' : undefined;
+
+// 外部控制台在新标签页打开，保留官网上的接入步骤或演示状态。
+export const CONSOLE_ATTRS = CONSOLE_HREF
+  ? { target: '_blank', rel: 'noopener noreferrer', 'aria-label': '进入管理控制台（新标签页）' }
+  : {};
 
 export interface RepoLink {
   /** 托管平台名 */
