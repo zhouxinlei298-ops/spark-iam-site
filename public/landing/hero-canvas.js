@@ -1,15 +1,41 @@
-// 等轴测认证立方体。两路信号在正面汇合，激活钥匙后向左送出。
+// 蓝白碎片首次入场时组装成魔方，之后绕竖轴小幅转动。
 (() => {
   const canvas = document.querySelector('.sm-hero-canvas');
   const ctx = canvas?.getContext('2d');
   if (!ctx) return;
 
   const W = 560, H = 480;
-  const project = (x, y, z) => [250 + 44 * x - 32 * y, 270 + 14 * x + 20 * y - 46 * z];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
   let scale, ground, blocks, night;
-  let visible = false, frame = 0, last = 0, time = 1.3;
+  let visible = false, frame = 0, last = 0;
+  const assemblyDuration = 1.8;
+  const flightDuration = 0.94;
+  const turnPeriod = 12;
+  const maxYaw = Math.PI / 30; // 左右各 6°
+  let elapsed = reduced.matches ? assemblyDuration : 0;
+  let time = 0;
+
+  // 绕 (2.5, 2.5) 的竖轴转动，地面网格保持原朝向。
+  const topFace = [44, 14, -32, 20];
+  const rightFace = [32, -20, 0, 46];
+  const frontFace = [44, 14, 0, 46];
+  function orient(angle) {
+    const c = Math.cos(angle), s = Math.sin(angle);
+    frontFace[0] = topFace[0] = 44 * c - 32 * s;
+    frontFace[1] = topFace[1] = 14 * c + 20 * s;
+    topFace[2] = -44 * s - 32 * c;
+    topFace[3] = -14 * s + 20 * c;
+    rightFace[0] = -topFace[2];
+    rightFace[1] = -topFace[3];
+  }
+
+  function project(x, y, z) {
+    return [
+      280 + topFace[0] * (x - 2.5) + topFace[2] * (y - 2.5),
+      355 + topFace[1] * (x - 2.5) + topFace[3] * (y - 2.5) - 46 * z,
+    ];
+  }
 
   // 以两倍分辨率缓存材质，减少斜边在位移时的锯齿。
   function surface(w, h, draw) {
@@ -43,27 +69,17 @@
     pen.fillStyle = fade;
     pen.fillRect(-280, -720, 560, 1020);
     pen.restore();
-    pen.beginPath();
-    pen.moveTo(...project(0, 0, 0));
-    pen.lineTo(...project(5, 0, 0));
-    pen.lineTo(...project(5, 5, 0));
-    pen.lineTo(...project(0, 5, 0));
-    pen.closePath();
-    pen.fillStyle = night ? '#040916' : '#526b97';
-    pen.shadowColor = pen.fillStyle;
-    pen.shadowOffsetY = 8 * scale;
-    pen.shadowOffsetX = 8 * scale;
-    pen.shadowBlur = 28 * scale;
-    pen.fill();
-    pen.shadowBlur = 8 * scale;
-    pen.shadowOffsetY = 3 * scale;
-    pen.fill();
   }
 
-  // 三个面共享投影基向量。局部坐标的单位为一块的边长。
-  const topFace = [44, 14, -32, 20];
-  const rightFace = [32, -20, 0, 46];
-  const frontFace = [44, 14, 0, 46];
+  // 阴影缓存在局部平面上，随对应面投影，避免逐帧模糊。
+  function shadow(p, color, size, blur, offset = 0) {
+    // 把实体画在缓存外，只保留软阴影。
+    p.shadowColor = color;
+    p.shadowBlur = blur * scale;
+    p.shadowOffsetX = (size + 32 + offset) * scale;
+    p.shadowOffsetY = offset * scale;
+    p.fillRect(-size, 32, size, size);
+  }
 
   function gradient(p, x, y, colors) {
     const fill = p.createLinearGradient(0, 0, x, y);
@@ -71,31 +87,21 @@
     return fill;
   }
 
-  // 每块先铺暗色基底，再给边缘留出窄倒角，避免运动时相邻面露出背景。
-  function face(p, axes, x, y, colors) {
-    p.save();
-    p.transform(...axes, x, y);
-    p.fillStyle = gradient(p, 0.25, 0.95, colors);
-    p.fillRect(-0.006, -0.006, 0.96, 0.96);
-    p.fillStyle = '#ffffff87';
-    p.fill(new Path2D('M0 0H.95L.919 .033H.025V.916L0 .95Z'));
-    p.fillStyle = '#091e4842';
-    p.fill(new Path2D('M.95 0V.95H0L.026 .919H.923V.03Z'));
-    p.restore();
-  }
-
+  // 分面缓存倒角与渐变，转动时沿各自的投影轴贴合。
   function block(palette, shade = 0) {
-    return surface(80, 84, p => {
-      p.translate(34, 4.3);
-      face(p, topFace, 0, 0, palette[0]);
-      face(p, rightFace, 11.4, 32.3, palette[2]);
-      face(p, frontFace, -30.4, 19, palette[1]);
+    return palette.map(colors => surface(48, 48, p => {
+      p.scale(48, 48);
+      p.fillStyle = gradient(p, 0.25, 0.95, colors);
+      p.fillRect(0, 0, 1, 1);
+      p.fillStyle = '#ffffff87';
+      p.fill(new Path2D('M0 0H1L.967 .034H.026V.964L0 1Z'));
+      p.fillStyle = '#091e4842';
+      p.fill(new Path2D('M1 0V1H0L.027 .967H.972V.032Z'));
       if (shade) {
-        p.globalCompositeOperation = 'source-atop';
         p.fillStyle = `rgba(19, 44, 89, ${shade})`;
-        p.fillRect(-34, -4.3, 80, 84);
+        p.fillRect(0, 0, 1, 1);
       }
-    });
+    }));
   }
 
   // 标志的阴影与白色正面共享轮廓，避免小尺寸下产生重影。
@@ -173,7 +179,8 @@
   }
 
   const tapTime = 2.95;
-  const key = project(2.475, 5.33, 2.53);
+  const keyPosition = (depth = 0) => project(2.475, 5.33 + depth, 2.53);
+  let autoTap;
   const taps = [];
   let manual = false;
 
@@ -190,7 +197,8 @@
     const size = 0.96 - away * 0.12 - pulseAt(age, 0.12) * 0.1;
     ctx.save();
     ctx.globalAlpha = ease(arrive * 2) * (1 - leave);
-    ctx.translate(key[0] - 32 * depth + away * 119, key[1] + 20 * depth + away * (53 + 40 * away));
+    const [x, y] = keyPosition(depth);
+    ctx.translate(x + away * 119, y + away * (53 + 40 * away));
     ctx.rotate(-0.55 + 0.24 * away);
     ctx.scale(size, size);
     ctx.drawImage(blocks.hand, -42, -12, 112, 122);
@@ -259,6 +267,7 @@
     canvas.height = Math.round(H * scale);
     ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
     night = root.dataset.theme === 'night';
+    orient(0);
     ground = surface(W, H, p => floor(p, night));
     const metal = night
       ? [['#95aaca', '#728baf'], ['#536d92', '#374d71'], ['#42577b', '#263654']]
@@ -267,13 +276,12 @@
       metal: Array.from({ length: 9 }, (_, i) => block(metal, i * 0.019)),
       blue: block([['#689fff', '#2475ff'], ['#338aff', '#164dea'], ['#1965ef', '#1038ac']]),
       lit: block([['#deffff', '#54f6ff'], ['#58eaff', '#129eff'], ['#30dfff', '#0f87ed']]),
-      shadow: surface(200, 250, p => {
-        p.shadowColor = night ? '#030a18' : '#193561';
-        p.shadowBlur = 11 * scale;
-        p.fillStyle = p.shadowColor;
-        p.transform(...frontFace, 35, 35);
-        p.fillRect(0, 0, 2.95, 2.95);
+      contact: surface(320, 320, p => {
+        const color = night ? '#040916' : '#526b97';
+        shadow(p, color, 220, 38, 13);
+        shadow(p, color, 220, 13, 4);
       }),
+      shadow: surface(200, 200, p => shadow(p, night ? '#030a18' : '#193561', 136, 11)),
       panel: surface(140, 140, panel),
       hand: surface(112, 122, hand),
     };
@@ -281,9 +289,17 @@
     sync();
   }
 
-  function paint(image, x, y, z) {
-    const [u, v] = project(x, y, z);
-    ctx.drawImage(image, u - 34, v - 48, 80, 84);
+  function face(image, axes, x, y) {
+    ctx.save();
+    ctx.transform(...axes, x, y);
+    ctx.drawImage(image, -0.006, -0.006, 0.96, 0.96);
+    ctx.restore();
+  }
+
+  function paint(material, x, y, z) {
+    face(material[0], topFace, ...project(x, y, z + 0.95));
+    face(material[2], rightFace, ...project(x + 0.95, y + 0.95, z + 0.95));
+    face(material[1], frontFace, ...project(x, y + 0.95, z + 0.95));
   }
 
   // 从远侧到正面依次抬起。每次循环留出短暂停顿，让模块完全归位。
@@ -304,7 +320,7 @@
     ctx.lineJoin = 'round';
     ctx.beginPath();
     const side = 0.95;
-    if (z === 4) {
+    if (z >= 4) {
       ctx.moveTo(...project(x + side / 2, y, z + side));
       ctx.lineTo(...project(x + side / 2, y + side, z + side));
       if (y === 4) ctx.lineTo(...project(x + side / 2, y + side, z));
@@ -322,23 +338,26 @@
   }
 
   // 认证模块由金属底座、可伸缩导光层和蓝色面板组成。
-  function drawCore(power, depth) {
+  function drawCore(power, depth, lock = 1) {
     const side = 2.95;
     const [u, v] = project(1, 4.95, 3.95);
     ctx.save();
     ctx.translate(u, v);
-    ctx.globalAlpha = 0.28 + 0.16 * power;
-    ctx.drawImage(blocks.shadow, -37, -29 + 4 * power, 200, 250);
-    ctx.globalAlpha = 1;
+    ctx.globalAlpha = ease((lock - 0.5) / 0.5);
+    ctx.save();
+    ctx.globalAlpha *= 0.28 + 0.16 * power;
+    ctx.transform(...frontFace, -2, 6 + 4 * power);
+    ctx.drawImage(blocks.shadow, -0.7, -0.7, 4.35, 4.35);
+    ctx.restore();
     function rim(depth, top, right) {
       ctx.save();
       ctx.transform(...topFace, 0, 0);
       ctx.fillStyle = top;
       ctx.fillRect(0, 0, side, depth + 0.015);
       ctx.restore();
-      ctx.translate(-32 * depth, 20 * depth);
+      ctx.translate(topFace[2] * depth, topFace[3] * depth);
       ctx.save();
-      ctx.transform(...rightFace, 44 * side, 14 * side);
+      ctx.transform(...rightFace, frontFace[0] * side, frontFace[1] * side);
       ctx.fillStyle = right;
       ctx.fillRect(-0.01, 0, depth + 0.01, side);
       ctx.restore();
@@ -348,7 +367,24 @@
     rim(0.22 + Math.min(0, depth + 0.07), '#509dff', '#153bb1');
     ctx.transform(...frontFace, 0, 0);
     ctx.scale(side, side);
-    ctx.drawImage(blocks.panel, 0, 0, 1, 1);
+    if (lock < 1) {
+      // 将同一张徽章按九宫格贴合，最后一帧换回整面贴图。
+      const tile = blocks.panel.width / 3;
+      for (let row = 0; row < 3; row++) {
+        for (let col = 0; col < 3; col++) {
+          const t = ease((lock - 0.08 * (col + 2 - row)) / 0.68);
+          const size = (0.32 + 0.68 * t) / 3;
+          const step = (1 + 0.42 * (1 - t)) / 3;
+          const x = 0.5 + (col - 1) * step - size / 2;
+          const y = 0.5 + (row - 1) * step - size / 2;
+          ctx.globalAlpha = ease(t * 1.8);
+          ctx.drawImage(blocks.panel, col * tile, row * tile, tile, tile, x, y, size, size);
+        }
+      }
+      ctx.globalAlpha = 1;
+    } else {
+      ctx.drawImage(blocks.panel, 0, 0, 1, 1);
+    }
     if (power) {
       ctx.globalAlpha = power;
       ctx.strokeStyle = '#a5ffff';
@@ -365,10 +401,91 @@
     ctx.restore();
   }
 
+  // 固定每个碎片的起点和落位顺序，换主题或调整窗口时沿原轨迹继续。
+  const cells = [];
+  for (let z = 0; z < 5; z++) {
+    for (let y = 0; y < 5; y++) {
+      for (let x = 0; x < 5; x++) {
+        if (x < 4 && y < 4 && z < 4) continue;
+        const top = z === 4 && x === 2;
+        const right = z === 2 && x === 4;
+        const exit = y === 4 && x === 0 && z === 2;
+        const shade = Math.round((x + 4 - y) / 2) + 4 - z;
+        const index = cells.length;
+        const delay = 0.09 * z + 0.24 * ((index * 37) % 100) / 100;
+        cells.push({ x, y, z, top, right, exit, shade, index, delay });
+      }
+    }
+  }
+
+  // 每组三枚碎片沿短弧汇向同一格，主块在落位前展开，细粒收进块心。
+  function assemble(cell, material) {
+    const { x, y, z, index, delay } = cell;
+    const [u, v] = project(x + 0.475, y + 0.475, z + 0.475);
+    const progress = ease((elapsed - delay) / flightDuration);
+    for (let i = 2; i >= 0; i--) {
+      const id = index + i * cells.length;
+      const count = cells.length * 3;
+      const radius = Math.sqrt(((id * 71) % count + 1) / (count + 1));
+      const angle = id * 2.39996 + 0.58 * (progress + elapsed * 0.24);
+      const dx = 280 + 249 * radius * Math.cos(angle) - u;
+      const dy = 230 + 204 * radius * Math.sin(angle) - v;
+      const size = 0.15 + 0.23 * (id * 17 % 31) / 31;
+      const factor = i ? size * 0.46 * (1 - progress) : size + (1 - size) * progress;
+      if (factor < 0.02) continue;
+      ctx.save();
+      ctx.translate(u + dx * (1 - progress), v + dy * (1 - progress));
+      ctx.rotate(Math.sin(id * 43) * (1 - progress) * 1.8);
+      ctx.scale(factor, factor);
+      ctx.translate(-u, -v);
+      paint(i ? (id % 3 ? blocks.blue : blocks.lit) : material, x, y, z);
+      ctx.restore();
+    }
+  }
+
+  function drawCell(cell) {
+    const { x, y, z, top, right, exit, shade, delay } = cell;
+    const blue = top || right || exit;
+    if (elapsed < delay + flightDuration) {
+      assemble(cell, blue ? blocks.blue : blocks.metal[shade]);
+      return;
+    }
+    if (!blue) {
+      const lift = z === 4 ? pulse(y + 1.6 + Math.abs(x - 2) * 0.4) * 0.07 : 0;
+      paint(blocks.metal[shade], x, y, z + lift);
+      return;
+    }
+    const level = pulse(exit ? 7.4 : y + (top ? 1.35 : 1.75));
+    const dx = right ? level * 0.26 : 0;
+    const dz = top ? level * 0.34 : 0;
+    if (dx || dz) {
+      paint(blocks.blue, x, y, z);
+      channel(x, y, z, 0);
+    }
+    paint(blocks.blue, x + dx, y, z + dz);
+    if (level) {
+      ctx.globalAlpha = level;
+      paint(blocks.lit, x + dx, y, z + dz);
+      ctx.globalAlpha = 1;
+    }
+    channel(x + dx, y, z + dz, level);
+  }
+
   function draw() {
+    const idle = Math.max(0, elapsed - assemblyDuration);
+    time = idle % 5;
+    const yaw = maxYaw * Math.sin(idle * 2 * Math.PI / turnPeriod) * ease(idle / 0.75);
+    orient(yaw);
     ctx.clearRect(0, 0, W, H);
     ctx.drawImage(ground, 0, 0, W, H);
-    // 由远及近绘制可见表面，内壳为抬起的模块保留暗部。
+    ctx.save();
+    ctx.globalAlpha = ease((elapsed - 0.67) / 0.62);
+    ctx.transform(...topFace, ...project(2.5, 2.5, 0));
+    ctx.drawImage(blocks.contact, -3.27, -3.27, 7.27, 7.27);
+    ctx.restore();
+
+    // 只在方块接近归位时补上接缝暗部，避免提前露出整个内壳。
+    ctx.globalAlpha = ease((elapsed - 1.1) / 0.39);
     ctx.fillStyle = night ? '#132443' : '#647fa9';
     ctx.beginPath();
     const a = 0.04, b = 4.9;
@@ -376,36 +493,14 @@
       ctx.lineTo(...project(...point));
     }
     ctx.fill();
-    for (let z = 0; z < 5; z++) {
-      for (let y = 0; y < 5; y++) {
-        for (let x = 0; x < 5; x++) {
-          if (x < 4 && y < 4 && z < 4) continue;
-          const top = z === 4 && x === 2;
-          const right = z === 2 && x === 4;
-          const exit = y === 4 && x === 0 && z === 2;
-          if (!top && !right && !exit) {
-            const shade = Math.round((x + 4 - y) / 2) + 4 - z;
-            const lift = z === 4 ? pulse(y + 1.6 + Math.abs(x - 2) * 0.4) * 0.07 : 0;
-            paint(blocks.metal[shade], x, y, z + lift);
-            continue;
-          }
-          const level = pulse(exit ? 7.4 : y + (top ? 1.35 : 1.75));
-          const dx = right ? level * 0.26 : 0;
-          const dz = top ? level * 0.34 : 0;
-          if (dx || dz) {
-            paint(blocks.blue, x, y, z);
-            channel(x, y, z, 0);
-          }
-          paint(blocks.blue, x + dx, y, z + dz);
-          if (level) {
-            ctx.globalAlpha = level;
-            paint(blocks.lit, x + dx, y, z + dz);
-            ctx.globalAlpha = 1;
-          }
-          channel(x + dx, y, z + dz, level);
-        }
-      }
+    ctx.globalAlpha = 1;
+    for (const cell of cells) drawCell(cell);
+    if (elapsed < assemblyDuration) {
+      const lock = ease((elapsed - 1.18) / 0.62);
+      if (lock) drawCore(0.6 * pulseAt(elapsed - 1.63, 0.17), 0.45 * (1 - lock), lock);
+      return;
     }
+
     const age = manual ? (taps[0]?.age ?? Infinity) : time - tapTime;
     const press = pulseAt(age, 0.14);
     const rebound = pulseAt(age - 0.26, 0.25);
@@ -416,17 +511,22 @@
     if (manual) {
       for (const tap of taps) burst(tap.x, tap.y, tap.age);
     } else {
-      burst(key[0] + 4, key[1] - 2, age);
+      if (age < 0) autoTap = null;
+      else {
+        autoTap ??= keyPosition(depth);
+        burst(...autoTap, age);
+      }
       showHand(age, depth);
     }
   }
 
   function tick(now) {
     if (reduced.matches || !visible || document.hidden) return;
-    const active = manual ? taps.length > 0 : Math.abs(time - tapTime) < 1.2;
+    const active = elapsed < assemblyDuration ||
+      (manual ? taps.length > 0 : Math.abs(time - tapTime) < 1.2);
     if (now - last >= 1000 / (active ? 60 : 30) - 1) {
       const dt = last ? Math.min(now - last, 100) / 1000 : 0;
-      time = (time + dt) % 5;
+      elapsed += dt;
       for (const tap of taps) tap.age += dt;
       while (taps.length && taps[taps.length - 1].age > 1.15) taps.pop();
       last = now;
@@ -442,6 +542,8 @@
     const bounds = canvas.getBoundingClientRect();
     if (!blocks || !bounds.width) return;
     manual = true;
+    elapsed = Math.max(elapsed, assemblyDuration);
+    const key = keyPosition();
     // 键盘或辅助设备触发时，将特效定位在钥匙上。
     const x = event.detail ? (event.clientX - bounds.left) * W / bounds.width : key[0];
     const y = event.detail ? (event.clientY - bounds.top) * H / bounds.height : key[1];
@@ -460,7 +562,7 @@
     cancelAnimationFrame(frame);
     last = 0;
     if (reduced.matches) {
-      time = 0;
+      elapsed = assemblyDuration;
       taps.length = 0;
       if (blocks) draw();
     } else if (visible && !document.hidden && blocks) {
